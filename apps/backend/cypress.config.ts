@@ -1,9 +1,15 @@
 const { nxE2EPreset } = require('@nx/cypress/plugins/cypress-preset');
 const { defineConfig } = require('cypress');
 import { fileURLToPath } from 'url';
+import { dirname, resolve } from 'path';
+import { config as loadEnv } from 'dotenv';
 
 // @ts-expect-ignore
 const __filename: string = fileURLToPath(import.meta.url);
+
+// Nx loads the root .env automatically, but plain `cypress run/open` does not
+// (and runs with cwd = apps/backend). Existing env vars are never overridden.
+loadEnv({ path: resolve(dirname(__filename), '../../.env'), quiet: true });
 const prodRun = 'nx run backend:serve:production';
 
 const nodeEnv = process.env['NODE_ENV'] || 'development';

@@ -19,7 +19,7 @@ describe('GET /api/products/:id | POST /api/products/list | DELETE /api/products
         expect(res.status).to.eq(200);
         expect(res.body).to.have.property('id', singleId);
         expect(res.body).to.have.property('productType', 'GAME');
-        expect(res.body).to.have.property('rating');
+        expect(res.body).not.to.have.property('rating');
       });
     });
 

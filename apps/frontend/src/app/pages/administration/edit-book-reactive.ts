@@ -468,9 +468,8 @@ export class EditBookReactiveComponent {
     const currentType = this.store.currentType();
     const tempProduct = createProduct(currentType);
     const FAKE_ID = crypto.randomUUID();
-    const details = tempProduct.bookDetails
-      ? { ...tempProduct.bookDetails.create }
-      : (EMPTY_BOOK.bookDetails as BookDto);
+    const details =
+      tempProduct.bookDetails?.create ?? (EMPTY_BOOK.bookDetails as BookDto);
 
     this.form.patchValue({
       name: tempProduct.name,
@@ -489,7 +488,10 @@ export class EditBookReactiveComponent {
         pageCount: details.pageCount,
         publisher: details.publisher,
         category: details.category,
-        publishedDate: details.publishedDate,
+        publishedDate:
+          details.publishedDate instanceof Date
+            ? details.publishedDate.toISOString().slice(0, 10)
+            : details.publishedDate,
         audioBook: details.audioBook,
         audioLength: details.audioLength,
         bookFormat: details.bookFormat,

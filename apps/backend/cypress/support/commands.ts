@@ -28,39 +28,41 @@ Cypress.Commands.add(
  * the authenticated browser state so the login POST only happens once per
  * spec run; subsequent tests restore the cookie from Cypress's session cache.
  */
+// Cypress 16 removed `Cypress.env()`. The user id is kept in module scope instead.
+// The support file loads once per spec, which matches the per-spec cy.session cache.
+let testUserId: string | undefined;
+
 Cypress.Commands.add(
   'apiLoginAsTestUser',
-  (): Chainable<{ userId: string }> => {
-    const username = Cypress.env('TEST_NAME') || 'testinguser';
-    const password = Cypress.env('TEST_PASSWORD') || 'tester12345';
+  (): Chainable<{ userId: string }> =>
+    cy.env(['TEST_NAME', 'TEST_PASSWORD']).then((env) => {
+      const username = env['TEST_NAME'] || 'testinguser';
+      const password = env['TEST_PASSWORD'] || 'tester12345';
 
-    return cy
-      .session(
-        ['api-test-user', username],
-        () => {
-          cy.api({
-            method: 'POST',
-            url: '/api/auth/login',
-            body: { username, password },
-          }).then((response) => {
-            expect(response.status).to.eq(200);
-            const userId = response.body.user.id;
-            Cypress.env('testUserId', userId);
-          });
-        },
-        {
-          validate() {
-            cy.getCookie('access_token').should('exist');
+      return cy
+        .session(
+          ['api-test-user', username],
+          () => {
+            cy.api({
+              method: 'POST',
+              url: '/api/auth/login',
+              body: { username, password },
+            }).then((response) => {
+              expect(response.status).to.eq(200);
+              testUserId = response.body.user.id;
+            });
           },
-        },
-      )
-      .then(() => {
-        cy.log('[AUTH]: Test user session established via httpOnly cookie.');
-        return cy.wrap<{ userId: string }>({
-          userId: Cypress.env('testUserId') as string,
+          {
+            validate() {
+              cy.getCookie('access_token').should('exist');
+            },
+          },
+        )
+        .then(() => {
+          cy.log('[AUTH]: Test user session established via httpOnly cookie.');
+          return cy.wrap<{ userId: string }>({ userId: testUserId as string });
         });
-      });
-  },
+    }),
 );
 
 Cypress.Commands.add('getTestProductIds', (): Chainable<string[]> => {
@@ -72,7 +74,7 @@ Cypress.Commands.add('getTestProductIds', (): Chainable<string[]> => {
     })
     .then((res) => {
       const ids = res.body.data.map((p: any) => p.id);
-      expect(ids).to.be.an('array').and.have.lengthOf(0);
+      expect(ids).to.be.an('array').and.not.be.empty;
       return cy.wrap<string[]>(ids);
     });
 });

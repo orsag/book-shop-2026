@@ -126,7 +126,7 @@ describe('GET /api/products — findAll', () => {
   describe('search', () => {
     it('finds products by partial name match', () => {
       cy.api({ ...api, qs: { search: 'Frozen' } }).then((res) => {
-        expect(res.body.data).to.be.an('array').and.have.lengthOf(0);
+        expect(res.body.data).to.be.an('array').and.not.be.empty;
         for (const p of res.body.data) {
           expect(p.name.toLowerCase()).to.include('froz');
         }
@@ -223,11 +223,12 @@ describe('GET /api/products — findAll', () => {
   });
 
   describe('response structure', () => {
-    it('includes rating for each product', () => {
+    it('includes core fields and no rating for each product', () => {
       cy.api({ ...api, qs: { limit: 5 } }).then((res) => {
         for (const p of res.body.data) {
-          expect(p).to.have.property('rating');
-          expect(p.rating).to.include.keys('ratingValue', 'ratingCount');
+          expect(p).to.include.keys('id', 'sku', 'name', 'price', 'productType');
+          // Rating was removed from the product model (commit b89aeaa).
+          expect(p).not.to.have.property('rating');
         }
       });
     });

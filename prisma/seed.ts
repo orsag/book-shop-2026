@@ -19,7 +19,7 @@ async function main() {
   console.log(' ✅ Deleted users successfully');
 
   for (let i = 0; i < 1200; i++) {
-    const type = faker.helpers.arrayElement(['BOOK', 'GAME']); // 'GASTRO'
+    const type = faker.helpers.arrayElement(['BOOK', 'GAME']);
     // 1. Create the Base Product
     const createInput = createProduct(type);
     // database create

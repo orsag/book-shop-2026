@@ -1,10 +1,16 @@
 import { nxE2EPreset } from '@nx/cypress/plugins/cypress-preset';
 import { defineConfig } from 'cypress';
 import { fileURLToPath } from 'url';
+import { dirname, resolve } from 'path';
+import { config as loadEnv } from 'dotenv';
 // 'nx run frontend:serve-static',
 
 // @ts-expect-error we need this import here
 const __filename: string = fileURLToPath(import.meta.url);
+
+// Nx loads the root .env automatically, but plain `cypress run/open` does not
+// (and runs with cwd = apps/frontend). Existing env vars are never overridden.
+loadEnv({ path: resolve(dirname(__filename), '../../.env'), quiet: true });
 
 const proxyCommand = 'node proxy-server.js';
 
@@ -27,7 +33,6 @@ export default defineConfig({
     video: false,
     defaultCommandTimeout: 10000,
     specPattern: 'cypress/**/*.cy.{js,jsx,ts,tsx}',
-    allowCypressEnv: false,
     baseUrl: BASE_URL,
     env: {
       USERNAME: process.env['USERNAME'] || 'bossmann',

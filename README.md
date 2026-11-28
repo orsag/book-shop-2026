@@ -6,6 +6,10 @@
 ✨ Backend - Express ✨.<br>
 ✨ Backend - Hono ✨.<br>
 
+git push origin main (pushes to your original remote) <br>
+git push gitlab main (pushes to GitLab) <br>
+git push -o ci.skip gitlab main <br>
+
 
 ## Docker setup for database
 ```yaml
