@@ -5,6 +5,7 @@ import * as dotenv from 'dotenv';
 import { join, resolve } from 'path';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import metadata from './metadata';
 import cookieParser from 'cookie-parser';
 
 // Load .env from the root of the monorepo
@@ -15,7 +16,11 @@ dotenv.config({ path: join(process.cwd(), '.env') });
  */
 class QuietLogger extends ConsoleLogger {
   override log(message: string, context?: string) {
-    if (context === 'RouterExplorer' || context === 'RoutesResolver' || context === 'InstanceLoader') {
+    if (
+      context === 'RouterExplorer' ||
+      context === 'RoutesResolver' ||
+      context === 'InstanceLoader'
+    ) {
       return; // Suppress these specific contexts
     }
     super.log(message, context);
@@ -46,7 +51,6 @@ async function bootstrap() {
   // 2. Resolve it relative to the Monorepo Root (where the app is running)
   const uploadPath = resolve(process.cwd(), rawLocation ?? '');
 
-
   app.useStaticAssets(uploadPath, {
     prefix: '/assets/',
   });
@@ -71,6 +75,10 @@ async function bootstrap() {
     .setVersion('1.0')
     .addBearerAuth() // Optional: if you use JWT auth
     .build();
+
+  // SWC can't run the @nestjs/swagger TS plugin, so DTO properties come from
+  // the generated metadata.ts (nx run backend:swagger-metadata).
+  await SwaggerModule.loadPluginMetadata(metadata);
 
   const documentFactory = () => SwaggerModule.createDocument(app, config);
 

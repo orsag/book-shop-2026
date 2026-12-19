@@ -25,11 +25,10 @@ import type {
   OrderControllerCreate201,
   OrderControllerFindAllByUser200,
   OrderControllerFindAllGlobal200,
+  ProductDto,
   ProductsControllerFindAllParams,
-  ProductsControllerFindOne200,
   ProductsControllerFindOneParams,
   ProductsControllerRemove200,
-  ProductsControllerUpdate200,
   UpdateOrderDto,
   UpdateProductDto,
   UpdateUserDetailDto,
@@ -44,6 +43,18 @@ export const appControllerGetData = (
       `/api`,options
     );
   }
+export const getAppControllerGetDataUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api`,
+    baseURL: '',
+
+
+  });
+}
 
 export const authControllerLogin = (
     loginDto: LoginDto, options?: AxiosRequestConfig
@@ -53,6 +64,39 @@ export const authControllerLogin = (
       loginDto,options
     );
   }
+export const getAuthControllerLoginUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/auth/login`,
+    baseURL: '',
+
+
+  });
+}
+
+export const authControllerRegister = (
+     options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<void>> => {
+    return axios.post(
+      `/api/auth/register`,
+      undefined,options
+    );
+  }
+export const getAuthControllerRegisterUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/auth/register`,
+    baseURL: '',
+
+
+  });
+}
 
 export const authControllerLogout = (
      options?: AxiosRequestConfig
@@ -61,6 +105,18 @@ export const authControllerLogout = (
       `/api/auth/logout`,options
     );
   }
+export const getAuthControllerLogoutUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/auth/logout`,
+    baseURL: '',
+
+
+  });
+}
 
 export const authControllerGetUser = (
     params: AuthControllerGetUserParams, options?: AxiosRequestConfig
@@ -71,6 +127,18 @@ export const authControllerGetUser = (
         params: {...params, ...options?.params},}
     );
   }
+export const getAuthControllerGetUserUrl = (params: AuthControllerGetUserParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/auth`,
+    baseURL: '',
+    params,
+
+  });
+}
 
 export const authControllerUpdateFavorites = (
      options?: AxiosRequestConfig
@@ -80,6 +148,18 @@ export const authControllerUpdateFavorites = (
       undefined,options
     );
   }
+export const getAuthControllerUpdateFavoritesUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/auth/favorites`,
+    baseURL: '',
+
+
+  });
+}
 
 export const authControllerUpdateProfile = (
      options?: AxiosRequestConfig
@@ -89,6 +169,18 @@ export const authControllerUpdateProfile = (
       undefined,options
     );
   }
+export const getAuthControllerUpdateProfileUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/auth/update`,
+    baseURL: '',
+
+
+  });
+}
 
 export const orderControllerCreate = (
     createOrderDto: CreateOrderDto, options?: AxiosRequestConfig
@@ -98,6 +190,18 @@ export const orderControllerCreate = (
       createOrderDto,options
     );
   }
+export const getOrderControllerCreateUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/order`,
+    baseURL: '',
+
+
+  });
+}
 
 export const orderControllerFindAllGlobal = (
      options?: AxiosRequestConfig
@@ -106,6 +210,18 @@ export const orderControllerFindAllGlobal = (
       `/api/order/all`,options
     );
   }
+export const getOrderControllerFindAllGlobalUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/order/all`,
+    baseURL: '',
+
+
+  });
+}
 
 export const orderControllerFindOne = (
     id: string, options?: AxiosRequestConfig
@@ -114,6 +230,18 @@ export const orderControllerFindOne = (
       `/api/order/${id}`,options
     );
   }
+export const getOrderControllerFindOneUrl = (id: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/order/${id}`,
+    baseURL: '',
+
+
+  });
+}
 
 export const orderControllerUpdate = (
     id: string,
@@ -125,6 +253,18 @@ export const orderControllerUpdate = (
     ...options,}
     );
   }
+export const getOrderControllerUpdateUrl = (id: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/order/${id}`,
+    baseURL: '',
+
+
+  });
+}
 
 export const orderControllerRemove = (
     id: string, options?: AxiosRequestConfig
@@ -133,6 +273,18 @@ export const orderControllerRemove = (
       `/api/order/${id}`,options
     );
   }
+export const getOrderControllerRemoveUrl = (id: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/order/${id}`,
+    baseURL: '',
+
+
+  });
+}
 
 export const orderControllerUpdateStatus = (
     id: string, options?: AxiosRequestConfig
@@ -142,6 +294,18 @@ export const orderControllerUpdateStatus = (
       undefined,options
     );
   }
+export const getOrderControllerUpdateStatusUrl = (id: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/order/${id}/status`,
+    baseURL: '',
+
+
+  });
+}
 
 export const orderControllerFindAllByUser = (
     userId: string, options?: AxiosRequestConfig
@@ -150,6 +314,18 @@ export const orderControllerFindAllByUser = (
       `/api/order/user/${userId}`,options
     );
   }
+export const getOrderControllerFindAllByUserUrl = (userId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/order/user/${userId}`,
+    baseURL: '',
+
+
+  });
+}
 
 export const orderControllerCancelOrder = (
     id: string, options?: AxiosRequestConfig
@@ -159,6 +335,18 @@ export const orderControllerCancelOrder = (
       undefined,options
     );
   }
+export const getOrderControllerCancelOrderUrl = (id: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/order/${id}/cancel`,
+    baseURL: '',
+
+
+  });
+}
 
 export const userDetailControllerFindOne = (
     userId: string, options?: AxiosRequestConfig
@@ -167,6 +355,18 @@ export const userDetailControllerFindOne = (
       `/api/user-detail/${userId}`,options
     );
   }
+export const getUserDetailControllerFindOneUrl = (userId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/user-detail/${userId}`,
+    baseURL: '',
+
+
+  });
+}
 
 export const userDetailControllerUpdate = (
     userId: string,
@@ -177,6 +377,18 @@ export const userDetailControllerUpdate = (
       updateUserDetailDto,options
     );
   }
+export const getUserDetailControllerUpdateUrl = (userId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/user-detail/${userId}`,
+    baseURL: '',
+
+
+  });
+}
 
 export const userDetailControllerRemove = (
     userId: string, options?: AxiosRequestConfig
@@ -185,6 +397,18 @@ export const userDetailControllerRemove = (
       `/api/user-detail/${userId}`,options
     );
   }
+export const getUserDetailControllerRemoveUrl = (userId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/user-detail/${userId}`,
+    baseURL: '',
+
+
+  });
+}
 
 export const userDetailControllerFindPremiumStatus = (
     userId: string, options?: AxiosRequestConfig
@@ -193,6 +417,18 @@ export const userDetailControllerFindPremiumStatus = (
       `/api/user-detail/premium/${userId}`,options
     );
   }
+export const getUserDetailControllerFindPremiumStatusUrl = (userId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/user-detail/premium/${userId}`,
+    baseURL: '',
+
+
+  });
+}
 
 export const userDetailControllerCreate = (
     createUserDetailDto: CreateUserDetailDto, options?: AxiosRequestConfig
@@ -202,6 +438,18 @@ export const userDetailControllerCreate = (
       createUserDetailDto,options
     );
   }
+export const getUserDetailControllerCreateUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/user-detail`,
+    baseURL: '',
+
+
+  });
+}
 
 export const userControllerCreate = (
     createUserDto: CreateUserDto, options?: AxiosRequestConfig
@@ -211,6 +459,18 @@ export const userControllerCreate = (
       createUserDto,options
     );
   }
+export const getUserControllerCreateUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/user`,
+    baseURL: '',
+
+
+  });
+}
 
 export const userControllerFindAll = (
      options?: AxiosRequestConfig
@@ -219,6 +479,18 @@ export const userControllerFindAll = (
       `/api/user`,options
     );
   }
+export const getUserControllerFindAllUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/user`,
+    baseURL: '',
+
+
+  });
+}
 
 export const userControllerFindOne = (
     userId: string, options?: AxiosRequestConfig
@@ -227,6 +499,18 @@ export const userControllerFindOne = (
       `/api/user/${userId}`,options
     );
   }
+export const getUserControllerFindOneUrl = (userId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/user/${userId}`,
+    baseURL: '',
+
+
+  });
+}
 
 export const userControllerUpdate = (
     userId: string,
@@ -237,6 +521,18 @@ export const userControllerUpdate = (
       updateUserDto,options
     );
   }
+export const getUserControllerUpdateUrl = (userId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/user/${userId}`,
+    baseURL: '',
+
+
+  });
+}
 
 export const userControllerRemove = (
     userId: string, options?: AxiosRequestConfig
@@ -245,6 +541,18 @@ export const userControllerRemove = (
       `/api/user/${userId}`,options
     );
   }
+export const getUserControllerRemoveUrl = (userId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/user/${userId}`,
+    baseURL: '',
+
+
+  });
+}
 
 export const uploadsControllerUploadImage = (
      options?: AxiosRequestConfig
@@ -254,15 +562,39 @@ export const uploadsControllerUploadImage = (
       undefined,options
     );
   }
+export const getUploadsControllerUploadImageUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/uploads/image`,
+    baseURL: '',
+
+
+  });
+}
 
 export const productsControllerCreate = (
     createProductDto: CreateProductDto, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<void>> => {
+ ): Promise<AxiosResponse<ProductDto>> => {
     return axios.post(
       `/api/products`,
       createProductDto,options
     );
   }
+export const getProductsControllerCreateUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/products`,
+    baseURL: '',
+
+
+  });
+}
 
 export const productsControllerFindAll = (
     params: ProductsControllerFindAllParams, options?: AxiosRequestConfig
@@ -273,27 +605,64 @@ export const productsControllerFindAll = (
         params: {...params, ...options?.params},}
     );
   }
+export const getProductsControllerFindAllUrl = (params: ProductsControllerFindAllParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/products`,
+    baseURL: '',
+    params,
+
+  });
+}
 
 export const productsControllerFindOne = (
     id: string,
     params: ProductsControllerFindOneParams, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ProductsControllerFindOne200>> => {
+ ): Promise<AxiosResponse<ProductDto>> => {
     return axios.get(
       `/api/products/${id}`,{
     ...options,
         params: {...params, ...options?.params},}
     );
   }
+export const getProductsControllerFindOneUrl = (id: string,
+    params: ProductsControllerFindOneParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/products/${id}`,
+    baseURL: '',
+    params,
+
+  });
+}
 
 export const productsControllerUpdate = (
     id: string,
     updateProductDto: UpdateProductDto, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ProductsControllerUpdate200>> => {
+ ): Promise<AxiosResponse<ProductDto>> => {
     return axios.patch(
       `/api/products/${id}`,
       updateProductDto,options
     );
   }
+export const getProductsControllerUpdateUrl = (id: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/products/${id}`,
+    baseURL: '',
+
+
+  });
+}
 
 export const productsControllerRemove = (
     id: string, options?: AxiosRequestConfig
@@ -302,15 +671,39 @@ export const productsControllerRemove = (
       `/api/products/${id}`,options
     );
   }
+export const getProductsControllerRemoveUrl = (id: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/products/${id}`,
+    baseURL: '',
+
+
+  });
+}
 
 export const productsControllerGetProductsByIds = (
      options?: AxiosRequestConfig
- ): Promise<AxiosResponse<void>> => {
+ ): Promise<AxiosResponse<ProductDto[]>> => {
     return axios.post(
       `/api/products/list`,
       undefined,options
     );
   }
+export const getProductsControllerGetProductsByIdsUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/products/list`,
+    baseURL: '',
+
+
+  });
+}
 
 export const videoControllerGetVideoMetadata = (
     id: string, options?: AxiosRequestConfig
@@ -319,6 +712,18 @@ export const videoControllerGetVideoMetadata = (
       `/api/videos/${id}/metadata`,options
     );
   }
+export const getVideoControllerGetVideoMetadataUrl = (id: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/videos/${id}/metadata`,
+    baseURL: '',
+
+
+  });
+}
 
 export const videoControllerStreamVideo = (
     id: string, options?: AxiosRequestConfig
@@ -327,9 +732,22 @@ export const videoControllerStreamVideo = (
       `/api/videos/${id}/stream`,options
     );
   }
+export const getVideoControllerStreamVideoUrl = (id: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/videos/${id}/stream`,
+    baseURL: '',
+
+
+  });
+}
 
 export type AppControllerGetDataResult = AxiosResponse<void>
 export type AuthControllerLoginResult = AxiosResponse<void>
+export type AuthControllerRegisterResult = AxiosResponse<void>
 export type AuthControllerLogoutResult = AxiosResponse<void>
 export type AuthControllerGetUserResult = AxiosResponse<AuthControllerGetUser200>
 export type AuthControllerUpdateFavoritesResult = AxiosResponse<AuthControllerUpdateFavorites200>
@@ -353,11 +771,11 @@ export type UserControllerFindOneResult = AxiosResponse<void>
 export type UserControllerUpdateResult = AxiosResponse<void>
 export type UserControllerRemoveResult = AxiosResponse<void>
 export type UploadsControllerUploadImageResult = AxiosResponse<void>
-export type ProductsControllerCreateResult = AxiosResponse<void>
+export type ProductsControllerCreateResult = AxiosResponse<ProductDto>
 export type ProductsControllerFindAllResult = AxiosResponse<void>
-export type ProductsControllerFindOneResult = AxiosResponse<ProductsControllerFindOne200>
-export type ProductsControllerUpdateResult = AxiosResponse<ProductsControllerUpdate200>
+export type ProductsControllerFindOneResult = AxiosResponse<ProductDto>
+export type ProductsControllerUpdateResult = AxiosResponse<ProductDto>
 export type ProductsControllerRemoveResult = AxiosResponse<ProductsControllerRemove200>
-export type ProductsControllerGetProductsByIdsResult = AxiosResponse<void>
+export type ProductsControllerGetProductsByIdsResult = AxiosResponse<ProductDto[]>
 export type VideoControllerGetVideoMetadataResult = AxiosResponse<void>
 export type VideoControllerStreamVideoResult = AxiosResponse<void>

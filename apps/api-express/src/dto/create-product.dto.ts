@@ -1,7 +1,4 @@
-import type {
-  CreateProductDto as ICreateProductDto,
-  CreateProductDtoProductType,
-} from '@book-store-2026/libs';
+import type { CreateProductDtoProductType } from '@book-store-2026/libs';
 import {
   IsString,
   IsNumber,
@@ -95,11 +92,11 @@ export class GiftCardDto {
   priceCurrency!: string;
 }
 
-export class CreateProductDto implements ICreateProductDto {
-  @IsString()
-  id = 'default-id-123';
-  @IsString()
-  sku = '27Z6SGMY';
+/**
+ * Request body for POST /products. Server-managed fields (id, sku,
+ * createdAt, updatedAt) are not accepted; Prisma/the service set them.
+ */
+export class CreateProductDto {
   @IsString()
   name!: string;
   @IsString()
@@ -114,8 +111,10 @@ export class CreateProductDto implements ICreateProductDto {
   discount!: number;
   @IsNumber()
   availableCount!: number;
+  // Derived from availableCount when omitted (see ProductsService.create)
+  @IsOptional()
   @IsBoolean()
-  isAvailable!: boolean;
+  isAvailable?: boolean;
   @IsString()
   product_quality!: string;
   @IsOptional()
@@ -146,8 +145,4 @@ export class CreateProductDto implements ICreateProductDto {
   @ValidateNested()
   @Type(() => GiftCardDto)
   cardDetails?: GiftCardDto | null;
-  @IsString()
-  createdAt!: string;
-  @IsString()
-  updatedAt!: string;
 }

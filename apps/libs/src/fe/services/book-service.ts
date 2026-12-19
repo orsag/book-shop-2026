@@ -1,7 +1,7 @@
 import { HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { ActionResponse } from '@store/libs';
-import { CreateProductDto as IProduct } from '@api';
+import { ProductDto as IProduct } from '@api';
 import { CreateProductDtoProductType as ProductType } from '@api';
 import { Observable } from 'rxjs';
 import { PaginatedProducts } from '../types';

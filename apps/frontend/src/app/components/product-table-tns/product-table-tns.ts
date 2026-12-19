@@ -1,6 +1,6 @@
 import { Component, computed, inject, output, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { CreateProductDto } from '@api';
+import { ProductDto } from '@api';
 import { AppStore } from '@store';
 import { PaginationAccumulatorService } from '@service';
 import {
@@ -52,8 +52,8 @@ const features = tableFeatures({
 });
 
 // In v9 the first generic of ColumnDef is the feature registry, not the row type.
-// The column helper carries both, so accessorFn rows are typed as CreateProductDto.
-const columnHelper = createColumnHelper<typeof features, CreateProductDto>();
+// The column helper carries both, so accessorFn rows are typed as ProductDto.
+const columnHelper = createColumnHelper<typeof features, ProductDto>();
 
 type StatusFilter = 'available' | 'soldOut';
 
@@ -80,9 +80,9 @@ export class ProductTableTns {
   readonly appStore = inject(AppStore);
   private readonly accumulator = inject(PaginationAccumulatorService);
 
-  readonly edit = output<CreateProductDto>();
-  readonly remove = output<CreateProductDto>();
-  readonly editCover = output<CreateProductDto>();
+  readonly edit = output<ProductDto>();
+  readonly remove = output<ProductDto>();
+  readonly editCover = output<ProductDto>();
 
   readonly accumulatedProducts$ = this.accumulator.accumulate(
     this.appStore.productsResource,
@@ -94,7 +94,7 @@ export class ProductTableTns {
   );
 
   readonly products = toSignal(this.accumulatedProducts$, {
-    initialValue: [] as CreateProductDto[],
+    initialValue: [] as ProductDto[],
   });
 
   readonly dynamicColumns = computed(() =>
@@ -205,15 +205,15 @@ export class ProductTableTns {
       this.rowSelection.update((old) => functionalUpdate(updater, old)),
   }));
 
-  handleEdit(book: CreateProductDto) {
+  handleEdit(book: ProductDto) {
     this.edit.emit(book);
   }
 
-  handleEditCover(book: CreateProductDto) {
+  handleEditCover(book: ProductDto) {
     this.editCover.emit(book);
   }
 
-  handleDelete(book: CreateProductDto) {
+  handleDelete(book: ProductDto) {
     this.remove.emit(book);
   }
 }

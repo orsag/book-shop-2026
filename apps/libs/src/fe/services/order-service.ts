@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { OrderStatus, Order } from '@store/shared-models';
 import { Observable } from 'rxjs';
-import { CreateProductDto as IProduct, CreateOrderDto } from '@api';
+import { ProductDto as IProduct, CreateOrderDto } from '@api';
 import { ApiService } from './api.service';
 import { withLoadingKey } from '../core/loading.interceptor';
 

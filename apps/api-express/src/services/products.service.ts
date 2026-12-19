@@ -248,17 +248,16 @@ export class ProductsService {
   async create(createProductDto: CreateProductDto) {
     const { productType } = createProductDto;
 
-    // id/sku are server-managed: the DTO carries placeholder defaults
-    // ('default-id-123', '27Z6SGMY'), so drop them and let Prisma generate the id.
+    // id/createdAt come from Prisma defaults; sku is generated here.
     const createData: Prisma.ProductCreateInput = {
       ...omit(createProductDto, [
-        'id',
-        'sku',
         'bookDetails',
         'gameDetails',
         'gastroDetails',
         'cardDetails',
       ]),
+      isAvailable:
+        createProductDto.isAvailable ?? createProductDto.availableCount > 0,
       sku: this.generateInternalSku(),
     };
 

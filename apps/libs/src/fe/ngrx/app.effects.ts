@@ -163,7 +163,7 @@ export class AppEffects {
 
   /** Mirrors the signal store's auto-refetch on filter/page/append changes:
    *  any request-mutating action re-runs the products fetch. The storage
-   *  reducers set `productsLoading: true` atomically with those actions, so
+   *  reducers set `productsCallState: 'loading'` atomically with those actions, so
    *  the accumulator gate stays closed (no stale pages) while fetching. */
   reloadProductsOnRequest$ = createEffect(() =>
     this.actions$.pipe(

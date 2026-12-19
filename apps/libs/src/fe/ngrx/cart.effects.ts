@@ -17,7 +17,7 @@ import {
 } from 'rxjs';
 import { withLatestFrom } from 'rxjs';
 import { BookService, OrderService } from '@service';
-import { CreateProductDto as IProduct } from '@api';
+import { ProductDto as IProduct } from '@api';
 import { CartItem } from '../types';
 import {
   CART_STORAGE_KEY,

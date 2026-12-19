@@ -1,7 +1,7 @@
 import { computed, effect, inject, PLATFORM_ID } from '@angular/core';
 import { OrderStatus } from '@store/shared-models';
 import { CartItem, CartComputedSignals as CCS } from '../types';
-import { CreateProductDto } from '@api';
+import { ProductDto } from '@api';
 import {
   signalStore,
   withState,
@@ -73,7 +73,7 @@ export const CartStore = signalStore(
       bookService = inject(BookService),
       orderService = inject(OrderService),
     ) => ({
-      addToCart(product: CreateProductDto) {
+      addToCart(product: ProductDto) {
         const currentMap = store.itemsMap();
         const existing = currentMap[product.id];
 

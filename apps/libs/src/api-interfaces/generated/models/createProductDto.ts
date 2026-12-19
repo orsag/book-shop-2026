@@ -12,8 +12,6 @@ import type { GastroDto } from './gastroDto';
 import type { GiftCardDto } from './giftCardDto';
 
 export interface CreateProductDto {
-  id: string;
-  sku: string;
   name: string;
   alternativeHeadline: string;
   description: string;
@@ -24,10 +22,9 @@ export interface CreateProductDto {
      */
   discount: number;
   availableCount: number;
-  isAvailable: boolean;
+  isAvailable?: boolean;
   product_quality: string;
-  /** @nullable */
-  coverUrl?: string | null;
+  coverUrl?: string;
   productType: CreateProductDtoProductType;
   /** @nullable */
   bookDetails?: BookDto | null;
@@ -37,6 +34,4 @@ export interface CreateProductDto {
   gastroDetails?: GastroDto | null;
   /** @nullable */
   cardDetails?: GiftCardDto | null;
-  createdAt: string;
-  updatedAt: string;
 }

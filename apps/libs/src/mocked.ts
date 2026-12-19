@@ -1,9 +1,9 @@
-import { CreateProductDto } from '@api';
+import { ProductDto } from '@api';
 
 const BOOK_GRADIENT =
   'bg-gradient-to-br from-red-100 via-pink-100 to-purple-100 text-purple-900';
 
-const MOCKED_PRODUCT: CreateProductDto = {
+const MOCKED_PRODUCT: ProductDto = {
   id: '01b9d23b-0a21-409f-a28a-85f07f2d5b75',
   sku: '27Z6SGMY',
   name: 'Elegant Bamboo Chicken',

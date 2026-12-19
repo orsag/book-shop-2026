@@ -47,9 +47,11 @@ authApp.post('/register', zValidator('json', registerSchema), async (c) => {
     .insert(user)
     .values({
       id: crypto.randomUUID(),
-      email: email,
-      username: username,
+      email,
+      username,
       password: hash,
+      // Prisma's @updatedAt is client-side, so the DB column has no default
+      updatedAt: new Date().toISOString(),
     })
     .returning();
 
@@ -83,7 +85,6 @@ authApp.post('/login', zValidator('json', loginSchema), async (c) => {
   if (!isMatch) {
     throw new HTTPException(401, { message: 'Invalid credentials' });
   }
-
 
   // Create JWT Payload matching your original token
   const payload: JwtPayload = {

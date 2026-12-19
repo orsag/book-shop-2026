@@ -19,7 +19,7 @@ import {
   applyCommonProductRules,
   UpdateProductGameDtoFrontend,
 } from './form-rules.shared';
-import { GameDto, CreateProductDto as IProduct } from '@api';
+import { GameDto, ProductDto as IProduct } from '@api';
 
 @Component({
   selector: 'app-edit-game-modal',

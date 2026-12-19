@@ -9,7 +9,7 @@ import {
 import { Type } from 'class-transformer';
 
 // This handles the individual items inside the array
-class OrderItemDto {
+export class OrderItemDto {
   @IsUUID()
   @IsNotEmpty()
   productId!: string;

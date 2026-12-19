@@ -1,5 +1,5 @@
 import { Component, computed, inject, output } from '@angular/core';
-import { CreateProductDto } from '@api';
+import { ProductDto } from '@api';
 import { RouterLink } from '@angular/router';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { AppStore } from '@store';
@@ -34,9 +34,9 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
 })
 export class ProductTable {
   appStore = inject(AppStore);
-  edit = output<CreateProductDto>();
-  remove = output<CreateProductDto>();
-  editCover = output<CreateProductDto>();
+  edit = output<ProductDto>();
+  remove = output<ProductDto>();
+  editCover = output<ProductDto>();
 
   private accumulator = inject(PaginationAccumulatorService);
 
@@ -50,7 +50,7 @@ export class ProductTable {
     (res) => res?.data ?? [],
   );
 
-  trackByProductId(index: number, product: CreateProductDto): string | number {
+  trackByProductId(index: number, product: ProductDto): string | number {
     return product.id; // Assuming each product has a unique identifier
   }
 
@@ -68,15 +68,15 @@ export class ProductTable {
     }
   });
 
-  handleEdit(book: CreateProductDto) {
+  handleEdit(book: ProductDto) {
     this.edit.emit(book);
   }
 
-  handleEditCover(book: CreateProductDto) {
+  handleEditCover(book: ProductDto) {
     this.editCover.emit(book);
   }
 
-  handleDelete(book: CreateProductDto) {
+  handleDelete(book: ProductDto) {
     this.remove.emit(book);
   }
 }

@@ -1,7 +1,7 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { OrderTable, ProductTableTns } from '@component';
 import { CommonModule } from '@angular/common';
-import { CreateProductDto as IProduct } from '@api';
+import { ProductDto as IProduct } from '@api';
 import { AppStore, UserStore, CartStore } from '@store';
 import { EditBookModalComponent } from './edit-book-modal';
 import { TranslocoDirective } from '@jsverse/transloco';

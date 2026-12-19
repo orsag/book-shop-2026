@@ -5,7 +5,8 @@
  * The API description for our BookStore
  * OpenAPI spec version: 1.0
  */
+import type { ProductsControllerFindOneType } from './productsControllerFindOneType';
 
 export type ProductsControllerFindOneParams = {
-type: string;
+  type: ProductsControllerFindOneType;
 };

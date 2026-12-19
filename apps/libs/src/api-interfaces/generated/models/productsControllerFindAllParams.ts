@@ -5,13 +5,15 @@
  * The API description for our BookStore
  * OpenAPI spec version: 1.0
  */
+import type { ProductsControllerFindAllSortBy } from './productsControllerFindAllSortBy';
+import type { ProductsControllerFindAllType } from './productsControllerFindAllType';
 
 export type ProductsControllerFindAllParams = {
-type: string;
-page: number;
-limit: number;
-isDiscounted: boolean;
-search?: string;
-category?: string;
-sortBy?: string;
+  type: ProductsControllerFindAllType;
+  page: number;
+  limit: number;
+  isDiscounted: boolean;
+  search?: string;
+  category?: string;
+  sortBy?: ProductsControllerFindAllSortBy;
 };

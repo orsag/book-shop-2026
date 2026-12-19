@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { CreateProductDto as IProduct } from '@api';
+import { ProductDto as IProduct } from '@api';
 
 type Item = {
   productId: string;

@@ -19,7 +19,8 @@
       "configurations": {
         "development": {},
         "production": {}
-      }
+      },
+      "dependsOn": ["swagger-metadata"]
     },
     "prune-lockfile": {
       "dependsOn": ["build"],
@@ -79,6 +80,21 @@
         "production": {
           "buildTarget": "backend:build:production"
         }
+      },
+      "dependsOn": ["swagger-metadata"]
+    },
+    "swagger-metadata": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/src/**/*.dto.ts",
+        "{projectRoot}/src/**/*.entity.ts",
+        "{projectRoot}/src/**/*.controller.ts",
+        "{projectRoot}/scripts/generate-swagger-metadata.mjs"
+      ],
+      "outputs": ["{projectRoot}/src/metadata.ts"],
+      "options": {
+        "command": "node apps/backend/scripts/generate-swagger-metadata.mjs"
       }
     }
   }

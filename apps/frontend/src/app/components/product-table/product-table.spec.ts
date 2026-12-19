@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ProductTable } from '@component';
 import { getTranslocoModule } from '@core';
 import { computed, signal } from '@angular/core';
-import { CreateProductDto } from '@api';
+import { ProductDto } from '@api';
 import { AppStore } from '@store';
 import { PaginationAccumulatorService } from '@service';
 import { vi } from 'vitest';
@@ -22,7 +22,7 @@ describe('ProductTable', () => {
     };
 
     mockAppStore = {
-      products: signal<CreateProductDto[]>([]),
+      products: signal<ProductDto[]>([]),
       isBook: computed(() => true),
       isGame: computed(() => false),
       isGastro: computed(() => false),

@@ -15,7 +15,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { EMPTY_BOOK } from '@store/libs';
-import { CreateProductDto as IProduct, BookDto } from '@api';
+import { ProductDto as IProduct, BookDto } from '@api';
 import { CreateProductDtoProductType as ProductType } from '@api';
 import { createProduct } from '@prismaCreator';
 import { CATEGORIES } from '@store/shared-models';

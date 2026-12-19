@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { CreateProductDto } from '@api';
+import { ProductDto } from '@api';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -8,7 +8,7 @@ import { CommonModule } from '@angular/common';
   templateUrl: './overlay.component.html',
 })
 export class OverlayComponent {
-  @Input({ required: true }) product!: CreateProductDto;
+  @Input({ required: true }) product!: ProductDto;
   @Input({ required: false }) hidden!: boolean;
   /*
     id: string

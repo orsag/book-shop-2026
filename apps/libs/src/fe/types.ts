@@ -1,4 +1,4 @@
-import { CreateProductDto as IProduct } from '@api';
+import { ProductDto as IProduct } from '@api';
 import { CreateProductDtoProductType as ProductType } from '@api';
 import { Signal } from '@angular/core';
 

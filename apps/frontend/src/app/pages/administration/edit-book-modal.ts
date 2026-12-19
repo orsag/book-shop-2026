@@ -13,7 +13,7 @@ import { form, min, required, maxLength } from '@angular/forms/signals';
 import {
   EMPTY_BOOK,
 } from '@store/libs';
-import { CreateProductDto as IProduct, UpdateProductDto, BookDto } from '@api';
+import { ProductDto as IProduct, UpdateProductDto, BookDto } from '@api';
 import { CreateProductDtoProductType as ProductType } from '@api';
 import { createProduct } from '@prismaCreator';
 import { CATEGORIES } from '@store/shared-models';

@@ -4,7 +4,7 @@ import {
   inject,
   Input,
 } from '@angular/core';
-import { CreateProductDto } from '@api';
+import { ProductDto } from '@api';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { CartStore, UserStore } from '@store';
@@ -27,7 +27,7 @@ import { SinglePricePipe } from '@core';
   styleUrl: './card-small.css',
 })
 export class CardSmall {
-  @Input({ required: true }) product!: CreateProductDto;
+  @Input({ required: true }) product!: ProductDto;
   private readonly cartStore = inject(CartStore);
   readonly userStore = inject(UserStore);
   ux = inject(UXService);

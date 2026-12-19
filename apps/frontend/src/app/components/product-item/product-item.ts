@@ -6,7 +6,7 @@ import {
   Input,
   signal,
 } from '@angular/core';
-import { CreateProductDto } from '@api';
+import { ProductDto } from '@api';
 import { RouterLink } from '@angular/router';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { CartStore, UserStore } from '@store';
@@ -34,7 +34,7 @@ import { AppStore } from '@store';
   styleUrl: './product-item.css',
 })
 export class ProductItem {
-  @Input({ required: true }) product!: CreateProductDto;
+  @Input({ required: true }) product!: ProductDto;
 
   private readonly cartStore = inject(CartStore);
   private readonly appStore = inject(AppStore);

@@ -20,7 +20,7 @@ import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type {
   CreateProductDtoProductType as ProductType,
-  CreateProductDto as IProduct,
+  ProductDto as IProduct,
 } from '@api';
 import {
   ViewLayout,

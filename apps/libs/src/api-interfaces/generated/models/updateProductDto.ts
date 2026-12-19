@@ -12,14 +12,14 @@ import type { GiftCardDto } from './giftCardDto';
 import type { UpdateProductDtoProductType } from './updateProductDtoProductType';
 
 export interface UpdateProductDto {
-  name: string;
-  alternativeHeadline: string;
-  description: string;
-  price: number;
-  discount: number;
-  availableCount: number;
-  product_quality: string;
-  productType: UpdateProductDtoProductType;
+  name?: string;
+  alternativeHeadline?: string;
+  description?: string;
+  price?: number;
+  discount?: number;
+  availableCount?: number;
+  product_quality?: string;
+  productType?: UpdateProductDtoProductType;
   /** @nullable */
   bookDetails?: BookDto | null;
   /** @nullable */

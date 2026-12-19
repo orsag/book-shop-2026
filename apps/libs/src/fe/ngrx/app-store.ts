@@ -1,5 +1,12 @@
-import { createActionGroup, createReducer, createSelector, emptyProps, on, props } from '@ngrx/store';
-import { CreateProductDto as IProduct } from '@api';
+import {
+  createActionGroup,
+  createReducer,
+  createSelector,
+  emptyProps,
+  on,
+  props,
+} from '@ngrx/store';
+import { ProductDto as IProduct } from '@api';
 import { CreateProductDtoProductType as ProductType } from '@api';
 import { PaginatedProducts } from '../types';
 import {
@@ -25,6 +32,20 @@ export interface Filters {
   isDiscounted: boolean;
 }
 
+/**
+ * Lifecycle of the products request. A failure carries its message, so
+ * "loading" and "failed" can never be true at the same time.
+ */
+export type CallState = 'idle' | 'loading' | 'loaded' | { error: string };
+
+/** Readable message from whatever the HTTP layer threw (HttpErrorResponse, Error, …). */
+const errorMessage = (error: unknown): string => {
+  if (typeof error === 'object' && error && 'message' in error) {
+    return String(error.message);
+  }
+  return String(error);
+};
+
 export interface AppState {
   readonly _isMobile: boolean;
   readonly _isTablet: boolean;
@@ -36,8 +57,7 @@ export interface AppState {
   readonly customProducts: PaginatedProducts | null;
   readonly filters: Filters;
   readonly productsResponse: PaginatedProducts | null;
-  readonly productsLoading: boolean;
-  readonly productsError: unknown;
+  readonly productsCallState: CallState;
 }
 
 export interface AppStateRoot {
@@ -63,8 +83,7 @@ export const initialState: AppState = {
     isDiscounted: false,
   },
   productsResponse: null,
-  productsLoading: false,
-  productsError: null,
+  productsCallState: 'idle',
 };
 
 // ---------------------------------------------------------------------------
@@ -100,30 +119,27 @@ export const AppActions = createActionGroup({
 // ---------------------------------------------------------------------------
 // Reducer
 // ---------------------------------------------------------------------------
-export const appReducer = createReducer(
+export const appReducer = createReducer<AppState>(
   initialState,
 
   on(AppActions.updateFilters, (state, { partial }) => ({
     ...state,
     appendMode: false,
-    productsLoading: true,
-    productsError: null,
+    productsCallState: 'loading',
     filters: { ...state.filters, ...partial, page: 1 },
   })),
 
   on(AppActions.loadMore, (state) => ({
     ...state,
     appendMode: true,
-    productsLoading: true,
-    productsError: null,
+    productsCallState: 'loading',
     filters: { ...state.filters, page: state.filters.page + 1 },
   })),
 
   on(AppActions.setPage, (state, { page }) => ({
     ...state,
     appendMode: false,
-    productsLoading: true,
-    productsError: null,
+    productsCallState: 'loading',
     filters: { ...state.filters, page },
   })),
 
@@ -152,8 +168,7 @@ export const appReducer = createReducer(
     return {
       ...state,
       appendMode: false,
-      productsLoading: true,
-      productsError: null,
+      productsCallState: 'loading',
       filters: { ...state.filters, sortBy: next, page: 1 },
     };
   }),
@@ -178,22 +193,19 @@ export const appReducer = createReducer(
 
   on(AppActions.loadProducts, (state) => ({
     ...state,
-    productsLoading: true,
-    productsError: null,
+    productsCallState: 'loading',
   })),
 
   on(AppActions.productsLoaded, (state, { response }) => ({
     ...state,
     productsResponse: response,
-    productsLoading: false,
-    productsError: null,
+    productsCallState: 'loaded',
   })),
 
   on(AppActions.productsLoadError, (state, { error }) => ({
     ...state,
     productsResponse: null,
-    productsLoading: false,
-    productsError: error,
+    productsCallState: { error: errorMessage(error) },
   })),
 
   on(AppActions.customProductsLoaded, (state, { response }) => ({
@@ -282,8 +294,7 @@ export const selectTotalProducts = createSelector(
 export const selectTotalPages = createSelector(
   selectProductsResponse,
   selectAppFilters,
-  (response, filters) =>
-    Math.ceil((response?.meta.total ?? 0) / filters.limit),
+  (response, filters) => Math.ceil((response?.meta.total ?? 0) / filters.limit),
 );
 
 export const selectHasMorePage = createSelector(
@@ -297,19 +308,25 @@ export const selectIsEmpty = createSelector(
   (total) => total === 0,
 );
 
-export const selectProductsLoading = createSelector(
+export const selectProductsCallState = createSelector(
   selectAppState,
-  (state) => state.productsLoading,
+  (state) => state.productsCallState,
 );
 
+export const selectProductsLoading = createSelector(
+  selectProductsCallState,
+  (callState) => callState === 'loading',
+);
+
+/** The error message, or undefined while there is no error. */
 export const selectProductsError = createSelector(
-  selectAppState,
-  (state) => state.productsError,
+  selectProductsCallState,
+  (callState) => (typeof callState === 'object' ? callState.error : undefined),
 );
 
 export const selectHasError = createSelector(
-  selectProductsError,
-  (error) => !!error,
+  selectProductsCallState,
+  (callState) => typeof callState === 'object',
 );
 
 export const selectSearchHistory = createSelector(

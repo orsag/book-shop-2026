@@ -1,7 +1,7 @@
 import { createActionGroup, createReducer, createSelector, emptyProps, on, props } from '@ngrx/store';
 import { OrderStatus } from '@store/shared-models';
 import { CartItem } from '../types';
-import { CreateProductDto as IProduct } from '@api';
+import { ProductDto as IProduct } from '@api';
 import { CreatedOrder } from '@service';
 
 // Key for LocalStorage

@@ -1,3 +1,4 @@
+import { ApiCreatedResponse, ApiOkResponse, ApiQuery } from '@nestjs/swagger';
 import {
   Controller,
   Get,
@@ -18,6 +19,7 @@ import {
 import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
+import { ProductDto } from './dto/product.dto';
 import {
   CreateProductDtoProductType,
   DEFAULT_TYPE,
@@ -33,11 +35,20 @@ export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
   @Post()
+  @ApiCreatedResponse({ type: ProductDto })
   create(@Body() createProductDto: CreateProductDto) {
     return this.productsService.create(createProductDto);
   }
 
   @Get('')
+  // Swagger treats every @Query() as required; mark the optional ones explicitly
+  @ApiQuery({ name: 'search', required: false, type: String })
+  @ApiQuery({ name: 'category', required: false, type: String })
+  @ApiQuery({
+    name: 'sortBy',
+    required: false,
+    enum: ['price_asc', 'price_desc'],
+  })
   findAll(
     @Query('type', new DefaultValuePipe(DEFAULT_TYPE))
     type: CreateProductDtoProductType,
@@ -63,6 +74,7 @@ export class ProductsController {
   }
 
   @Get(':id')
+  @ApiOkResponse({ type: ProductDto })
   findOne(
     @Param('id') id: string,
     @Query('type') type: CreateProductDtoProductType,
@@ -72,6 +84,7 @@ export class ProductsController {
 
   @Post('list')
   @HttpCode(HttpStatus.OK)
+  @ApiOkResponse({ type: [ProductDto] })
   async getProductsByIds(@Body('ids') ids: string[]) {
     // If no IDs are provided, return an empty array immediately
     if (!ids || ids.length === 0) {
@@ -84,6 +97,7 @@ export class ProductsController {
   @Patch(':id')
   @UseInterceptors(SanitizeInterceptor)
   @UseGuards(JwtAuthGuard, AdminGuard)
+  @ApiOkResponse({ type: ProductDto })
   update(@Param('id') id: string, @Body() updateProductDto: UpdateProductDto) {
     return this.productsService.update(id, updateProductDto);
   }

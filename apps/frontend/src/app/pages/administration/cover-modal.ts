@@ -7,7 +7,7 @@ import {
   effect,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CreateProductDto as IProduct } from '@api';
+import { ProductDto as IProduct } from '@api';
 import { AppStore } from '@store';
 import { BookService, ImageUploadService } from '@service';
 import { ErrorCodes, ErrorService, NoFocusJumpDirective, RedFocusDirective } from '@core';

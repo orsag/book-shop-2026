@@ -34,7 +34,7 @@
 import { Action, createAction, createReducer, on, props } from '@ngrx/store';
 import { createSelector, createFeatureSelector } from '@ngrx/store';
 import { OrderStatus } from '@store/shared-models';
-import { CreateProductDto } from '@api';
+import { ProductDto } from '@api';
 import { CreatedOrder } from '@service';
 
 // ----------------------------------------------------------------------------
@@ -43,7 +43,7 @@ import { CreatedOrder } from '@service';
 
 /** One line item of the cart: the product plus how many times it was added. */
 export interface ClassicCartItem {
-  product: CreateProductDto;
+  product: ProductDto;
   quantity: number;
 }
 
@@ -74,7 +74,7 @@ const CLASSIC_CART_STORAGE_KEY = 'app_classic_cart_state';
 /** Add one unit of a product to the cart (or bump quantity if already there). */
 export const addToCart = createAction(
   '[Cart] Add To Cart',
-  props<{ product: CreateProductDto }>(),
+  props<{ product: ProductDto }>(),
 );
 
 /** Change quantity of a product by +/- delta. Reducer removes item at <= 0. */
@@ -100,7 +100,7 @@ export const clearCart = createAction('[Cart] Clear Cart');
 export const syncCartStart = createAction('[Cart] Sync With Server Start');
 export const syncCartSuccess = createAction(
   '[Cart] Sync With Server Success',
-  props<{ freshBooks: CreateProductDto[] }>(), // fresh prices/discounts from DB
+  props<{ freshBooks: ProductDto[] }>(), // fresh prices/discounts from DB
 );
 export const syncCartFail = createAction('[Cart] Sync With Server Fail');
 

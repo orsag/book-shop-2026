@@ -9,7 +9,7 @@ import { BookService } from './book-service';
 import { DEFAULT_MAX_LIMIT, ApiResponse } from '@store/libs';
 import {
   CreateProductDtoProductType as ProductType,
-  CreateProductDto,
+  ProductDto,
 } from '@api';
 import { PaginatedProducts } from '../types';
 
@@ -87,7 +87,7 @@ describe('BookService', () => {
       const mockProduct = {
         id: defaultProductId,
         name: defaultProductName,
-      } as unknown as CreateProductDto;
+      } as unknown as ProductDto;
 
       service
         .getOne(defaultProductId, defaultProductType)
@@ -110,7 +110,7 @@ describe('BookService', () => {
       const mockResponse = {
         id: '999',
         name: 'New Book',
-      } as unknown as CreateProductDto;
+      } as unknown as ProductDto;
 
       service.create(newProduct).subscribe((res) => {
         expect(res).toEqual(mockResponse);
@@ -142,7 +142,7 @@ describe('BookService', () => {
   });
 });
 
-const MOCK_FOUND_PRODUCTS: CreateProductDto[] = [
+const MOCK_FOUND_PRODUCTS: ProductDto[] = [
   {
     id: '01b9d23b-0a21-409f-a28a-85f07f2d5b75',
     sku: '27Z6SGMY',
