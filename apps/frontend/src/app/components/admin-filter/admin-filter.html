@@ -1,0 +1,30 @@
+<div class="flex flex-wrap items-center gap-2" *transloco="let t">
+  <label
+    appNoFocusJump
+    class="input input-sm flex w-56 items-center gap-2 bg-base-200/30 focus-within:ring-1 focus-within:ring-primary"
+  >
+    <svg lucideSearch size="16" class="opacity-40"></svg>
+    <input
+      appBlueFocus
+      type="search"
+      class="grow bg-transparent border-none! outline-none!"
+      [attr.aria-label]="t('filters.sections.search')"
+      [placeholder]="t('filters.placeholders.search')"
+      [value]="filters().search"
+      (input)="updateSearch($any($event.target).value)"
+    />
+  </label>
+
+  <select
+    class="select select-sm w-44"
+    [attr.aria-label]="t('filters.sections.categories')"
+    (change)="updateCategory($any($event.target).value)"
+  >
+    <option value="" [selected]="!filters().category">
+      {{ t('filters.sections.categories') }}: {{ t('filters.bar.all') }}
+    </option>
+    @for (cat of categories(); track cat) {
+      <option [value]="cat" [selected]="filters().category === cat">{{ cat }}</option>
+    }
+  </select>
+</div>

@@ -1,6 +1,7 @@
 {
   "common": {
     "back": "Back",
+    "search": "Search",
     "success_logout": "Logout successful.",
     "success_login": "Login successful.",
     "failed_login": "Login failed, try again.",
@@ -70,6 +71,7 @@
     "title": "✨ Discover our latest stories on the blog →"
   },
   "administration": {
+    "per_page": "per page",
     "title": "Administration",
     "subtitle": "Manage your book catalog and inventory",
     "first": "First",
@@ -135,7 +137,9 @@
     "edit": "Edit",
     "edit_cover": "Edit Cover",
     "detail": "Detail",
-    "isbn": "ISBN"
+    "isbn": "ISBN",
+    "columns": "Column settings",
+    "stock": "Stock"
   },
   "filters": {
     "sections": {

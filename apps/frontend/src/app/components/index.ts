@@ -1,5 +1,6 @@
 export * from './banner/banner';
 export * from './product-table/product-table';
+export * from './product-table-tns/product-table-tns';
 export * from './card-small/card-small';
 export * from './common/index';
 export * from './filter/filter';
@@ -9,6 +10,8 @@ export * from './form-field/form-field';
 export * from './navbar/navbar';
 export * from './order-table/order-table';
 export * from './pagination/pagination';
+export * from './admin-pagination/admin-pagination';
+export * from './admin-filter/admin-filter';
 export * from './product-item/product-item';
 export * from './theme-picker/theme-picker';
 export * from './video-player/video-player';

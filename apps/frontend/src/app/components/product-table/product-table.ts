@@ -15,7 +15,7 @@ import { PaginationAccumulatorService } from '@service';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 
 @Component({
-  selector: 'app-product-table',
+  selector: 'app-product-table-old',
   imports: [
     CommonModule,
     ScrollingModule,

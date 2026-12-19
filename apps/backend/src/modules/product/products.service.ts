@@ -8,7 +8,11 @@ import {
 } from '@book-store-2026/libs';
 import { Prisma } from '@prismalib';
 import { ProductWhereInput } from '@prismalib';
-import { DEFAULT_MAX_LIMIT, DEFAULT_PAGE, DEFAULT_TYPE } from '@book-store-2026/libs';
+import {
+  DEFAULT_MAX_LIMIT,
+  DEFAULT_PAGE,
+  DEFAULT_TYPE,
+} from '@book-store-2026/libs';
 
 @Injectable()
 export class ProductsService {
@@ -187,7 +191,6 @@ export class ProductsService {
       return `This action updates a #${id} product`;
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const {
       bookDetails,
       cardDetails,

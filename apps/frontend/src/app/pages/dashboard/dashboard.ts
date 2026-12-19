@@ -4,7 +4,7 @@ import { ProductItem, Pagination, FilterBar } from '@component';
 import { ConfigurationService, PaginationAccumulatorService } from '@service';
 import { AppStore, CartStore } from '@store';
 import { LucideChevronDown, LucideSearchX } from '@lucide/angular';
-import { VIEW_LAYOUTS } from '@store/libs';
+import { DEFAULT_MAX_LIMIT, VIEW_LAYOUTS } from '@store/libs';
 import { LoadingService, RedFocusDirective } from '@core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
@@ -53,5 +53,12 @@ export class Dashboard implements OnInit {
 
   ngOnInit() {
     this.cart.syncCartWithServer();
+
+    // The admin table lets you pick a bigger page size; the storefront always
+    // uses the default. Only reset when it differs, because updateFilters
+    // also jumps back to page 1.
+    if (this.store.filters().limit !== DEFAULT_MAX_LIMIT) {
+      this.store.updateFilters({ limit: DEFAULT_MAX_LIMIT });
+    }
   }
 }

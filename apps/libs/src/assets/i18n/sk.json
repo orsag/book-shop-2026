@@ -1,6 +1,7 @@
 {
   "common": {
     "back": "Späť",
+    "search": "Vyhladaj",
     "success_logout": "Logout úspešný.",
     "success_login": "Login úspešný.",
     "failed_login": "Login neúspešný, skúste znova.",
@@ -70,6 +71,7 @@
     "title": "✨ Objavte naše najnovšie príbehy na blogu →"
   },
   "administration": {
+    "per_page": "na stránku",
     "title": "Administrácia",
     "subtitle": "Spravujte svoj katalóg kníh a skladové zásoby",
     "first": "Prvá",
@@ -135,7 +137,9 @@
     "edit": "Upraviť",
     "edit_cover": "Upraviť obálku",
     "detail": "Detail",
-    "isbn": "ISBN"
+    "isbn": "ISBN",
+    "columns": "Stĺpce",
+    "stock": "Skladom"
   },
   "filters": {
     "sections": {

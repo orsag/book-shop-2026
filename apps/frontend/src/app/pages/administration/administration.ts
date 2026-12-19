@@ -1,5 +1,5 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { ProductTable, OrderTable } from '@component';
+import { OrderTable, ProductTableTns } from '@component';
 import { CommonModule } from '@angular/common';
 import { CreateProductDto as IProduct } from '@api';
 import { AppStore, UserStore, CartStore } from '@store';
@@ -8,14 +8,14 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { CoverModalComponent } from './cover-modal';
 import { DeleteModalComponent } from './delete-modal';
 import { LucideFaceSlightlyFrowning, LucidePlus } from '@lucide/angular';
-import { LoadingService, RedFocusDirective } from '@core';
+import { RedFocusDirective } from '@core';
 import { RouterLink } from '@angular/router';
 import { EditBookReactiveComponent } from './edit-book-reactive';
 
 @Component({
   selector: 'app-administration',
   imports: [
-    ProductTable,
+    ProductTableTns,
     LucidePlus,
     CommonModule,
     EditBookModalComponent,
@@ -35,7 +35,6 @@ export class Administration implements OnInit {
   store = inject(AppStore);
   userStore = inject(UserStore);
   cartStore = inject(CartStore);
-  loading = inject(LoadingService);
 
   selectedProduct = signal<IProduct | null>(null);
   isCoverModalOpen = signal<boolean>(false);
@@ -51,6 +50,16 @@ export class Administration implements OnInit {
       }
     }
   }
+
+  /**
+   * Only show the "Nothing found" state once a request has finished.
+   * While the resource reloads its value() is undefined, so store.isEmpty()
+   * is briefly true - using it directly would destroy and re-create the table
+   * on every page change (blink + lost sorting/filter/selection state).
+   */
+  showEmpty = computed(
+    () => !this.store.productsResource.isLoading() && this.store.isEmpty(),
+  );
 
   category = computed(() => {
     if (this.store.isBook()) {

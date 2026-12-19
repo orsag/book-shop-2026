@@ -1,0 +1,285 @@
+<div class="flex flex-col h-full w-full gap-2" *transloco="let t">
+  <!-- Toolbar: Column Visibility & Selection Actions -->
+  <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+    <div class="flex flex-wrap items-center gap-2">
+      <!-- Global search + category -->
+      <app-admin-filter />
+
+      <!-- Column Hide/Show Dropdown -->
+      <div class="dropdown">
+        <div tabindex="0" role="button" class="btn btn-sm btn-outline gap-1">
+          {{ t('book_table.columns') || 'Stĺpce' }}
+        </div>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-20 w-52 p-2 shadow border border-base-300">
+          @for (col of table.getAllLeafColumns(); track col.id) {
+            @if (col.getCanHide()) {
+              <li>
+                <label class="label cursor-pointer justify-start gap-2 py-1">
+                  <input
+                    type="checkbox"
+                    class="checkbox checkbox-xs checkbox-primary"
+                    [checked]="col.getIsVisible()"
+                    (change)="col.toggleVisibility()" />
+                  <span class="label-text text-xs">
+                    {{ col.columnDef.header ? t(col.columnDef.header + '') : col.id }}
+                  </span>
+                </label>
+              </li>
+            }
+          }
+        </ul>
+      </div>
+
+      <!-- Selected rows indicator -->
+      @if (table.getSelectedRowModel().rows.length > 0) {
+        <span class="badge badge-primary badge-sm">
+          {{ table.getSelectedRowModel().rows.length }} selected
+        </span>
+      }
+    </div>
+
+    <!-- Page navigation -->
+    <app-admin-pagination />
+  </div>
+
+  <!-- Single Table (no split cdk-virtual-scroll-viewport) -->
+  <div class="flex-1 w-full overflow-auto border border-base-200 rounded-box">
+    <table class="table table-sm table-zebra w-full table-pin-rows">
+      <thead class="sticky top-0 z-10 bg-base-100">
+        @for (headerGroup of table.getHeaderGroups(); track headerGroup.id) {
+          <tr class="text-primary font-bold border-b-2 border-primary/20 backdrop-blur-sm">
+            @for (header of headerGroup.headers; track header.id) {
+              <th
+                [class.text-center]="header.column.id === 'actions'"
+                [class.w-10]="header.column.id === 'select'"
+                class="align-top">
+                @if (!header.isPlaceholder) {
+                  <div class="flex flex-col gap-1">
+                    @if (header.column.id === 'select') {
+                      <input
+                        type="checkbox"
+                        class="checkbox checkbox-xs checkbox-primary"
+                        [checked]="table.getIsAllRowsSelected()"
+                        [indeterminate]="table.getIsSomeRowsSelected()"
+                        (change)="table.toggleAllRowsSelected()" />
+                    } @else {
+                      <!-- Sortable Header Label -->
+                      <button
+                        type="button"
+                        class="flex items-center gap-1 hover:opacity-80 text-left font-bold"
+                        [class.cursor-pointer]="header.column.getCanSort()"
+                        [class.justify-center]="header.column.id === 'actions'"
+                        (click)="header.column.getToggleSortingHandler()?.($event)">
+                        <span>{{ t(header.column.columnDef.header + '') }}</span>
+                        @if (header.column.getIsSorted() === 'asc') {
+                          <span class="text-xs">▲</span>
+                        } @else if (header.column.getIsSorted() === 'desc') {
+                          <span class="text-xs">▼</span>
+                        }
+                      </button>
+
+                      <!-- Per-Column Search Input -->
+                      @if (header.column.id === 'status') {
+                        <!-- Status has only two states: select instead of text search -->
+                        <select
+                          class="select select-xs font-normal w-full min-w-[90px]"
+                          [value]="header.column.getFilterValue() ?? ''"
+                          (change)="header.column.setFilterValue($any($event.target).value || undefined)"
+                          (click)="$event.stopPropagation()">
+                          <option value="">{{ t('filters.bar.all') }}</option>
+                          <option value="available">{{ t('book_table.available') }}</option>
+                          <option value="soldOut">{{ t('book_table.soldOut') }}</option>
+                        </select>
+                      } @else if (header.column.getCanFilter()) {
+                        <input
+                          type="text"
+                          class="input input-xs input-bordered font-normal w-full min-w-[90px]"
+                          [placeholder]="t('common.search') || 'Hľadať...'"
+                          [value]="header.column.getFilterValue() ?? ''"
+                          (input)="header.column.setFilterValue($any($event.target).value)"
+                          (click)="$event.stopPropagation()" />
+                      }
+                    }
+                  </div>
+                }
+              </th>
+            }
+          </tr>
+        }
+      </thead>
+
+      <tbody>
+        @for (row of table.getRowModel().rows; track row.id) {
+          @let product = row.original;
+          <tr
+            class="item hover:bg-base-200/30 transition-colors group h-[54px]"
+            [ngClass]="{ 'bg-primary/5': row.getIsSelected() }">
+          @for (cell of row.getVisibleCells(); track cell.id) {
+            @switch (cell.column.id) {
+              @case ('select') {
+                <td>
+                  <input
+                    type="checkbox"
+                    class="checkbox checkbox-xs checkbox-primary"
+                    [checked]="row.getIsSelected()"
+                    [disabled]="!row.getCanSelect()"
+                    (click)="row.getToggleSelectedHandler()($event)" />
+                </td>
+              }
+
+              @case ('name') {
+                <td>
+                  @if (appStore.isBook()) {
+                    @let bookDetails = product.bookDetails;
+                    <div class="font-bold text-sm truncate w-[200px] max-w-[200px]">
+                      <a [routerLink]="['/product', product.id]">{{ product.name }}</a>
+                    </div>
+                    <div class="text-[10px] opacity-50 italic truncate w-[200px] max-w-[200px]">
+                      {{ bookDetails?.author }}
+                    </div>
+                  } @else if (appStore.isGame()) {
+                    @let gameDetails = product.gameDetails;
+                    <div class="font-bold text-sm">
+                      <a [routerLink]="['/product', product.id]">{{ product.name }}</a>
+                    </div>
+                    <div class="text-[10px] opacity-50 italic">
+                      {{ gameDetails?.brand }}
+                    </div>
+                  } @else if (appStore.isGastro()) {
+                    @let gastroDetails = product.gastroDetails;
+                    <div class="font-bold text-sm">
+                      <a [routerLink]="['/product', product.id]">{{ product.name }}</a>
+                    </div>
+                    <div class="text-[10px] opacity-50 italic">
+                      {{ gastroDetails?.brand }}
+                    </div>
+                  }
+                </td>
+              }
+
+              @case ('colOne') {
+                <td>
+                  @if (appStore.isBook()) {
+                    @let bookDetails = product.bookDetails;
+                    <div class="font-bold text-sm truncate w-[200px] max-w-[200px]">
+                      {{ bookDetails?.publisher }}
+                    </div>
+                    <div class="text-[10px] opacity-50 italic truncate w-[200px] max-w-[200px]">
+                      {{ bookDetails?.publishedDate | date:'mediumDate' }}
+                    </div>
+                  } @else if (appStore.isGame()) {
+                    <div class="font-bold text-sm">{{ product.gameDetails?.producer }}</div>
+                  } @else if (appStore.isGastro()) {
+                    <div class="font-bold text-sm">{{ product.gastroDetails?.producer }}</div>
+                  }
+                </td>
+              }
+
+              @case ('colTwo') {
+                <td>
+                  @if (appStore.isBook()) {
+                    <div class="font-normal truncate w-[126px] max-w-[126px]">
+                      {{ product.bookDetails?.isbn }}
+                    </div>
+                  } @else if (appStore.isGame()) {
+                    <div class="font-normal">{{ product.gameDetails?.category }}</div>
+                  } @else if (appStore.isGastro()) {
+                    <div class="font-normal">{{ product.gastroDetails?.category }}</div>
+                  }
+                </td>
+              }
+
+              @case ('availableCount') {
+                <td>
+                  <div class="font-normal">{{ product.availableCount }}</div>
+                </td>
+              }
+
+              @case ('price') {
+                <td>
+                  <div class="flex flex-col items-start gap-0.5">
+                      <span class="font-bold text-sm text-success">
+                        {{ product | singlePrice | currency:'EUR':'symbol':'1.2-2':'sk-SK' }}
+                      </span>
+
+                    @if (product.discount > 0) {
+                      <span class="text-[10px] line-through opacity-40">
+                          {{ product.price | currency:'EUR':'symbol':'1.2-2':'sk-SK' }}
+                        </span>
+                    }
+                  </div>
+                </td>
+              }
+
+              @case ('status') {
+                <td style="min-width: 100px;">
+                  <div class="flex items-center justify-start">
+                    @let isAvailable = cell.getValue();
+                    @if (isAvailable) {
+                      <span class="badge badge-neutral badge-xs font-bold uppercase py-2 px-2 text-[9px] text-white">
+                        {{ t('book_table.available') }}
+                      </span>
+                    } @else {
+                      <span class="badge badge-error badge-xs font-bold uppercase py-2 px-2 text-[9px] text-white">
+                        {{ t('book_table.soldOut') }}
+                      </span>
+                    }
+                  </div>
+                </td>
+              }
+
+              @case ('actions') {
+                <td class="text-right whitespace-nowrap">
+                  <div class="flex justify-end gap-1">
+                    <button
+                      (click)="handleDelete(product)"
+                      [attr.data-tip]="t('book_table.delete')"
+                      type="button"
+                      class="btn btn-ghost tooltip btn-xs btn-circle text-primary hover:bg-primary/10 transition-colors"
+                      title="Vymazať">
+                      <svg lucideTrash size="20"></svg>
+                    </button>
+
+                    <button
+                      (click)="handleEdit(product)"
+                      [attr.data-tip]="t('book_table.edit')"
+                      type="button"
+                      class="btn btn-ghost tooltip btn-xs btn-circle text-primary hover:bg-primary/10 transition-colors"
+                      title="Upraviť">
+                      <svg lucidePencil size="20"></svg>
+                    </button>
+
+                    <button
+                      (click)="handleEditCover(product)"
+                      [attr.data-tip]="t('book_table.edit_cover')"
+                      type="button"
+                      class="btn btn-ghost tooltip btn-xs btn-circle text-primary hover:bg-primary/10 transition-colors"
+                      title="Upraviť Obal">
+                      <svg lucideImagePlus size="20"></svg>
+                    </button>
+
+                    <button
+                      [attr.data-tip]="t('book_table.detail')"
+                      type="button"
+                      class="btn btn-ghost tooltip btn-xs btn-circle text-primary hover:bg-primary/10 transition-colors"
+                      [routerLink]="['/product', product.id]"
+                      title="Detail">
+                      <svg lucideChevronsRight size="20"></svg>
+                    </button>
+                  </div>
+                </td>
+              }
+            }
+          }
+          </tr>
+        } @empty {
+          <tr>
+            <td [attr.colspan]="table.getVisibleLeafColumns().length" class="text-center py-8 opacity-60">
+              {{ t('book_table.noResults') || 'Žiadne položky' }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
