@@ -7,18 +7,28 @@ import { jwtAuthMiddleware } from '../guards/auth.middleware';
 import { DEFAULT_MAX_LIMIT, DEFAULT_PAGE, DEFAULT_TYPE } from '@store/libs';
 import { rateLimiter } from 'hono-rate-limiter';
 import { securityLogger } from '../guards/logger.middleware';
-import { eq, asc, desc, count, inArray, gt, and, ilike, sql } from 'drizzle-orm';
+import {
+  eq,
+  asc,
+  desc,
+  count,
+  inArray,
+  gt,
+  and,
+  ilike,
+  sql,
+} from 'drizzle-orm';
 import { db } from '../db';
 import {
   product,
   book,
   game,
   gastro,
-  aggregateRating,
   giftCard,
   orderItem,
 } from '../../drizzle/schema';
 import { HTTPException } from 'hono/http-exception';
+import { omit } from 'es-toolkit';
 
 const productApp = new Hono<HonoEnv>();
 
@@ -70,6 +80,69 @@ const getIdsBodySchema = z.object({
   ids: z.array(z.string()),
 });
 
+// --- REQUEST BODY TYPES (derived from the Drizzle schema) ---
+// `id`, `sku`, `productId` and timestamps are always set by the server.
+type ProductInsert = typeof product.$inferInsert;
+type ServerManaged = 'id' | 'sku' | 'createdAt' | 'updatedAt';
+type DetailsInput<T> = Omit<T, 'id' | 'productId'> & {
+  id?: string;
+  productId?: string;
+};
+
+type CreateProductBody = Omit<ProductInsert, ServerManaged> & {
+  bookDetails?: DetailsInput<typeof book.$inferInsert>;
+  gameDetails?: DetailsInput<typeof game.$inferInsert>;
+  gastroDetails?: DetailsInput<typeof gastro.$inferInsert>;
+  cardDetails?: DetailsInput<typeof giftCard.$inferInsert>;
+};
+
+type UpdateProductBody = Partial<Omit<ProductInsert, ServerManaged>> & {
+  bookDetails?: Partial<DetailsInput<typeof book.$inferInsert>>;
+  gameDetails?: Partial<DetailsInput<typeof game.$inferInsert>>;
+  gastroDetails?: Partial<DetailsInput<typeof gastro.$inferInsert>>;
+  cardDetails?: Partial<DetailsInput<typeof giftCard.$inferInsert>>;
+};
+
+// --- HELPERS ---
+const DETAIL_KEYS = [
+  'bookDetails',
+  'gameDetails',
+  'gastroDetails',
+  'cardDetails',
+] as const;
+
+/** Drop client-sent ids from a details object; the server owns id/productId. */
+const stripIds = <T extends { id?: unknown; productId?: unknown }>(
+  details: T,
+) => omit(details, ['id', 'productId']);
+
+const hasFields = (obj: object) => Object.keys(obj).length > 0;
+
+type DetailRows = {
+  Book?: typeof book.$inferSelect | null;
+  Game?: typeof game.$inferSelect | null;
+  Gastro?: typeof gastro.$inferSelect | null;
+  GiftCard?: typeof giftCard.$inferSelect | null;
+};
+
+/**
+ * Prisma-style response: the product row plus its joined details under
+ * bookDetails / gameDetails / gastroDetails / cardDetails. Built in one
+ * expression so TypeScript infers the shape - no `as any` needed.
+ */
+const withDetails = <P extends { productType: string }>(
+  productRow: P,
+  { Book, Game, Gastro, GiftCard }: DetailRows,
+) => ({
+  ...productRow,
+  ...(productRow.productType === 'BOOK' && Book && { bookDetails: Book }),
+  ...(productRow.productType === 'GAME' && Game && { gameDetails: Game }),
+  ...(productRow.productType === 'GASTRO' &&
+    Gastro && { gastroDetails: Gastro }),
+  ...(productRow.productType === 'GIFT_CARD' &&
+    GiftCard && { cardDetails: GiftCard }),
+});
+
 // --- ROUTES ---
 
 // 1. GET ALL PRODUCTS (with query parameters, pagination, and fuzzy search)
@@ -113,7 +186,6 @@ productApp.get('/', zValidator('query', findAllQuerySchema), async (c) => {
       Book: book,
       Game: game,
       Gastro: gastro,
-      Rating: aggregateRating,
       // This calculates the count matching the where clause BEFORE limit/offset is applied
       totalCount: sql<number>`count(*) over()`.mapWith(Number),
     })
@@ -121,7 +193,6 @@ productApp.get('/', zValidator('query', findAllQuerySchema), async (c) => {
     .leftJoin(book, eq(product.id, book.productId))
     .leftJoin(game, eq(product.id, game.productId))
     .leftJoin(gastro, eq(product.id, gastro.productId))
-    .leftJoin(aggregateRating, eq(product.id, aggregateRating.productId))
     .where(and(...filters))
     .limit(limit)
     .offset(offset)
@@ -131,15 +202,7 @@ productApp.get('/', zValidator('query', findAllQuerySchema), async (c) => {
   const total = rawResults[0]?.totalCount ?? 0;
 
   // 4. Format the final JSON output
-  const formattedData = rawResults.map((row) => {
-    const item = { ...row.Product } as any;
-
-    if (type === 'BOOK' && row.Book) item.bookDetails = row.Book;
-    if (type === 'GAME' && row.Game) item.gameDetails = row.Game;
-    if (type === 'GASTRO' && row.Gastro) item.gastroDetails = row.Gastro;
-
-    return item;
-  });
+  const formattedData = rawResults.map((row) => withDetails(row.Product, row));
 
   return c.json({
     data: formattedData,
@@ -155,20 +218,17 @@ productApp.get('/', zValidator('query', findAllQuerySchema), async (c) => {
 // 2. GET SINGLE PRODUCT
 productApp.get('/:id', async (c) => {
   const id = c.req.param('id');
-  const type = c.req.query('type') || 'BOOK';
 
   // Query product and all possible relation tables in one single JOIN query
   const [row] = await db
     .select({
       Product: product,
-      Rating: aggregateRating,
       Book: book,
       Game: game,
       Gastro: gastro,
       GiftCard: giftCard,
     })
     .from(product)
-    .leftJoin(aggregateRating, eq(product.id, aggregateRating.productId))
     .leftJoin(book, eq(product.id, book.productId))
     .leftJoin(game, eq(product.id, game.productId))
     .leftJoin(gastro, eq(product.id, gastro.productId))
@@ -182,20 +242,7 @@ productApp.get('/:id', async (c) => {
   }
 
   // Flatten the response so it looks exactly like the Prisma object structure
-  const formattedProduct = {
-    ...row.Product,
-    rating: row.Rating || null, // rating is included by default
-  } as any;
-
-  // Conditionally append the details matching the type parameter
-  if (type === 'BOOK' && row.Book) formattedProduct.bookDetails = row.Book;
-  if (type === 'GAME' && row.Game) formattedProduct.gameDetails = row.Game;
-  if (type === 'GASTRO' && row.Gastro)
-    formattedProduct.gastroDetails = row.Gastro;
-  if (type === 'GIFT_CARD' && row.GiftCard)
-    formattedProduct.cardDetails = row.GiftCard;
-
-  return c.json(formattedProduct);
+  return c.json(withDetails(row.Product, row));
 });
 
 // 3. POST /LIST (Get many products by ID array)
@@ -222,112 +269,72 @@ productApp.post(
   adminMiddleware,
   adminLimiter,
   async (c) => {
-    const body = await c.req.json();
-    const {
-      bookDetails,
-      gameDetails,
-      gastroDetails,
-      cardDetails,
-      ...productData
-    } = body;
+    const body = await c.req.json<CreateProductBody>();
+    const { productType } = body;
+    const productData = omit(body, DETAIL_KEYS);
 
-    // Generate a random, unique ID for the new product
-    const productId = crypto.randomUUID();
-    const sku = generateInternalSku();
-
-    // Run everything inside a transaction
     const result = await db.transaction(async (tx) => {
-      // 1. Create parent Product
+      // 1. Create parent Product. Client data first, so it can never
+      //    override the server-generated id/sku/updatedAt.
       const [newProduct] = await tx
         .insert(product)
         .values({
-          id: productId,
-          sku,
           ...productData,
-          updatedAt: new Date().toISOString(), // Ensure you set updatedAt to match schema requirements
-        })
-        .returning();
-
-      // 2. Create the empty starting Rating
-      const [ratingRecord] = await tx
-        .insert(aggregateRating)
-        .values({
           id: crypto.randomUUID(),
-          productId: newProduct.id,
-          ratingValue: 0,
-          ratingCount: 0,
-          bestRating: 5,
-          worstRating: 1,
+          sku: generateInternalSku(),
+          updatedAt: new Date().toISOString(),
         })
         .returning();
 
-      // 3. Create conditional type details
-      let bookRecord = null;
-      let gameRecord = null;
-      let gastroRecord = null;
-      let cardRecord = null;
+      const detailRow = <T extends { id?: unknown; productId?: unknown }>(
+        details: T,
+      ) => ({
+        ...stripIds(details),
+        id: crypto.randomUUID(),
+        productId: newProduct.id,
+      });
 
-      if (body.productType === 'BOOK' && bookDetails) {
-        const { id, productId: _, ...bookData } = bookDetails;
-        const [inserted] = await tx
-          .insert(book)
-          .values({
-            id: crypto.randomUUID(),
-            productId: newProduct.id,
-            ...bookData,
-          })
-          .returning();
-        bookRecord = inserted;
+      // 2. Create the type-specific details
+      switch (productType) {
+        case 'BOOK': {
+          const [bookDetails] = body.bookDetails
+            ? await tx
+                .insert(book)
+                .values(detailRow(body.bookDetails))
+                .returning()
+            : [null];
+          return { ...newProduct, bookDetails };
+        }
+        case 'GAME': {
+          const [gameDetails] = body.gameDetails
+            ? await tx
+                .insert(game)
+                .values(detailRow(body.gameDetails))
+                .returning()
+            : [null];
+          return { ...newProduct, gameDetails };
+        }
+        case 'GASTRO': {
+          const [gastroDetails] = body.gastroDetails
+            ? await tx
+                .insert(gastro)
+                .values(detailRow(body.gastroDetails))
+                .returning()
+            : [null];
+          return { ...newProduct, gastroDetails };
+        }
+        case 'GIFT_CARD': {
+          const [cardDetails] = body.cardDetails
+            ? await tx
+                .insert(giftCard)
+                .values(detailRow(body.cardDetails))
+                .returning()
+            : [null];
+          return { ...newProduct, cardDetails };
+        }
+        default:
+          return newProduct;
       }
-
-      if (body.productType === 'GAME' && gameDetails) {
-        const { id, productId: _, ...gameData } = gameDetails;
-        const [inserted] = await tx
-          .insert(game)
-          .values({
-            id: crypto.randomUUID(),
-            productId: newProduct.id,
-            ...gameData,
-          })
-          .returning();
-        gameRecord = inserted;
-      }
-
-      if (body.productType === 'GASTRO' && gastroDetails) {
-        const { id, productId: _, ...gastroData } = gastroDetails;
-        const [inserted] = await tx
-          .insert(gastro)
-          .values({
-            id: crypto.randomUUID(),
-            productId: newProduct.id,
-            ...gastroData,
-          })
-          .returning();
-        gastroRecord = inserted;
-      }
-
-      if (body.productType === 'GIFT_CARD' && cardDetails) {
-        const { id, productId: _, ...cardData } = cardDetails;
-        const [inserted] = await tx
-          .insert(giftCard)
-          .values({
-            id: crypto.randomUUID(),
-            productId: newProduct.id,
-            ...cardData,
-          })
-          .returning();
-        cardRecord = inserted;
-      }
-
-      // 4. Construct response payload that exactly matches what Prisma returned
-      return {
-        ...newProduct,
-        rating: ratingRecord,
-        ...(body.productType === 'BOOK' && { bookDetails: bookRecord }),
-        ...(body.productType === 'GAME' && { gameDetails: gameRecord }),
-        ...(body.productType === 'GASTRO' && { gastroDetails: gastroRecord }),
-        ...(body.productType === 'GIFT_CARD' && { cardDetails: cardRecord }),
-      };
     });
 
     return c.json(result, 201);
@@ -342,7 +349,7 @@ productApp.patch(
   adminLimiter,
   async (c) => {
     const id = c.req.param('id');
-    const updateProductDto = await c.req.json();
+    const updateProductDto = await c.req.json<UpdateProductBody>();
 
     if (!id) {
       throw new HTTPException(400, { message: 'Invalid product ID' });
@@ -359,24 +366,20 @@ productApp.patch(
       return c.json({ error: `Product with ID ${id} not found` }, 404);
     }
 
-    const {
-      bookDetails,
-      cardDetails,
-      gameDetails,
-      gastroDetails,
-      ...restProps
-    } = updateProductDto;
+    const productUpdate = omit(updateProductDto, DETAIL_KEYS);
+    const { bookDetails, gameDetails, gastroDetails, cardDetails } =
+      updateProductDto;
 
     // 2. Perform updates atomically inside a transaction
     const updatedProduct = await db.transaction(async (tx) => {
       let parentProduct = selectedProduct;
 
       // A. Update parent Product table if fields are provided
-      if (Object.keys(restProps).length > 0) {
+      if (hasFields(productUpdate)) {
         const [updated] = await tx
           .update(product)
           .set({
-            ...restProps,
+            ...productUpdate,
             updatedAt: new Date().toISOString(), // Always update timestamp
           })
           .where(eq(product.id, id))
@@ -385,45 +388,35 @@ productApp.patch(
         parentProduct = updated;
       }
 
-      // B. Conditionally update specific details based on type
-      if (selectedProduct.productType === 'BOOK' && bookDetails) {
-        const { id: _, productId: __, ...bookUpdateData } = bookDetails;
-        if (Object.keys(bookUpdateData).length > 0) {
-          await tx
-            .update(book)
-            .set(bookUpdateData)
-            .where(eq(book.productId, id));
+      // B. Update the details matching the stored product type
+      //    (Drizzle throws on an empty .set(), hence the hasFields checks)
+      switch (selectedProduct.productType) {
+        case 'BOOK': {
+          const data = bookDetails && stripIds(bookDetails);
+          if (data && hasFields(data))
+            await tx.update(book).set(data).where(eq(book.productId, id));
+          break;
         }
-      }
-
-      if (selectedProduct.productType === 'GAME' && gameDetails) {
-        const { id: _, productId: __, ...gameUpdateData } = gameDetails;
-        if (Object.keys(gameUpdateData).length > 0) {
-          await tx
-            .update(game)
-            .set(gameUpdateData)
-            .where(eq(game.productId, id));
+        case 'GAME': {
+          const data = gameDetails && stripIds(gameDetails);
+          if (data && hasFields(data))
+            await tx.update(game).set(data).where(eq(game.productId, id));
+          break;
         }
-      }
-
-      if (selectedProduct.productType === 'GASTRO' && gastroDetails) {
-        const { id: _, productId: __, ...gastroUpdateData } = gastroDetails;
-        if (Object.keys(gastroUpdateData).length > 0) {
-          await tx
-            .update(gastro)
-            .set(gastroUpdateData)
-            .where(eq(gastro.productId, id));
+        case 'GASTRO': {
+          const data = gastroDetails && stripIds(gastroDetails);
+          if (data && hasFields(data))
+            await tx.update(gastro).set(data).where(eq(gastro.productId, id));
+          break;
         }
-      }
-
-      // Note: Added support for GIFT_CARD updates (which was missing in the original Prisma code!)
-      if (selectedProduct.productType === 'GIFT_CARD' && cardDetails) {
-        const { id: _, productId: __, ...cardUpdateData } = cardDetails;
-        if (Object.keys(cardUpdateData).length > 0) {
-          await tx
-            .update(giftCard)
-            .set(cardUpdateData)
-            .where(eq(giftCard.productId, id));
+        case 'GIFT_CARD': {
+          const data = cardDetails && stripIds(cardDetails);
+          if (data && hasFields(data))
+            await tx
+              .update(giftCard)
+              .set(data)
+              .where(eq(giftCard.productId, id));
+          break;
         }
       }
 

@@ -4,6 +4,7 @@ import { prisma } from '@prismalib';
 import { LoginDto } from '../dto/login.dto';
 import { RegisterDto } from '../dto/register.dto';
 import * as bcrypt from 'bcryptjs';
+import { omit } from 'es-toolkit';
 
 export class AuthService {
   private readonly jwtSecret: string;
@@ -23,7 +24,7 @@ export class AuthService {
         data: { email: dto.email, username: dto.username, password: hash },
       });
       return user;
-    } catch (err) {
+    } catch {
       throw new Error('Username or email already exists');
     }
   }
@@ -59,10 +60,8 @@ export class AuthService {
       expiresIn: '1d', // Or configure as desired
     });
 
-    const { password, ...result } = user;
-
     return {
-      user: result,
+      user: omit(user, ['password']),
       access_token: token,
     };
   }
@@ -102,7 +101,7 @@ export class AuthService {
   }
 
   async updateFavorites(username: string, favorites: string[]) {
-    const updatedUser: any = prisma.user.update({
+    const updatedUser = prisma.user.update({
       where: { username: username.toLowerCase() },
       data: { favorites: favorites },
     });
@@ -113,7 +112,7 @@ export class AuthService {
     username: string,
     updates: { email?: string; phoneNumber?: string; theme?: string },
   ) {
-    const updatedUser: any = prisma.user.update({
+    const updatedUser = prisma.user.update({
       where: { username: username.toLowerCase() },
       data: {
         email: updates.email,

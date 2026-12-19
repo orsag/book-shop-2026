@@ -51,7 +51,7 @@ export class AuthController {
     @Body() body: { email: string; username: string; password: string },
     @Res({ passthrough: true }) res: Response,
   ) {
-    const { user } = await this.authService.register(body);
+    const user = await this.authService.register(body);
     // Auto-login: sign a token and set cookie so user is immediately authenticated
     const access_token = await this.authService.signToken(user);
     res.cookie(COOKIE_NAME, access_token, authCookieOptions());

@@ -1,6 +1,6 @@
 {
   "name": "book-store-2026",
-  "version": "3.55",
+  "version": "3.56",
   "license": "MIT",
   "scripts": {
     "reset": "npx nx reset",
@@ -69,6 +69,7 @@
     "dompurify": "3.5.1",
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.45.4",
+    "es-toolkit": "^1.54.0",
     "express": "^5.3.0",
     "helmet": "^8.3.0",
     "hono": "5.0.3",

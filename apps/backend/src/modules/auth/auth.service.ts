@@ -9,6 +9,7 @@ import { LoginDto } from './dto/login.dto';
 import * as bcrypt from 'bcryptjs';
 import { JwtService } from '@nestjs/jwt';
 import { RegisterDto } from './dto/register.dto';
+import { omit } from 'es-toolkit';
 
 @Injectable()
 export class AuthService {
@@ -20,12 +21,11 @@ export class AuthService {
   async register(dto: RegisterDto) {
     const hash = await bcrypt.hash(dto.password, 10);
     try {
-      const user: any = await this.prisma.user.create({
+      const user = await this.prisma.user.create({
         data: { email: dto.email, username: dto.username, password: hash },
       });
-      delete user.password;
-      return user;
-    } catch (err) {
+      return omit(user, ['password']);
+    } catch {
       throw new ConflictException('Username or email already exists');
     }
   }
@@ -48,23 +48,21 @@ export class AuthService {
       isAdmin: user.isAdmin,
     };
 
-    const { password, ...result } = user;
     return {
-      user: result,
+      user: omit(user, ['password']),
       access_token: await this.jwtService.signAsync(payload),
     };
   }
 
   async findByUsername(username: string) {
-    const user: any = await this.prisma.user.findUnique({
+    const user = await this.prisma.user.findUnique({
       where: { username: username.toLowerCase() },
     });
 
     if (!user) {
       throw new NotFoundException(`User ${username} not found`);
     }
-    delete user.password;
-    return user;
+    return omit(user, ['password']);
   }
 
   async logout(username: string) {
@@ -77,8 +75,8 @@ export class AuthService {
       throw new NotFoundException('User not found');
     }
 
-    // Optional: You could update a field like `lastActive` here
-    this.prisma.user.update({
+    // Prisma queries are lazy - without await this update never runs
+    await this.prisma.user.update({
       where: { username: username.toLowerCase() },
       data: {
         lastLogin: new Date(),
@@ -92,16 +90,19 @@ export class AuthService {
   }
 
   async updateFavorites(username: string, favorites: string[]) {
-    const updatedUser: any = await this.prisma.user.update({
+    const updatedUser = await this.prisma.user.update({
       where: { username: username.toLowerCase() },
-      data: { favorites: favorites },
+      data: { favorites },
     });
-
-    const { password, ...result } = updatedUser;
-    return result;
+    return omit(updatedUser, ['password']);
   }
 
-  async signToken(user: { id: string; email: string; username: string; isAdmin: boolean }) {
+  async signToken(user: {
+    id: string;
+    email: string;
+    username: string;
+    isAdmin: boolean;
+  }) {
     const payload = {
       sub: user.id,
       email: user.email,
@@ -115,7 +116,7 @@ export class AuthService {
     username: string,
     updates: { email?: string; phoneNumber?: string; theme?: string },
   ) {
-    const updatedUser: any = this.prisma.user.update({
+    const updatedUser = await this.prisma.user.update({
       where: { username: username.toLowerCase() },
       data: {
         email: updates.email,
@@ -124,7 +125,6 @@ export class AuthService {
         // isAdmin and favorites are NEVER touched here
       },
     });
-    const { password, ...result } = updatedUser;
-    return result;
+    return omit(updatedUser, ['password']);
   }
 }

@@ -120,7 +120,7 @@ export class CreateProductDto implements ICreateProductDto {
   product_quality!: string;
   @IsOptional()
   @IsString()
-  coverUrl?: string | null;
+  coverUrl?: string;
   @IsString()
   @IsIn(['BOOK', 'GAME', 'GASTRO', 'GIFT_CARD'], {
     message: 'category must be one of: BOOK, GAME, GASTRO, GIFT_CARD',

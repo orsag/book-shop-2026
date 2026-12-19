@@ -13,6 +13,21 @@ import {
   DEFAULT_PAGE,
   DEFAULT_TYPE,
 } from '@book-store-2026/libs';
+import { omit } from 'es-toolkit';
+
+/** Which nested relation holds the type-specific details for each product type. */
+const PRODUCT_RELATION_KEY = {
+  BOOK: 'bookDetails',
+  GAME: 'gameDetails',
+  GASTRO: 'gastroDetails',
+  GIFT_CARD: 'cardDetails',
+} as const satisfies Partial<
+  Record<CreateProductDtoProductType, keyof Prisma.ProductCreateInput>
+>;
+
+const nestedCreate = <T extends { id?: unknown; productId?: unknown }>(
+  details: T,
+) => ({ create: omit(details, ['id', 'productId']) });
 
 @Injectable()
 export class ProductsService {
@@ -191,57 +206,24 @@ export class ProductsService {
       return `This action updates a #${id} product`;
     }
 
-    const {
-      bookDetails,
-      cardDetails,
-      gameDetails,
-      gastroDetails,
-      ...restProps
-    } = updateProduct;
+    const updateData: Prisma.ProductUpdateInput = omit(updateProduct, [
+      'bookDetails',
+      'cardDetails',
+      'gameDetails',
+      'gastroDetails',
+    ]);
 
-    // Construct the update object matching Prisma's type requirements
-    const updateData: Prisma.ProductUpdateInput = {
-      ...restProps,
-    };
+    const relationKey = {
+      BOOK: 'bookDetails',
+      GAME: 'gameDetails',
+      GASTRO: 'gastroDetails',
+    } as const;
 
-    if (selectedProduct.productType === 'BOOK' && updateProduct.bookDetails) {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const bookUpdateData = (({ id, productId, ...rest }) => rest)(
-        updateProduct.bookDetails,
-      );
-
-      updateData.bookDetails = {
-        update: {
-          ...bookUpdateData, // Modify properties nested under the relation
-        },
-      };
-    }
-
-    if (selectedProduct.productType === 'GAME' && updateProduct.gameDetails) {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const gameUpdateData = (({ id, productId, ...rest }) => rest)(
-        updateProduct.gameDetails,
-      );
-      updateData.gameDetails = {
-        update: {
-          ...gameUpdateData,
-        },
-      };
-    }
-
-    if (
-      selectedProduct.productType === 'GASTRO' &&
-      updateProduct.gastroDetails
-    ) {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const gastroUpdateData = (({ id, productId, ...rest }) => rest)(
-        updateProduct.gastroDetails,
-      );
-      updateData.gastroDetails = {
-        update: {
-          ...gastroUpdateData,
-        },
-      };
+    const key =
+      relationKey[selectedProduct.productType as keyof typeof relationKey];
+    const details = key && updateProduct[key];
+    if (details) {
+      updateData[key] = { update: omit(details, ['id', 'productId']) };
     }
 
     return this.prisma.product.update({
@@ -307,58 +289,45 @@ export class ProductsService {
   }
 
   create(createProductDto: CreateProductDto) {
-    // 1. Separate nested relations from the core product properties
-    const {
-      bookDetails,
-      gameDetails,
-      gastroDetails,
-      cardDetails,
-      ...productData
-    } = createProductDto;
+    const { productType } = createProductDto;
 
-    // 2. Build the Prisma configuration for nested creation
-    const createData: any = {
-      ...productData,
+    // id/sku are server-managed: the DTO carries placeholder defaults
+    // ('default-id-123', '27Z6SGMY'), so drop them and let Prisma generate the id.
+    const createData: Prisma.ProductCreateInput = {
+      ...omit(createProductDto, [
+        'id',
+        'sku',
+        'bookDetails',
+        'gameDetails',
+        'gastroDetails',
+        'cardDetails',
+      ]),
       sku: this.generateInternalSku(),
     };
 
-    if (createProductDto.productType === 'BOOK' && bookDetails) {
-      const { id, productId, ...bookData } = bookDetails;
-      createData.bookDetails = {
-        create: bookData,
-      };
+    // Nested create for the type-specific details (client ids are ignored).
+    const { bookDetails, gameDetails, gastroDetails, cardDetails } =
+      createProductDto;
+    switch (productType) {
+      case 'BOOK':
+        if (bookDetails) createData.bookDetails = nestedCreate(bookDetails);
+        break;
+      case 'GAME':
+        if (gameDetails) createData.gameDetails = nestedCreate(gameDetails);
+        break;
+      case 'GASTRO':
+        if (gastroDetails)
+          createData.gastroDetails = nestedCreate(gastroDetails);
+        break;
+      case 'GIFT_CARD':
+        if (cardDetails) createData.cardDetails = nestedCreate(cardDetails);
+        break;
     }
 
-    if (createProductDto.productType === 'GAME' && gameDetails) {
-      const { id, productId, ...gameData } = gameDetails;
-      createData.gameDetails = {
-        create: gameData,
-      };
-    }
-
-    if (createProductDto.productType === 'GASTRO' && gastroDetails) {
-      const { id, productId, ...gastroData } = gastroDetails;
-      createData.gastroDetails = {
-        create: gastroData,
-      };
-    }
-
-    if (createProductDto.productType === 'GIFT_CARD' && cardDetails) {
-      const { id, productId, ...cardData } = cardDetails;
-      createData.cardDetails = {
-        create: cardData,
-      };
-    }
-
-    // 4. Save to database and return the newly created product with its relation included
+    const key = PRODUCT_RELATION_KEY[productType];
     return this.prisma.product.create({
       data: createData,
-      include: {
-        bookDetails: createProductDto.productType === 'BOOK',
-        gameDetails: createProductDto.productType === 'GAME',
-        gastroDetails: createProductDto.productType === 'GASTRO',
-        cardDetails: createProductDto.productType === 'GIFT_CARD',
-      },
+      include: key ? { [key]: true } : undefined,
     });
   }
 }
