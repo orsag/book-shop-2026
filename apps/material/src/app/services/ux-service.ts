@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { DEFAULT_TYPE } from '@store/shared-models';
-import { CreateProductDto } from '@api';
+import { ProductDto } from '@api';
 import { CreateProductDtoProductType as ProductType } from '@api';
 import { Store } from '@ngrx/store';
 import { CartStateRoot, selectItemsMap, selectUser, UserStateRoot } from '@ngrx';
@@ -20,7 +20,7 @@ const productGradients: Record<ProductType, string> = {
 export class UXService {
   private readonly appStore = inject(Store<CartStateRoot & UserStateRoot>);
 
-  isGradientClass(product: CreateProductDto) {
+  isGradientClass(product: ProductDto) {
     const productType = product.productType;
     if (productType) {
       return productGradients[productType];
@@ -29,7 +29,7 @@ export class UXService {
     }
   }
 
-  isFavorite(product: CreateProductDto) {
+  isFavorite(product: ProductDto) {
     const id = product.id;
     if (id) {
       return this.appStore.selectSignal(selectUser)()?.favorites?.includes(id);
@@ -38,7 +38,7 @@ export class UXService {
     }
   }
 
-  isInCart(product: CreateProductDto) {
+  isInCart(product: ProductDto) {
     const id = product.id;
     if (id) {
       return !!this.appStore.selectSignal(selectItemsMap)()?.[id];
@@ -47,7 +47,7 @@ export class UXService {
     }
   }
 
-  readingHours(product: CreateProductDto) {
+  readingHours(product: ProductDto) {
     if (product.productType === DEFAULT_TYPE) {
       const pages = product.bookDetails?.pageCount || 0;
       if (pages === 0) return 0;
@@ -57,7 +57,7 @@ export class UXService {
     }
   }
 
-  category(product: CreateProductDto) {
+  category(product: ProductDto) {
     switch (product.productType) {
       case 'BOOK':
         return product.bookDetails?.category;
@@ -70,7 +70,7 @@ export class UXService {
     }
   }
 
-  author(product: CreateProductDto) {
+  author(product: ProductDto) {
     switch (product.productType) {
       case 'BOOK':
         return product.bookDetails?.author;

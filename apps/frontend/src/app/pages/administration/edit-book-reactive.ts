@@ -15,7 +15,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { EMPTY_BOOK } from '@store/libs';
-import { ProductDto as IProduct, BookDto } from '@api';
+import { ProductDto as IProduct } from '@api';
 import { CreateProductDtoProductType as ProductType } from '@api';
 import { createProduct } from '@prismaCreator';
 import { CATEGORIES } from '@store/shared-models';
@@ -420,7 +420,7 @@ export class EditBookReactiveComponent {
 
         untracked(() => {
           const details =
-            book.bookDetails ?? (EMPTY_BOOK.bookDetails as BookDto);
+            book.bookDetails ?? EMPTY_BOOK.bookDetails;
 
           this.form.patchValue({
             name: book.name,
@@ -469,7 +469,7 @@ export class EditBookReactiveComponent {
     const tempProduct = createProduct(currentType);
     const FAKE_ID = crypto.randomUUID();
     const details =
-      tempProduct.bookDetails?.create ?? (EMPTY_BOOK.bookDetails as BookDto);
+      tempProduct.bookDetails?.create ?? EMPTY_BOOK.bookDetails;
 
     this.form.patchValue({
       name: tempProduct.name,

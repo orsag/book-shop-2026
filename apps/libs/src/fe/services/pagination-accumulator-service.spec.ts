@@ -10,7 +10,7 @@ interface MockPage {
   data: string[];
 }
 
-function extract(data: MockPage | undefined): string[] {
+function extract(data: MockPage | null | undefined): string[] {
   return data?.data ?? [];
 }
 

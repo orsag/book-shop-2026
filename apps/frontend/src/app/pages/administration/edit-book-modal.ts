@@ -13,7 +13,7 @@ import { form, min, required, maxLength } from '@angular/forms/signals';
 import {
   EMPTY_BOOK,
 } from '@store/libs';
-import { ProductDto as IProduct, UpdateProductDto, BookDto } from '@api';
+import { ProductDto as IProduct, UpdateProductDto } from '@api';
 import { CreateProductDtoProductType as ProductType } from '@api';
 import { createProduct } from '@prismaCreator';
 import { CATEGORIES } from '@store/shared-models';
@@ -208,7 +208,7 @@ export class EditBookModalComponent {
   toast = inject(ToastService);
 
   editModel = signal<UpdateProductDtoFrontend>({
-    ...(EMPTY_BOOK as UpdateProductDtoFrontend),
+    ...EMPTY_BOOK,
   });
   readonly idBook = computed(() => this.selectedBook()?.id);
 
@@ -229,7 +229,7 @@ export class EditBookModalComponent {
           const quality = book.product_quality ? book.product_quality : 'new';
           const details = book.bookDetails
             ? book.bookDetails
-            : (EMPTY_BOOK.bookDetails as BookDto);
+            : EMPTY_BOOK.bookDetails;
 
           this.editModel.set({
             name: book.name,
@@ -287,7 +287,7 @@ export class EditBookModalComponent {
       : 'new';
     const details = tempProduct.bookDetails
       ? { ...tempProduct.bookDetails.create }
-      : (EMPTY_BOOK.bookDetails as BookDto);
+      : EMPTY_BOOK.bookDetails;
     this.editModel.set({
       name: tempProduct.name,
       alternativeHeadline: tempProduct.alternativeHeadline,

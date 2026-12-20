@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, Input, signal } from '@angular/core';
-import { CreateProductDto } from '@api';
+import { ProductDto } from '@api';
 import { RouterLink } from '@angular/router';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { TranslocoDirective } from '@jsverse/transloco';
@@ -33,7 +33,7 @@ import {
   styleUrl: './product-item.css',
 })
 export class ProductItem {
-  @Input({ required: true }) product!: CreateProductDto;
+  @Input({ required: true }) product!: ProductDto;
 
   private readonly cartStore = inject(Store<CartStateRoot & UserStateRoot>);
   readonly userStore = {
@@ -46,7 +46,7 @@ export class ProductItem {
   readonly isHovered = signal(false);
 
   readonly gradientClass = computed(() => {
-    const gradients: Record<CreateProductDto['productType'], string> = {
+    const gradients: Record<ProductDto['productType'], string> = {
       BOOK: 'product-gradient-book',
       GAME: 'product-gradient-game',
       GASTRO: 'product-gradient-gastro',

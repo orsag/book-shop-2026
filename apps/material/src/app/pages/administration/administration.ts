@@ -62,7 +62,7 @@ import {
   switchMap,
 } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { CreateProductDto as IProduct, CreateProductDto } from '@api';
+import { ProductDto as IProduct, ProductDto } from '@api';
 import { BookService, ToastService } from '@service';
 import { CurrencyPipe } from '@angular/common';
 import { greaterThanValidator } from './validators';
@@ -100,7 +100,7 @@ export class Administration implements OnInit {
   toast = inject(ToastService);
   private readonly editSession = inject(EditSessionService);
   searchControl = new FormControl('', { nonNullable: true });
-  searchProduct = signal<CreateProductDto | null>(null);
+  searchProduct = signal<ProductDto | null>(null);
 
   readonly editForm = new FormGroup({
     name: new FormControl('', [Validators.required, Validators.minLength(3)]),

@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { OrderStatus, Order } from '@store/shared-models';
+import { OrderStatus } from '@store/shared-models';
 import { Observable } from 'rxjs';
 import { ProductDto as IProduct, CreateOrderDto } from '@api';
 import { ApiService } from './api.service';
@@ -66,9 +66,10 @@ export class OrderService {
   }
 
   /**
-   * Administration: Completely remove an order from the system
+   * Administration: Completely remove an order from the system.
+   * The backend deletes the items first and returns the bare order row.
    */
-  deleteOrder(orderId: string): Observable<Order> {
-    return this.api.delete<Order>(`${this.API_URL}/${orderId}`);
+  deleteOrder(orderId: string): Observable<Omit<CreatedOrder, 'items'>> {
+    return this.api.delete<Omit<CreatedOrder, 'items'>>(`${this.API_URL}/${orderId}`);
   }
 }

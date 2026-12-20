@@ -1,6 +1,6 @@
 {
   "name": "book-store-2026",
-  "version": "3.57",
+  "version": "3.58",
   "license": "MIT",
   "scripts": {
     "reset": "npx nx reset",
@@ -15,9 +15,9 @@
     "lint:backend": "npx nx run backend:lint --skip-nx-cache 2>&1",
     "lint:express": "npx nx run api-express:lint --skip-nx-cache 2>&1",
     "serve": "npx nx run-many -t serve --projects=frontend,backend --parallel=2 --output-style=stream",
-    "build-fe": "npx nx build frontend --skip-nx-cache 2>&1 | tail -10",
-    "build-be": "npx nx build backend --skip-nx-cache 2>&1 | tail -10",
-    "build-libs": "npx nx build libs --skip-nx-cache 2>&1 | tail -5",
+    "build-fe": "npx nx build frontend --skip-nx-cache --output-style=static",
+    "build-be": "npx nx build backend --skip-nx-cache --output-style=static",
+    "build-libs": "npx nx build libs --skip-nx-cache --output-style=static",
     "hono": "npx nx run hono-backend:serve",
     "playwright": "npx nx playwright frontend",
     "test": "npx nx test frontend",

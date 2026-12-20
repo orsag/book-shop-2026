@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { CreateProductDto } from '@api';
+import { ProductDto } from '@api';
 
 /**
  * Transient edit session for the current administration product.
@@ -16,17 +16,17 @@ import { CreateProductDto } from '@api';
  */
 @Injectable({ providedIn: 'root' })
 export class EditSessionService {
-  private readonly subject = new BehaviorSubject<CreateProductDto | null>(null);
+  private readonly subject = new BehaviorSubject<ProductDto | null>(null);
 
   /** Synchronous access for handlers that need the value right now. */
-  get current(): CreateProductDto | null {
+  get current(): ProductDto | null {
     return this.subject.getValue();
   }
 
   /** Reactive access for consumers (dialogs, effects) that subscribe late. */
   readonly product$ = this.subject.asObservable();
 
-  setCurrent(product: CreateProductDto | null): void {
+  setCurrent(product: ProductDto | null): void {
     this.subject.next(product);
   }
 

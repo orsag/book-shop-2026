@@ -6,14 +6,14 @@ import {
   DEFAULT_AVATAR,
   DEFAULT_TEST_EMAIL,
 } from './creator.constants';
-import { CartItem } from '@store/libs';
+import type { Prisma } from './generated/prisma/client';
 
 const username = `${process.env['USERNAME']}`;
 const rawPassword = `${process.env['PASSWORD']}`;
 const testUserName = `${process.env['TEST_NAME']}`;
 const testUserPassword = `${process.env['TEST_PASSWORD']}`;
 
-export async function createAdmin() {
+export async function createAdmin(): Promise<Prisma.UserCreateInput> {
   // Hashes dynamically without top-level await!
   const hashedPassword = await bcrypt.hash(rawPassword, 10);
 
@@ -25,12 +25,12 @@ export async function createAdmin() {
     phoneNumber: '+421900000000',
     avatarUrl: DEFAULT_AVATAR,
     theme: 'light',
-    favorites: [] as string[],
-    cartItems: [] as CartItem[],
+    favorites: [],
+    cartItems: [],
   };
 }
 
-export async function createTestUser() {
+export async function createTestUser(): Promise<Prisma.UserCreateInput> {
   // Hashes dynamically without top-level await!
   const hashedPassword = await bcrypt.hash(testUserPassword, 10);
 
@@ -42,8 +42,8 @@ export async function createTestUser() {
     phoneNumber: '+421900123456',
     avatarUrl: DEFAULT_AVATAR,
     theme: 'light',
-    favorites: [] as string[],
-    cartItems: [] as CartItem[],
+    favorites: [],
+    cartItems: [],
   };
 }
 

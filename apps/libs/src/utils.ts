@@ -1,7 +1,7 @@
 // Initialisation
 import { UpdateProductDto } from '@api';
 
-export const EMPTY_BOOK: UpdateProductDto = {
+export const EMPTY_BOOK = {
   name: '',
   alternativeHeadline: '',
   description: '',
@@ -25,9 +25,9 @@ export const EMPTY_BOOK: UpdateProductDto = {
     audioLength: 0,
     audioLanguage: 'English',
   },
-};
+} satisfies UpdateProductDto;
 
-export const EMPTY_GAME: UpdateProductDto = {
+export const EMPTY_GAME = {
   name: '',
   alternativeHeadline: '',
   description: '',
@@ -47,9 +47,9 @@ export const EMPTY_GAME: UpdateProductDto = {
     playTimeMinutes: 30,
     producer: '',
   },
-};
+} satisfies UpdateProductDto;
 
-export const EMPTY_GASTRO: UpdateProductDto = {
+export const EMPTY_GASTRO = {
   name: '',
   alternativeHeadline: '',
   description: '',
@@ -68,4 +68,4 @@ export const EMPTY_GASTRO: UpdateProductDto = {
     edition: 1,
     weight: 1,
   },
-};
+} satisfies UpdateProductDto;

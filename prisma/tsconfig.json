@@ -9,6 +9,7 @@
     "types": ["node"]
   },
   "include": [
+    "seed.ts",
     "prisma.ts",
     "creator.ts",
     "create.product.ts",

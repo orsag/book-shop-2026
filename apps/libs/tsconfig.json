@@ -8,7 +8,6 @@
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true,
     "strict": true,
-    "strictNullChecks": false,
     "importHelpers": true,
     "noImplicitOverride": true,
     "noImplicitReturns": true,

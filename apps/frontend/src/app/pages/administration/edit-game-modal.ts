@@ -19,7 +19,7 @@ import {
   applyCommonProductRules,
   UpdateProductGameDtoFrontend,
 } from './form-rules.shared';
-import { GameDto, ProductDto as IProduct } from '@api';
+import { ProductDto as IProduct } from '@api';
 
 @Component({
   selector: 'app-edit-game-modal',
@@ -166,7 +166,7 @@ export class EditGameModalComponent {
   store = inject(AppStore);
 
   editModel = signal<UpdateProductGameDtoFrontend>({
-    ...(EMPTY_GAME as UpdateProductGameDtoFrontend),
+    ...EMPTY_GAME,
   });
   readonly idBook = computed(() => this.selectedBook()?.id);
 
@@ -187,7 +187,7 @@ export class EditGameModalComponent {
           const quality = book.product_quality ? book.product_quality : 'new';
           const details = book.gameDetails
             ? book.gameDetails
-            : (EMPTY_GAME.gameDetails as GameDto);
+            : EMPTY_GAME.gameDetails;
 
           this.editModel.set({
             name: book.name,
