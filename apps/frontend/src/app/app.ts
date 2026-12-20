@@ -1,4 +1,4 @@
-import { Component, HostListener, inject, PLATFORM_ID } from '@angular/core';
+import { Component, computed, HostListener, inject, PLATFORM_ID } from '@angular/core';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { ConfigurationService, ScrollService } from '@service';
 import { isPlatformBrowser } from '@angular/common';
@@ -17,7 +17,8 @@ export class App {
   scrollService = inject(ScrollService);
   config = inject(ConfigurationService);
   private platformId = inject(PLATFORM_ID);
-  showGradientBg = isDevMode();
+
+  showGradient = computed(() => isDevMode() && !this.config.isAllThemeEnabled());
 
   constructor() {
     this.router.events

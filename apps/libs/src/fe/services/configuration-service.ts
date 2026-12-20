@@ -124,4 +124,8 @@ export class ConfigurationService {
   isDarkTheme() {
     return this.theme() === 'dark';
   }
+
+  isAllThemeEnabled() {
+    return this.flags().INFINITE_COLOR_THEMES;
+  }
 }
