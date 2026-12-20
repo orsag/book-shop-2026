@@ -11,7 +11,7 @@ import {
 } from '@store/libs';
 import { vi } from 'vitest';
 import { MockComponent } from 'ng-mocks';
-import { OrderTable, ProductTable } from '@component';
+import { OrderTable, ProductTableTns } from '@component';
 import { provideRouter } from '@angular/router';
 
 describe('Administration', () => {
@@ -20,6 +20,15 @@ describe('Administration', () => {
   let mockUserStore: any;
   let mockCartStore: any;
   let fixture: ComponentFixture<Administration>;
+  const productsLoading = signal(false);
+  const productsResource = {
+    isLoading: productsLoading,
+    value: signal([]),
+    error: signal(undefined),
+    status: signal('idle'),
+    hasValue: signal(false),
+    reload: vi.fn(() => false),
+  };
 
   beforeEach(async () => {
     mockCartStore = {
@@ -30,9 +39,10 @@ describe('Administration', () => {
       isAdmin: computed(() => false),
     };
     mockAppStore = {
+      productsResource,
       userId: signal({ id: '123456' }),
       isLoading: signal(false),
-      isEmpty: signal(false),
+      isEmpty: signal(true),
       viewLayout: signal('grid'),
       products: signal([]),
       hasMorePage: computed(() => true),
@@ -53,8 +63,10 @@ describe('Administration', () => {
     };
 
     TestBed.overrideComponent(Administration, {
-      remove: { imports: [OrderTable, ProductTable] },
-      add: { imports: [MockComponent(OrderTable), MockComponent(ProductTable)] },
+      remove: { imports: [OrderTable, ProductTableTns] },
+      add: {
+        imports: [MockComponent(OrderTable), MockComponent(ProductTableTns)],
+      },
     });
 
     await TestBed.configureTestingModule({

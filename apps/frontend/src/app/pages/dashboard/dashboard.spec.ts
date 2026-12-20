@@ -12,7 +12,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { By } from '@angular/platform-browser';
 import { getTranslocoModule } from '@core';
 import { MockComponent } from 'ng-mocks';
-import { MOCK_PRODUCTS, BOOK_GRADIENT } from '@store/libs';
+import { MOCK_PRODUCTS, BOOK_GRADIENT, DEFAULT_MAX_LIMIT } from '@store/libs';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { LoadingService } from '@core';
@@ -37,6 +37,12 @@ describe('Dashboard Component', () => {
       viewLayout: signal('grid'),
       products: signal([]),
       hasMorePage: computed(() => true),
+      // Members read by Dashboard (accumulator input + ngOnInit limit reset)
+      filters: signal({ page: 1, limit: DEFAULT_MAX_LIMIT }),
+      appendMode: signal(false),
+      productsResource: {},
+      updateFilters: vi.fn(),
+      loadMore: vi.fn(),
     };
 
     mockUserStore = {
