@@ -1,6 +1,6 @@
 {
   "name": "book-store-2026",
-  "version": "3.60",
+  "version": "3.61",
   "license": "MIT",
   "scripts": {
     "reset": "npx nx reset",

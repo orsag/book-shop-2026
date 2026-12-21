@@ -3,14 +3,7 @@
   class="detail"
   [class.detail-dark]="config.isDarkTheme()"
 >
-  @if (book() === null) {
-    <div class="detail-empty">
-      <div class="detail-empty-icon">
-        <svg lucideSearchX size="48" strokeWidth="1.5"></svg>
-      </div>
-      <h1 class="detail-empty-title">Not found products</h1>
-    </div>
-  } @else if (book(); as data) {
+  @if (book(); as data) {
     <div class="detail-hero">
       <div class="detail-cover">
         <div

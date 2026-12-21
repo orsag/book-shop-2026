@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { switchMap, catchError, of } from 'rxjs';
+import { switchMap } from 'rxjs';
 import { BookService } from '@service';
 import { AppStore, CartStore } from '@store';
 import {
@@ -11,16 +11,10 @@ import {
   LucideHeadphones,
   LucideBookOpenText,
   LucideCalendarDays,
-  LucideSearchX,
 } from '@lucide/angular';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { UXService } from '@service';
-import {
-  ErrorCodes,
-  ErrorService,
-  SinglePricePipe,
-  RedFocusDirective,
-} from '@core';
+import { SinglePricePipe, RedFocusDirective } from '@core';
 import { OverlayComponent } from '@component';
 
 @Component({
@@ -32,7 +26,6 @@ import { OverlayComponent } from '@component';
     LucideBookOpenText,
     LucideCalendarDays,
     TranslocoDirective,
-    LucideSearchX,
     LucideHeadphones,
     LucideClock,
     LucideLanguages,
@@ -48,19 +41,18 @@ export class Detail {
   private bookService = inject(BookService);
   private cartStore = inject(CartStore);
   readonly store = inject(AppStore);
-  errorService = inject(ErrorService);
   ux = inject(UXService);
   isHovered = signal(false);
 
+  /**
+   * Errors are intentionally not caught here: `toSignal` rethrows them when the
+   * signal is read in the template, and the router error boundary
+   * (`withErrorBoundaries` + route `errorComponent`) renders `ProductError`.
+   */
   book = toSignal(
     this.route.params.pipe(
       switchMap((params) =>
-        this.bookService.getOne(params['id'], this.store.currentType()).pipe(
-          catchError(() => {
-            this.errorService.handleError(ErrorCodes.FETCH_PRODUCT);
-            return of(null); // Return null so the UI can show an error state
-          }),
-        ),
+        this.bookService.getOne(params['id'], this.store.currentType()),
       ),
     ),
   );

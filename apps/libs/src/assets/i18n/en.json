@@ -81,6 +81,8 @@
     "support": "Contact support",
     "back_home": "Go back home",
     "not_found": "Page not found",
+    "product_not_found": "Product not found",
+    "product_sorry": "Sorry, we couldn’t find the book you’re looking for.\nIt may have been removed from our catalog or the link is incorrect.",
     "add_book": "Add book",
     "add_product": "Add product",
     "delete_book": "Delete book?",

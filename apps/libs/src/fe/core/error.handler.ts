@@ -19,6 +19,7 @@ export const ErrorCodes = {
   CHECKOUT: 'CHECKOUT',
   NOT_FOUND: 'REQ_404',
   FORCE_LOGOUT: 'FORCE_LOGOUT',
+  PAGE_NOT_FOUND: 'PAGE_NOT_FOUND',
 } as const;
 
 export const SuccessCodes = {
@@ -54,6 +55,7 @@ const ErrorMessages: Record<string, string> = {
   [ErrorCodes.PRODUCT_DELETE]: 'Product delete failed',
   [ErrorCodes.CHECKOUT]: 'Checkout failed',
   [ErrorCodes.FORCE_LOGOUT]: 'User was logged out.',
+  [ErrorCodes.PAGE_NOT_FOUND]: 'Page was not found.',
 };
 
 const SuccessMessages: Record<string, string> = {

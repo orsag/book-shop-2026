@@ -6,17 +6,16 @@ import {
   LucideClock,
   LucideHeadphones,
   LucideLanguages,
-  LucideSearchX,
 } from '@lucide/angular';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { ErrorCodes, ErrorService, SinglePricePipe } from '@core';
+import { SinglePricePipe } from '@core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { BookService, ConfigurationService } from '@service';
 import { UXService } from '../../services/ux-service';
 import { Store } from '@ngrx/store';
 import { AppStateRoot, CartActions, CartStateRoot, selectProductType } from '@ngrx';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { catchError, of, switchMap } from 'rxjs';
+import { switchMap } from 'rxjs';
 import { MatButton } from '@angular/material/button';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
@@ -31,7 +30,6 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
     LucideBookOpenText,
     LucideCalendarDays,
     TranslocoDirective,
-    LucideSearchX,
     LucideHeadphones,
     LucideClock,
     LucideLanguages,
@@ -46,21 +44,20 @@ export class Detail {
   private bookService = inject(BookService);
   private readonly appStore = inject(Store<AppStateRoot & CartStateRoot>);
   config = inject(ConfigurationService);
-  errorService = inject(ErrorService);
   ux = inject(UXService);
   isHovered = signal(false);
 
+  /**
+   * Errors are intentionally not caught here: `toSignal` rethrows them when the
+   * signal is read in the template, and the router error boundary
+   * (`withErrorBoundaries` + route `errorComponent`) renders `ProductError`.
+   */
   book = toSignal(
     this.route.params.pipe(
       switchMap((params) =>
         this.bookService.getOne(
           params['id'],
           this.appStore.selectSignal(selectProductType)(),
-        ).pipe(
-          catchError(() => {
-            this.errorService.handleError(ErrorCodes.FETCH_PRODUCT);
-            return of(null); // Return null so the UI can show an error state
-          }),
         ),
       ),
     ),

@@ -4,6 +4,7 @@ import { SimpleLayoutComponent } from './layouts/simple-layout/simple-layout';
 import { Login as LoginPage } from '../app/pages/login/login';
 import { adminGuard } from './guards/admin.guard';
 import { profileGuard } from './guards/profile.guard';
+import { ProductError } from './pages/productError/product-error';
 
 const pageNotFoundRoute: Route = {
   loadComponent: () =>
@@ -48,6 +49,7 @@ export const appRoutes: Route[] = [
         path: 'product/:id',
         loadComponent: () =>
           import('./pages/detail/detail').then((m) => m.Detail),
+        errorComponent: ProductError,
       },
       {
         path: 'shopping',

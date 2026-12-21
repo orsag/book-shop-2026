@@ -1,0 +1,18 @@
+<main class="flex min-h-[60vh] items-center justify-center p-6" *transloco="let t">
+  <div class="card w-full max-w-md bg-base-100 shadow-xl">
+    <div class="card-body items-center text-center">
+      <span class="text-6xl" aria-hidden="true">📚</span>
+      <h1 class="card-title mt-2 text-3xl">
+        {{ t('administration.product_not_found') }}
+      </h1>
+      <p class="text-base-content/70 whitespace-pre-line">
+        {{ t('administration.product_sorry') }}
+      </p>
+      <div class="card-actions mt-4">
+        <a appRedFocus routerLink="/" class="btn btn-primary">
+          {{ t('administration.back_home') }}
+        </a>
+      </div>
+    </div>
+  </div>
+</main>

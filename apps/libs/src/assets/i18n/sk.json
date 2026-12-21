@@ -81,6 +81,8 @@
     "support": "Kontaktuj podporu",
     "back_home": "Vráť sa domov",
     "not_found": "Stránka sa nenašla",
+    "product_not_found": "Produkt sa nenašiel",
+    "product_sorry": "Prepáčte, nenašli sme knihu, ktorú hľadáte.\nMožno bola odstránená z katalógu alebo je odkaz nesprávny.",
     "add_book": "Pridať knihu",
     "add_product": "Pridať produkt",
     "delete_book": "Odstrániť knihu?",

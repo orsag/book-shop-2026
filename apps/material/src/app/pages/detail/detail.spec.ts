@@ -1,10 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { Detail } from './detail';
 import { ActivatedRoute } from '@angular/router';
 import { BookService, ConfigurationService } from '@service';
 import { UXService } from '../../services/ux-service';
-import { ErrorService } from '@core';
 import { DEFAULT_TYPE, MOCKED_PRODUCT } from '@store/libs';
 import { vi } from 'vitest';
 import { getTranslocoModule } from '@core';
@@ -40,7 +39,6 @@ describe('Detail', () => {
         { provide: BookService, useValue: mockBookService },
         { provide: UXService, useValue: mockUXService },
         { provide: ConfigurationService, useValue: { isDarkTheme: vi.fn().mockReturnValue(false) } },
-        { provide: ErrorService, useValue: { handleError: vi.fn() } },
       ],
     }).compileComponents();
 
@@ -68,17 +66,14 @@ describe('Detail', () => {
     expect(details.length).toBe(6);
   });
 
-  it('should show the not found state when the book fails to resolve', async () => {
-    mockBookService.getOne.mockReturnValue(of(null));
+  it('should rethrow fetch errors so the router error boundary can handle them', () => {
+    const error = new Error('Not found');
+    mockBookService.getOne.mockReturnValue(throwError(() => error));
 
     fixture = TestBed.createComponent(Detail);
     component = fixture.componentInstance;
-    fixture.detectChanges();
-    await fixture.whenStable();
 
-    const empty = fixture.nativeElement.querySelector('.detail-empty');
-    expect(empty).toBeTruthy();
-    expect(empty.textContent).toContain('Not found products');
+    expect(() => component.book()).toThrow(error);
   });
 
   it('should add the book to the cart when it is not in the cart', async () => {

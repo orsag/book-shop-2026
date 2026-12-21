@@ -1,9 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Detail } from './detail';
 import { ActivatedRoute } from '@angular/router';
-import { getTranslocoModule, ErrorService } from '@core';
+import { getTranslocoModule } from '@core';
 import { vi } from 'vitest';
-import { of, BehaviorSubject } from 'rxjs';
+import { of, BehaviorSubject, throwError } from 'rxjs';
 import { BookService, UXService } from '@service';
 import { CartStore } from '@store';
 import { MOCKED_PRODUCT } from '@store/libs';
@@ -16,7 +16,6 @@ describe('Detail', () => {
   let mockUXService: any;
   let mockCartStore: any;
   let mockBookService: any;
-  let mockErrorService: any;
 
   beforeEach(async () => {
     mockUXService = {
@@ -35,10 +34,6 @@ describe('Detail', () => {
       getOne: vi.fn().mockReturnValue(of(MOCKED_PRODUCT)),
     };
 
-    mockErrorService = {
-      handleError: vi.fn(),
-    };
-
     await TestBed.configureTestingModule({
       imports: [Detail, getTranslocoModule()],
       providers: [
@@ -51,7 +46,6 @@ describe('Detail', () => {
         { provide: CartStore, useValue: mockCartStore },
         { provide: UXService, useValue: mockUXService },
         { provide: BookService, useValue: mockBookService },
-        { provide: ErrorService, useValue: mockErrorService },
       ],
     }).compileComponents();
 
@@ -62,5 +56,13 @@ describe('Detail', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should rethrow fetch errors so the router error boundary can handle them', () => {
+    const error = new Error('Not found');
+    mockBookService.getOne.mockReturnValue(throwError(() => error));
+    routeParams$.next({ id: 'missing' });
+
+    expect(() => component.book()).toThrow(error);
   });
 });

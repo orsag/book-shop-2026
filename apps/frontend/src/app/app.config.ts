@@ -6,7 +6,11 @@ import {
   provideAppInitializer,
   inject,
 } from '@angular/core';
-import { provideRouter, withViewTransitions } from '@angular/router';
+import {
+  provideRouter,
+  withErrorBoundaries,
+  withViewTransitions,
+} from '@angular/router';
 import { appRoutes } from './app.routes';
 import {
   provideHttpClient,
@@ -16,6 +20,7 @@ import {
 import { provideTransloco } from '@jsverse/transloco';
 import {
   authInterceptor,
+  handleRouteError,
   loadingInterceptor,
   TranslationsHttpLoader,
 } from '@core';
@@ -36,7 +41,11 @@ registerLocaleData(localeSk, 'sk-SK');
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(appRoutes, withViewTransitions()),
+    provideRouter(
+      appRoutes,
+      withViewTransitions(),
+      withErrorBoundaries({ onError: handleRouteError }),
+    ),
     provideHttpClient(
       withInterceptors([loadingInterceptor, authInterceptor]),
       withInterceptorsFromDi(),

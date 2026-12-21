@@ -3,12 +3,11 @@ import { Route } from '@angular/router';
 import { MainLayoutComponent } from './layouts/main-layout/main-layout';
 import { SimpleLayoutComponent } from './layouts/simple-layout/simple-layout';
 import { LoginPage } from './pages/login/login';
+import { ProductError } from './pages/productError/product-error';
 
 const pageNotFoundRoute: Route = {
   loadComponent: () =>
-    import('./pages/page-not-found/page-not-found').then(
-      (m) => m.PageNotFound,
-    ),
+    import('./pages/page-not-found/page-not-found').then((m) => m.PageNotFound),
 };
 
 export const appRoutes: Route[] = [
@@ -47,7 +46,8 @@ export const appRoutes: Route[] = [
       {
         path: 'product/:id',
         loadComponent: () =>
-          import('./pages/detail/detail').then((m) => m.Detail),
+          import('./pages/productDetail/detail').then((m) => m.Detail),
+        errorComponent: ProductError,
       },
       {
         path: 'profile',

@@ -6,7 +6,11 @@ import {
   inject,
   LOCALE_ID,
 } from '@angular/core';
-import { provideRouter, withViewTransitions } from '@angular/router';
+import {
+  provideRouter,
+  withErrorBoundaries,
+  withViewTransitions,
+} from '@angular/router';
 import {
   provideHttpClient,
   withInterceptors,
@@ -19,6 +23,7 @@ import { appRoutes } from './app.routes';
 import {
   authInterceptor,
   ConsoleLogger,
+  handleRouteError,
   loadingInterceptor,
   LOGGER,
   NoopLogger,
@@ -48,7 +53,11 @@ registerLocaleData(localeSk, 'sk-SK');
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(appRoutes, withViewTransitions()),
+    provideRouter(
+      appRoutes,
+      withViewTransitions(),
+      withErrorBoundaries({ onError: handleRouteError }),
+    ),
     provideStore(),
     provideState(appFeatureKey, appReducer),
     provideState(cartFeatureKey, cartReducer),

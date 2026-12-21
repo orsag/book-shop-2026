@@ -23,29 +23,6 @@
   --detail-card-border: rgba(255, 255, 255, 0.14);
 }
 
-.detail-empty {
-  min-height: 40vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-}
-
-.detail-empty-icon {
-  color: #ef4444;
-  background: rgba(239, 68, 68, 0.1);
-  border-radius: 9999px;
-  padding: 1rem;
-}
-
-.detail-empty-title {
-  margin: 0;
-  font-size: 1.875rem;
-  font-weight: 700;
-  color: var(--detail-soft-muted);
-}
-
 .detail-hero {
   display: flex;
   flex-direction: column;
