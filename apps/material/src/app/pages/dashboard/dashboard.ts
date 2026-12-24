@@ -14,6 +14,7 @@ import {
   ConfigurationService,
   PaginationAccumulatorService,
   AccumulatorRequest,
+  LoadingService,
 } from '@service';
 import { Store } from '@ngrx/store';
 import {
@@ -28,7 +29,6 @@ import {
   selectProductsResponse,
 } from '@ngrx';
 import { LucideChevronDown, LucideSearchX } from '@lucide/angular';
-import { LoadingService } from '@core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { MatButton } from '@angular/material/button';

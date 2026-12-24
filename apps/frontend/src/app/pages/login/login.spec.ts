@@ -4,7 +4,7 @@ import { provideRouter } from '@angular/router';
 import { signal } from '@angular/core';
 import { vi, describe, beforeEach, it, expect } from 'vitest';
 import { UserStore } from '@store';
-import { LoadingService } from '@core';
+import { LoadingService } from '@service';
 import { of } from 'rxjs';
 
 describe('Login', () => {

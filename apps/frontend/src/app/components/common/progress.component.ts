@@ -8,9 +8,8 @@ import {
   PLATFORM_ID,
   DestroyRef,
 } from '@angular/core';
-import { ConfigurationService } from '@service';
+import { ConfigurationService, LoadingService } from '@service';
 import { isPlatformBrowser } from '@angular/common';
-import { LoadingService } from '@core';
 import { DEFAULT_LOADER_DELAY } from '@store/libs';
 
 /**

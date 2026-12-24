@@ -5,8 +5,7 @@ import { signal } from '@angular/core';
 import { vi } from 'vitest';
 import { provideMockStore, MockStore } from '@ngrx/store/testing';
 import { CartActions, selectIsLoggedIn, UserActions } from '@ngrx';
-import { LoadingService } from '@core';
-import { ConfigurationService } from '@service';
+import { ConfigurationService, LoadingService } from '@service';
 
 describe('Login', () => {
   let component: Login;

@@ -1,11 +1,15 @@
 import { Component, computed, inject, OnInit } from '@angular/core';
 import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
 import { ProductItem, Pagination, FilterBar } from '@component';
-import { ConfigurationService, PaginationAccumulatorService } from '@service';
+import {
+  ConfigurationService,
+  PaginationAccumulatorService,
+  LoadingService,
+} from '@service';
 import { AppStore, CartStore } from '@store';
 import { LucideChevronDown, LucideSearchX } from '@lucide/angular';
 import { DEFAULT_MAX_LIMIT, VIEW_LAYOUTS } from '@store/libs';
-import { LoadingService, RedFocusDirective } from '@core';
+import { RedFocusDirective } from '@core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 

@@ -6,7 +6,8 @@ import {
   LucideChevronRight,
   LucideChevronsRight,
 } from '@lucide/angular';
-import { LoadingService, RedFocusDirective } from '@core';
+import { LoadingService } from '@service';
+import { RedFocusDirective } from '@core';
 
 @Component({
   selector: 'app-pagination',

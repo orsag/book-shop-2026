@@ -5,7 +5,7 @@ import {
 } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { finalize } from 'rxjs';
-import { LoadingService } from './loading.service';
+import { LoadingService } from '../services/loading.service';
 
 /**
  * Context token used to tag HTTP requests that should drive the global

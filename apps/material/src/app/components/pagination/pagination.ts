@@ -5,8 +5,7 @@ import {
   LucideChevronRight,
   LucideChevronsRight,
 } from '@lucide/angular';
-import { LoadingService } from '@core';
-import { ConfigurationService } from '@service';
+import { ConfigurationService, LoadingService } from '@service';
 import { MatIconButton } from '@angular/material/button';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { Store } from '@ngrx/store';

@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { toObservable, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { skip, of, switchMap, delay } from 'rxjs';
-import { LoadingService } from '@core';
+import { LoadingService } from '@service';
 import { DEFAULT_LOADER_DELAY } from '@store/libs';
 import { MatProgressBar } from '@angular/material/progress-bar';
 

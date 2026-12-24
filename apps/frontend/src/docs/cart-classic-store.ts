@@ -269,13 +269,13 @@ export const classicCartReducer = createReducer(
 // to reading signals. Same derived values as `withComputed` in cart-store.ts.
 
 /** Feature selector: grabs the whole cart slice from the root AppStore. */
-export const selectClassicCartState =
-  createFeatureSelector<ClassicCartState>(CART_CLASSIC_FEATURE_KEY);
+export const selectClassicCartState = createFeatureSelector<ClassicCartState>(
+  CART_CLASSIC_FEATURE_KEY,
+);
 
 /** All cart items as a plain array (map values). */
-export const selectItems = createSelector(
-  selectClassicCartState,
-  (state) => Object.values(state.itemsMap),
+export const selectItems = createSelector(selectClassicCartState, (state) =>
+  Object.values(state.itemsMap),
 );
 
 /**
@@ -340,7 +340,10 @@ export const selectOrders = createSelector(
 // does not crash on `localStorage`; omitted here since nothing consumes it.
 
 export function localStorageMetaReducer(
-  reducer: (state: ClassicCartState | undefined, action: Action) => ClassicCartState,
+  reducer: (
+    state: ClassicCartState | undefined,
+    action: Action,
+  ) => ClassicCartState,
 ): (state: ClassicCartState | undefined, action: Action) => ClassicCartState {
   return (state, action) => {
     if (action.type === '@@ngrx/init' && state === undefined) {

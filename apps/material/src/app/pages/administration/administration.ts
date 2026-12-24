@@ -2,12 +2,7 @@ import { Component, effect, inject, OnInit, signal } from '@angular/core';
 import { EditSessionService } from '../../services/edit-session.service';
 import { LucidePlus } from '@lucide/angular';
 import { OrderTable } from '../../components/order-table';
-import {
-  ErrorCodes,
-  ErrorService,
-  LoadingService,
-  RedFocusDirective,
-} from '@core';
+import { ErrorCodes, ErrorService, RedFocusDirective } from '@core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { MatButton } from '@angular/material/button';
@@ -63,7 +58,7 @@ import {
 } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ProductDto as IProduct, ProductDto } from '@api';
-import { BookService, ToastService } from '@service';
+import { BookService, ToastService, LoadingService } from '@service';
 import { CurrencyPipe } from '@angular/common';
 import { greaterThanValidator } from './validators';
 

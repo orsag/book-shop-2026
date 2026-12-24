@@ -12,7 +12,11 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { MatCard, MatCardContent } from '@angular/material/card';
-import { MatFormField, MatLabel, MatPrefix } from '@angular/material/form-field';
+import {
+  MatFormField,
+  MatLabel,
+  MatPrefix,
+} from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatButton } from '@angular/material/button';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
@@ -21,8 +25,7 @@ import {
   LucideMail,
   LucidePenTool,
 } from '@lucide/angular';
-import { LoadingService } from '@core';
-import { ConfigurationService } from '@service';
+import { ConfigurationService, LoadingService } from '@service';
 import {
   CartActions,
   CartStateRoot,

@@ -6,6 +6,7 @@ import {
   ConfigurationService,
   UXService,
   PaginationAccumulatorService,
+  LoadingService,
 } from '@service';
 import { computed, signal } from '@angular/core';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
@@ -15,7 +16,6 @@ import { MockComponent } from 'ng-mocks';
 import { MOCK_PRODUCTS, BOOK_GRADIENT, DEFAULT_MAX_LIMIT } from '@store/libs';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
-import { LoadingService } from '@core';
 
 describe('Dashboard Component', () => {
   let component: Dashboard;

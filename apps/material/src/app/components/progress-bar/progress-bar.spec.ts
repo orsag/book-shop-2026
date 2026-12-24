@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 import { ProgressBarComponent } from './progress-bar';
-import { LoadingService } from '@core';
+import { LoadingService } from '@service';
 
 describe('ProgressBarComponent', () => {
   let component: ProgressBarComponent;
