@@ -11,7 +11,6 @@ import { ProductsModule } from '../product/products.module';
 import { VideoModule } from '../video/video.module';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { LoggingInterceptor } from '../../interceptors/logging.interceptor';
-import { TransformInterceptor } from '../../interceptors/transform.interceptor';
 import { TimeoutInterceptor } from '../../interceptors/timeout.interceptor';
 import { NotFoundExceptionFilter } from '../../filters/not-found.filter';
 import { PrismaExceptionFilter } from '../../filters/prisma-exception.filter';
@@ -41,10 +40,6 @@ import { PrismaExceptionFilter } from '../../filters/prisma-exception.filter';
     {
       provide: APP_INTERCEPTOR,
       useClass: LoggingInterceptor,
-    },
-    {
-      provide: APP_INTERCEPTOR,
-      useClass: TransformInterceptor,
     },
     {
       provide: APP_INTERCEPTOR,

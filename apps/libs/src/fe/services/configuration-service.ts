@@ -60,7 +60,8 @@ export class ConfigurationService {
         document.documentElement.setAttribute('data-theme', currentTheme);
 
         // This ensures Material dialogs, menus, and select overlays turn dark too!
-        const containerClassList = this.overlayContainer.getContainerElement().classList;
+        const containerClassList =
+          this.overlayContainer.getContainerElement().classList;
         if (currentTheme === 'dark') {
           containerClassList.add('dark-theme'); // or whatever dark class you target
         } else {

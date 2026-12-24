@@ -10,7 +10,7 @@ const productGradients: Record<ProductType, string> = {
   GASTRO:
     'bg-gradient-to-br from-emerald-100 via-green-100 to-teal-100 text-emerald-900',
   GIFT_CARD:
-    'bg-gradient-to-br from-gray-100 via-slate-200 to-zinc-200 text-zinc-900'
+    'bg-gradient-to-br from-gray-100 via-slate-200 to-zinc-200 text-zinc-900',
 };
 
 @Injectable({
@@ -27,7 +27,7 @@ export class UXService {
     } else {
       return productGradients['GIFT_CARD'];
     }
-  };
+  }
 
   isFavorite(product: ProductDto) {
     const id = product.id;
@@ -36,7 +36,7 @@ export class UXService {
     } else {
       return false;
     }
-  };
+  }
 
   isInCart(product: ProductDto) {
     const id = product.id;
@@ -47,7 +47,7 @@ export class UXService {
     }
   }
 
-  readingHours (product: ProductDto) {
+  readingHours(product: ProductDto) {
     if (product.productType === DEFAULT_TYPE) {
       const pages = product.bookDetails?.pageCount || 0;
       if (pages === 0) return 0;
@@ -55,7 +55,7 @@ export class UXService {
     } else {
       return 0;
     }
-  };
+  }
 
   category(product: ProductDto) {
     switch (product.productType) {
@@ -68,7 +68,7 @@ export class UXService {
       default:
         return '';
     }
-  };
+  }
 
   author(product: ProductDto) {
     switch (product.productType) {
@@ -81,5 +81,5 @@ export class UXService {
       default:
         return '';
     }
-  };
+  }
 }

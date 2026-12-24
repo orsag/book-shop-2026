@@ -6,19 +6,9 @@ import {
 } from '@angular/common/http/testing';
 import { describe, it, beforeEach, afterEach, expect } from 'vitest';
 import { BookService } from './book-service';
-import { DEFAULT_MAX_LIMIT, ApiResponse } from '@store/libs';
-import {
-  CreateProductDtoProductType as ProductType,
-  ProductDto,
-} from '@api';
+import { DEFAULT_MAX_LIMIT } from '@store/libs';
+import { CreateProductDtoProductType as ProductType, ProductDto } from '@api';
 import { PaginatedProducts } from '../types';
-
-/** Wraps a payload in the backend ApiResponse envelope the ApiService unwraps. */
-const envelope = <T>(data: T): ApiResponse<T> => ({
-  data,
-  timestamp: new Date().toISOString(),
-  statusCode: 200,
-});
 
 describe('BookService', () => {
   const defaultProductType: ProductType = 'BOOK';
@@ -73,11 +63,13 @@ describe('BookService', () => {
       });
 
       // Expect a GET request to the URL with specific params
-      const req = httpMock.expectOne('/api/products?type=BOOK&search=Pizza&page=1&limit=20');
+      const req = httpMock.expectOne(
+        '/api/products?type=BOOK&search=Pizza&page=1&limit=20',
+      );
       expect(req.request.method).toBe('GET');
 
       // Flush the mock data to resolve the Observable
-      req.flush(envelope(mockResponse));
+      req.flush(mockResponse);
     });
   });
 
@@ -99,7 +91,7 @@ describe('BookService', () => {
         `/api/products/${defaultProductId}?type=${defaultProductType}`,
       );
       expect(req.request.method).toBe('GET');
-      req.flush(envelope(mockProduct));
+      req.flush(mockProduct);
     });
   });
 
@@ -119,7 +111,7 @@ describe('BookService', () => {
       const req = httpMock.expectOne('/api/products');
       expect(req.request.method).toBe('POST');
       expect(req.request.body).toEqual(newProduct);
-      req.flush(envelope(mockResponse));
+      req.flush(mockResponse);
     });
   });
 
@@ -137,7 +129,7 @@ describe('BookService', () => {
 
       const req = httpMock.expectOne(`/api/products/${defaultProductId}`);
       expect(req.request.method).toBe('DELETE');
-      req.flush(envelope(mockActionResponse));
+      req.flush(mockActionResponse);
     });
   });
 });

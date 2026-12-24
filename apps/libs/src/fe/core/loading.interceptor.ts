@@ -13,7 +13,7 @@ import { LoadingService } from './loading.service';
  * translations, polling or token refresh stay invisible).
  *
  * Tag a call in any service:
- *   this.api.get(url, { context: withLoadingKey('login') })
+ *   this.http.get(url, { context: withLoadingKey('login') })
  */
 export const LOADING_KEY = new HttpContextToken<string | null>(() => null);
 

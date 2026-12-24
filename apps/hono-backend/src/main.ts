@@ -12,7 +12,6 @@ import authApp from './auth/auth.routes';
 import orderApp from './order/order.routes';
 import userDetailApp from './user-detail/user-detail.routes';
 import uploadsApp from './uploads/uploads.routes';
-import { transformResponseMiddleware } from './guards/transform-response.middleware';
 import { rateLimiter } from 'hono-rate-limiter';
 
 const app = new Hono();
@@ -27,15 +26,21 @@ app.use(
     keyGenerator: (c) => c.req.header('x-forwarded-for') || '127.0.0.1', // Use IP address
     handler: (c) => {
       // Log the security event when someone is blocked
-      securityLogger.warn({
-        event: 'RATE_LIMIT_EXCEEDED',
-        ip: c.req.header('x-forwarded-for'),
-        path: c.req.path
-      }, 'Rate limit exceeded');
+      securityLogger.warn(
+        {
+          event: 'RATE_LIMIT_EXCEEDED',
+          ip: c.req.header('x-forwarded-for'),
+          path: c.req.path,
+        },
+        'Rate limit exceeded',
+      );
 
-      return c.json({ message: 'Too many requests, please try again later.' }, 429);
+      return c.json(
+        { message: 'Too many requests, please try again later.' },
+        429,
+      );
     },
-  })
+  }),
 );
 
 // --- PINO LOGGING MIDDLEWARE ---
@@ -44,12 +49,15 @@ app.use('*', async (c, next) => {
   await next();
   // Log the response time
   const ms = Date.now() - start;
-  pinoLogger.info({
-    method: c.req.method,
-    url: c.req.url,
-    status: c.res.status,
-    duration: `${ms}ms`
-  }, 'Request completed');
+  pinoLogger.info(
+    {
+      method: c.req.method,
+      url: c.req.url,
+      status: c.res.status,
+      duration: `${ms}ms`,
+    },
+    'Request completed',
+  );
 });
 
 // 1. Enable CORS so your Angular app can talk to it
@@ -63,9 +71,6 @@ app.use(
 
 // 2. Simple Health Check
 app.get('/', (c) => c.text('Hono is flying! 🚀'));
-
-// Wrap every successful response in the ApiResponse envelope (NestJS parity)
-app.use('*', transformResponseMiddleware);
 
 // --- Mount Your Resources (Like AppController) ---
 app.route('/api/products', productApp);
