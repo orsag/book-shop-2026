@@ -1,12 +1,14 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { ActivatedRoute, RouterModule } from '@angular/router';
-import { CreatedOrder, CreatedOrderItem, OrderService } from '@service';
+import { Component, computed, inject, input } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { RouterModule } from '@angular/router';
+import { CreatedOrderItem, OrderService } from '@service';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { TotalPricePipe, SinglePricePipe, RedFocusDirective } from '@core';
 import {
   LucideChessQueen,
   LucideShoppingBasket,
-  LucideCircleUserRound, LucideFaceSlightlyFrowning,
+  LucideCircleUserRound,
+  LucideFaceSlightlyFrowning,
 } from '@lucide/angular';
 
 @Component({
@@ -26,30 +28,24 @@ import {
   templateUrl: './success.html',
   styleUrl: './success.css',
 })
-export class Success implements OnInit {
-  private route = inject(ActivatedRoute);
+export class Success {
   private orderService = inject(OrderService);
 
-  order = signal<CreatedOrder | null>(null);
-  orderItems = computed<CreatedOrderItem[]>(() => {
-    return (this.order()?.items as CreatedOrderItem[]) ?? [];
-  });
-  isLoading = signal(true);
-  routeId = signal('');
+  id = input.required<string>();
 
-  ngOnInit() {
-    const id = this.route.snapshot.paramMap.get('id');
-    if (id) {
-      this.routeId.set(id);
-      if (this.routeId) {
-        this.orderService.getOrderById(this.routeId()).subscribe({
-          next: (data) => {
-            this.order.set(data);
-            this.isLoading.set(false);
-          },
-          error: () => this.isLoading.set(false),
-        });
-      }
-    }
-  }
+  // Re-fetches automatically whenever the route :id changes (component reuse).
+  // An empty id yields `undefined` params, which keeps the resource idle.
+  readonly orderResource = rxResource({
+    params: () => this.id() || undefined,
+    stream: ({ params: id }) => this.orderService.getOrderById(id),
+  });
+
+  // value() throws while the resource is in error state, so guard with hasValue().
+  order = computed(() =>
+    this.orderResource.hasValue() ? this.orderResource.value() : null,
+  );
+  orderItems = computed<CreatedOrderItem[]>(
+    () => (this.order()?.items as CreatedOrderItem[]) ?? [],
+  );
+  isLoading = this.orderResource.isLoading;
 }

@@ -1,6 +1,6 @@
 {
   "name": "book-store-2026",
-  "version": "3.63",
+  "version": "3.64",
   "license": "MIT",
   "scripts": {
     "reset": "npx nx reset",
@@ -26,7 +26,7 @@
     "e2e": "npx nx run frontend:e2e",
     "e2ebe": "npx nx run backend:e2e",
     "drizzle": "npx drizzle-kit pull",
-    "prettier": "npx prettier --write 'apps/frontend/src/**/*.html'"
+    "prettier": "npx prettier --write 'apps/frontend/src/**/*.{html,ts}'"
   },
   "private": true,
   "dependencies": {

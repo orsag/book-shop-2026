@@ -1,16 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Detail } from './detail';
-import { ActivatedRoute } from '@angular/router';
 import { getTranslocoModule } from '@core';
 import { vi } from 'vitest';
-import { of, BehaviorSubject, throwError } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { BookService, UXService } from '@service';
 import { CartStore } from '@store';
 import { MOCKED_PRODUCT } from '@store/libs';
 
 describe('Detail', () => {
-  const routeParams$ = new BehaviorSubject({ id: '123' });
-
   let component: Detail;
   let fixture: ComponentFixture<Detail>;
   let mockUXService: any;
@@ -37,12 +34,6 @@ describe('Detail', () => {
     await TestBed.configureTestingModule({
       imports: [Detail, getTranslocoModule()],
       providers: [
-        {
-          provide: ActivatedRoute,
-          useValue: {
-            params: routeParams$.asObservable(),
-          },
-        },
         { provide: CartStore, useValue: mockCartStore },
         { provide: UXService, useValue: mockUXService },
         { provide: BookService, useValue: mockBookService },
@@ -51,6 +42,7 @@ describe('Detail', () => {
 
     fixture = TestBed.createComponent(Detail);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('id', '123');
     await fixture.whenStable();
   });
 
@@ -58,10 +50,21 @@ describe('Detail', () => {
     expect(component).toBeTruthy();
   });
 
+  it('loads the product for the route id', () => {
+    expect(mockBookService.getOne).toHaveBeenCalledWith(
+      '123',
+      expect.anything(),
+    );
+    expect(component.book()).toEqual(MOCKED_PRODUCT);
+  });
+
   it('should rethrow fetch errors so the router error boundary can handle them', () => {
     const error = new Error('Not found');
     mockBookService.getOne.mockReturnValue(throwError(() => error));
-    routeParams$.next({ id: 'missing' });
+    fixture.componentRef.setInput('id', 'missing');
+    // toObservable emits from an effect; flushing it re-renders the template,
+    // which reads book() and rethrows, exactly what the error boundary relies on.
+    expect(() => TestBed.tick()).toThrow(error);
 
     expect(() => component.book()).toThrow(error);
   });

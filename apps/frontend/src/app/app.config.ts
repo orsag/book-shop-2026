@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import {
   provideRouter,
+  withComponentInputBinding,
   withErrorBoundaries,
   withViewTransitions,
 } from '@angular/router';
@@ -25,9 +26,7 @@ import {
   TranslationsHttpLoader,
 } from '@core';
 import { DebounceEventManagerPlugin } from './plugins/debounce-event.plugin';
-import {
-  EVENT_MANAGER_PLUGINS,
-} from '@angular/platform-browser';
+import { EVENT_MANAGER_PLUGINS } from '@angular/platform-browser';
 import { StopEventPlugin } from './plugins/stop-event.plugin';
 import localeSk from '@angular/common/locales/sk';
 import { registerLocaleData } from '@angular/common';
@@ -44,6 +43,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       appRoutes,
       withViewTransitions(),
+      withComponentInputBinding(),
       withErrorBoundaries({ onError: handleRouteError }),
     ),
     provideHttpClient(

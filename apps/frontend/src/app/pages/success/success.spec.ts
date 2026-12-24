@@ -1,8 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Success } from './success';
-import { ActivatedRoute, convertToParamMap, ParamMap } from '@angular/router';
-import { of } from 'rxjs';
+import { provideRouter } from '@angular/router';
+import { of, throwError } from 'rxjs';
 import { OrderService } from '@service';
+import { Success } from './success';
 
 const MOCK_CREATED_ORDER = {
   id: 'd93bckja0a',
@@ -15,38 +15,64 @@ const MOCK_CREATED_ORDER = {
 
 describe('Success', () => {
   let component: Success;
-  let mockOrderService: Partial<OrderService>;
-  let mockSnapshotRoute: { snapshot: { paramMap: ParamMap } };
   let fixture: ComponentFixture<Success>;
+  let getOrderById: ReturnType<typeof vi.fn>;
+
+  async function setup(id: string) {
+    fixture.componentRef.setInput('id', id);
+    await fixture.whenStable();
+  }
 
   beforeEach(async () => {
-    mockOrderService = {
-      getOrderById: vi.fn().mockReturnValue(of(MOCK_CREATED_ORDER)),
-    };
-
-    mockSnapshotRoute = {
-      snapshot: {
-        paramMap: convertToParamMap({ id: 'd93bckja0a' }),
-      },
-    };
+    getOrderById = vi.fn().mockReturnValue(of(MOCK_CREATED_ORDER));
 
     await TestBed.configureTestingModule({
       imports: [Success],
       providers: [
-        {
-          provide: ActivatedRoute,
-          useValue: mockSnapshotRoute,
-        },
-        { provide: OrderService, useValue: mockOrderService },
+        provideRouter([]),
+        { provide: OrderService, useValue: { getOrderById } },
       ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Success);
     component = fixture.componentInstance;
-    await fixture.whenStable();
   });
 
-  it('should create', () => {
+  it('should create', async () => {
+    await setup('d93bckja0a');
     expect(component).toBeTruthy();
+  });
+
+  it('loads the order for the route id', async () => {
+    await setup('d93bckja0a');
+
+    expect(getOrderById).toHaveBeenCalledWith('d93bckja0a');
+    expect(component.order()).toEqual(MOCK_CREATED_ORDER);
+    expect(component.isLoading()).toBe(false);
+  });
+
+  it('re-fetches when the id changes', async () => {
+    await setup('d93bckja0a');
+    await setup('other-id');
+
+    expect(getOrderById).toHaveBeenCalledTimes(2);
+    expect(getOrderById).toHaveBeenLastCalledWith('other-id');
+  });
+
+  it('shows the not-found state when loading fails', async () => {
+    getOrderById.mockReturnValue(throwError(() => new Error('404')));
+    await setup('missing-id');
+    fixture.detectChanges();
+
+    expect(component.order()).toBeNull();
+    expect(component.isLoading()).toBe(false);
+    expect(fixture.nativeElement.textContent).toContain('#missing-id');
+  });
+
+  it('does not fetch when the id is empty', async () => {
+    await setup('');
+
+    expect(getOrderById).not.toHaveBeenCalled();
+    expect(component.order()).toBeNull();
   });
 });

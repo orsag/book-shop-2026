@@ -1,7 +1,7 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { BookService } from '@service';
 import { AppStore, CartStore } from '@store';
@@ -37,11 +37,11 @@ import { OverlayComponent } from '@component';
   templateUrl: './detail.html',
 })
 export class Detail {
-  private route = inject(ActivatedRoute);
   private bookService = inject(BookService);
   private cartStore = inject(CartStore);
   readonly store = inject(AppStore);
   ux = inject(UXService);
+  id = input.required<string>();
   isHovered = signal(false);
 
   /**
@@ -50,10 +50,8 @@ export class Detail {
    * (`withErrorBoundaries` + route `errorComponent`) renders `ProductError`.
    */
   book = toSignal(
-    this.route.params.pipe(
-      switchMap((params) =>
-        this.bookService.getOne(params['id'], this.store.currentType()),
-      ),
+    toObservable(this.id).pipe(
+      switchMap((id) => this.bookService.getOne(id, this.store.currentType())),
     ),
   );
 
