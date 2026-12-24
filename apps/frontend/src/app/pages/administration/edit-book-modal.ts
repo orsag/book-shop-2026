@@ -10,9 +10,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { form, min, required, maxLength } from '@angular/forms/signals';
-import {
-  EMPTY_BOOK,
-} from '@store/libs';
+import { EMPTY_BOOK } from '@store/libs';
 import { ProductDto as IProduct, UpdateProductDto } from '@api';
 import { CreateProductDtoProductType as ProductType } from '@api';
 import { createProduct } from '@prismaCreator';

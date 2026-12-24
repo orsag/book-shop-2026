@@ -5,11 +5,7 @@ import { signal } from '@angular/core';
 import { vi, describe, beforeEach, it, expect } from 'vitest';
 import { CartStore } from '@store';
 import { OrderService } from '@service';
-import {
-  ErrorService,
-  SuccessCodes,
-  ErrorCodes,
-} from '@core';
+import { ErrorService, SuccessCodes, ErrorCodes } from '@core';
 import { of, throwError } from 'rxjs';
 
 describe('Shopping Component', () => {

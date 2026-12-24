@@ -1,6 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { VideoPlayer } from '@component';
-import { LucidePlay, LucideFilm, LucideFaceSlightlyFrowning } from '@lucide/angular';
+import {
+  LucidePlay,
+  LucideFilm,
+  LucideFaceSlightlyFrowning,
+} from '@lucide/angular';
 
 interface VideoItem {
   id: string;
@@ -13,12 +17,7 @@ interface VideoItem {
 @Component({
   selector: 'app-videos',
   standalone: true,
-  imports: [
-    VideoPlayer,
-    LucidePlay,
-    LucideFilm,
-    LucideFaceSlightlyFrowning,
-  ],
+  imports: [VideoPlayer, LucidePlay, LucideFilm, LucideFaceSlightlyFrowning],
   templateUrl: './videos.html',
 })
 export class VideosComponent {

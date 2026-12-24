@@ -419,8 +419,7 @@ export class EditBookReactiveComponent {
         this.hasOpened = true;
 
         untracked(() => {
-          const details =
-            book.bookDetails ?? EMPTY_BOOK.bookDetails;
+          const details = book.bookDetails ?? EMPTY_BOOK.bookDetails;
 
           this.form.patchValue({
             name: book.name,
@@ -468,8 +467,7 @@ export class EditBookReactiveComponent {
     const currentType = this.store.currentType();
     const tempProduct = createProduct(currentType);
     const FAKE_ID = crypto.randomUUID();
-    const details =
-      tempProduct.bookDetails?.create ?? EMPTY_BOOK.bookDetails;
+    const details = tempProduct.bookDetails?.create ?? EMPTY_BOOK.bookDetails;
 
     this.form.patchValue({
       name: tempProduct.name,

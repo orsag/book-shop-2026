@@ -116,7 +116,9 @@ describe('Dashboard Component', () => {
     loadingService.track('products');
     component.accumulatedProducts$ = of([]);
     (component as any).productsCount = signal(0);
-    (component as any).isProductsEmpty = computed(() => component.productsCount() === 0);
+    (component as any).isProductsEmpty = computed(
+      () => component.productsCount() === 0,
+    );
 
     fixture.detectChanges();
 
@@ -129,7 +131,9 @@ describe('Dashboard Component', () => {
     // Arrange
     component.accumulatedProducts$ = of([]);
     (component as any).productsCount = signal(0);
-    (component as any).isProductsEmpty = computed(() => component.productsCount() === 0);
+    (component as any).isProductsEmpty = computed(
+      () => component.productsCount() === 0,
+    );
 
     fixture.detectChanges();
 
@@ -143,7 +147,9 @@ describe('Dashboard Component', () => {
   it('should render book cards when products are available in grid layout', () => {
     component.accumulatedProducts$ = of([...MOCK_PRODUCTS]);
     (component as any).productsCount = signal(MOCK_PRODUCTS.length);
-    (component as any).isProductsEmpty = computed(() => component.productsCount() === 0);
+    (component as any).isProductsEmpty = computed(
+      () => component.productsCount() === 0,
+    );
     mockAppStore.viewLayout.set('grid');
 
     // Act
@@ -166,7 +172,9 @@ describe('Dashboard Component', () => {
     loadingService.track('products');
     component.accumulatedProducts$ = of([]);
     (component as any).productsCount = signal(0);
-    (component as any).isProductsEmpty = computed(() => component.productsCount() === 0);
+    (component as any).isProductsEmpty = computed(
+      () => component.productsCount() === 0,
+    );
     fixture.detectChanges();
     await fixture.whenStable();
 
@@ -178,7 +186,9 @@ describe('Dashboard Component', () => {
     loadingService.untrack('products');
     component.accumulatedProducts$ = of([...MOCK_PRODUCTS]);
     (component as any).productsCount = signal(MOCK_PRODUCTS.length);
-    (component as any).isProductsEmpty = computed(() => component.productsCount() === 0);
+    (component as any).isProductsEmpty = computed(
+      () => component.productsCount() === 0,
+    );
     fixture.detectChanges();
     await fixture.whenStable();
 

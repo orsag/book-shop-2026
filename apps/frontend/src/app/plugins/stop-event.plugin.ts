@@ -23,7 +23,9 @@ export class StopEventPlugin extends EventManagerPlugin {
     handler: Function,
   ): Function {
     if (!isPlatformBrowser(this.platformId)) {
-      return () => { /* empty */ };
+      return () => {
+        /* empty */
+      };
     }
 
     const realEventName = eventName.replace('.stop', '');

@@ -14,11 +14,10 @@ import { CdkTrapFocus } from '@angular/cdk/a11y';
       <div class="modal-box border border-error/20">
         <h3 class="font-bold text-lg text-error">
           {{ t('administration.delete_book') }}
-        </h3>   
+        </h3>
         <p class="py-4">
           {{ t('administration.delete_book2') }}
-          <strong>{{ selectedBook()?.name }}</strong
-          >?
+          <strong>{{ selectedBook()?.name }}</strong>?
         </p>
         <div class="modal-action">
           <button class="btn btn-ghost" (click)="handleClose()">

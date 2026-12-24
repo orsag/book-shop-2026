@@ -10,7 +10,12 @@ import { CommonModule } from '@angular/common';
 import { ProductDto as IProduct } from '@api';
 import { AppStore } from '@store';
 import { BookService, ImageUploadService } from '@service';
-import { ErrorCodes, ErrorService, NoFocusJumpDirective, RedFocusDirective } from '@core';
+import {
+  ErrorCodes,
+  ErrorService,
+  NoFocusJumpDirective,
+  RedFocusDirective,
+} from '@core';
 import { TranslocoDirective, TranslocoPipe } from '@jsverse/transloco';
 import { LucideImageUp } from '@lucide/angular';
 import { environment } from '@env';
@@ -83,10 +88,7 @@ import { environment } from '@env';
         }
 
         <div class="modal-action">
-          <button 
-            appRedFocus
-            class="btn btn-ghost"
-            (click)="handleClose()">
+          <button appRedFocus class="btn btn-ghost" (click)="handleClose()">
             {{ t('administration.cancel_btn') }}
           </button>
           <button

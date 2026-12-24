@@ -1,7 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import {
-  SimpleLayoutComponent as SimpleLayout,
-} from './simple-layout';
+import { SimpleLayoutComponent as SimpleLayout } from './simple-layout';
 import { getTranslocoModule } from '@core';
 import { provideRouter } from '@angular/router';
 

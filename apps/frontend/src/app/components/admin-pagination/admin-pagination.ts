@@ -26,8 +26,7 @@ export class AdminPagination {
       total: this.store.totalPages(),
       loading: this.isLoading(),
     }),
-    computation: (src, prev) =>
-      src.loading && prev ? prev.value : src.total,
+    computation: (src, prev) => (src.loading && prev ? prev.value : src.total),
   });
 
   readonly pageSizes = [20, 40, 60, 80] as const;

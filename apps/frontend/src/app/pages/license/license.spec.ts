@@ -29,9 +29,11 @@ describe('License', () => {
     vi.useFakeTimers();
 
     // Stub the CSS Custom Highlight API, which jsdom does not implement
-    (globalThis as unknown as {
-      CSS: { highlights: Map<string, unknown> };
-    }).CSS = { highlights: new Map() };
+    (
+      globalThis as unknown as {
+        CSS: { highlights: Map<string, unknown> };
+      }
+    ).CSS = { highlights: new Map() };
     (globalThis as unknown as { Highlight: unknown }).Highlight = class {};
     fixture.detectChanges();
 

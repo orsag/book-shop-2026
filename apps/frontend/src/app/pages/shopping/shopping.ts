@@ -14,12 +14,7 @@ import { LucideTrash } from '@lucide/angular';
 
 @Component({
   selector: 'app-shopping',
-  imports: [
-    CurrencyPipe,
-    RouterLink,
-    RedFocusDirective,
-    LucideTrash,
-  ],
+  imports: [CurrencyPipe, RouterLink, RedFocusDirective, LucideTrash],
   templateUrl: './shopping.html',
   styleUrl: './shopping.css',
 })

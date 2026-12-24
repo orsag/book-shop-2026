@@ -6,12 +6,7 @@ import { vi } from 'vitest';
 import { getTranslocoModule } from '@core';
 import { provideRouter } from '@angular/router';
 import { signal } from '@angular/core';
-import {
-  BannerComponent,
-  Navbar,
-  Filter,
-  ProgressComponent,
-} from '@component';
+import { BannerComponent, Navbar, Filter, ProgressComponent } from '@component';
 import { MockComponent } from 'ng-mocks';
 
 describe('MainLayout', () => {

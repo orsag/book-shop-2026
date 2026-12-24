@@ -70,7 +70,9 @@ import {
                 }
               }
             </div>
-            <div class="font-medium text-gray-600 dark:text-gray-300 text-left whitespace-pre-line">
+            <div
+              class="font-medium text-gray-600 dark:text-gray-300 text-left whitespace-pre-line"
+            >
               {{ toast.text }}
             </div>
             <button
@@ -122,8 +124,7 @@ export class Toast implements OnInit, OnDestroy {
   }
 
   typeCircleClasses: Record<ToastType, string> = {
-    simple:
-      'bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400',
+    simple: 'bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400',
     success:
       'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400',
     warning:
