@@ -1,14 +1,13 @@
 <div class="flex flex-col sm:flex-row items-center gap-6">
-
   @if (loading.isLoading('products')) {
     <div class="flex flex-col items-center gap-3 animate-pulse">
       <span class="loading loading-ring loading-lg text-primary"></span>
       <p class="text-xs font-bold uppercase tracking-widest text-primary/60">Fetching library...</p>
     </div>
   } @else {
-
-    <div class="flex items-center gap-2 p-1.5 bg-base-200/50 backdrop-blur-md rounded-full border border-base-300 shadow-xl">
-
+    <div
+      class="flex items-center gap-2 p-1.5 bg-base-200/50 backdrop-blur-md rounded-full border border-base-300 shadow-xl"
+    >
       <button
         appRedFocus
         title="First Page"
@@ -57,9 +56,7 @@
       </button>
     </div>
 
-    <div
-      aria-hidden="true"
-      class="badge badge-outline border-base-content/10 py-5 px-5 gap-4 opacity-60 rounded-full">
+    <div aria-hidden="true" class="badge badge-outline border-base-content/10 py-5 px-5 gap-4 opacity-60 rounded-full">
       <div class="size-4 rounded-full bg-success animate-pulse"></div>
       <span class="font-medium font-bold uppercase">
         Showing {{ loadedCount() }} of {{ store.totalProducts() }} Items

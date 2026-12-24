@@ -1,10 +1,9 @@
 <div
-  *transloco="let t;"
+  *transloco="let t"
   data-testid="filter-component"
   class="flex flex-col h-full gap-6 overflow-y-auto no-scrollbar transition-all duration-500"
 >
   @if (isContentVisible()) {
-
     @if (store.isMobile()) {
       <section>
         <div class="flex justify-between items-center mb-3">
@@ -16,27 +15,34 @@
           <button
             appRedFocus
             [attr.aria-pressed]="filters().type === 'BOOK'"
-            type="button" (click)="updateFilter('type', 'BOOK')"
-            [class.btn-primary]="filters().type === 'BOOK'" class="btn join-item flex-1"
-          >Books
+            type="button"
+            (click)="updateFilter('type', 'BOOK')"
+            [class.btn-primary]="filters().type === 'BOOK'"
+            class="btn join-item flex-1"
+          >
+            Books
           </button>
 
           <button
             appRedFocus
             [attr.aria-pressed]="filters().type === 'GAME'"
-            type="button" (click)="updateFilter('type', 'GAME')"
+            type="button"
+            (click)="updateFilter('type', 'GAME')"
             [class.btn-primary]="filters().type === 'GAME'"
             class="btn join-item flex-1"
-          >Games
+          >
+            Games
           </button>
 
           <button
             appRedFocus
             [attr.aria-pressed]="filters().type === 'GASTRO'"
-            type="button" (click)="updateFilter('type', 'GASTRO')"
+            type="button"
+            (click)="updateFilter('type', 'GASTRO')"
             [class.btn-primary]="filters().type === 'GASTRO'"
             class="btn join-item flex-1"
-          >Gastro
+          >
+            Gastro
           </button>
         </div>
       </section>
@@ -48,8 +54,12 @@
         <h3 class="text-xs font-bold uppercase tracking-widest text-base-content/40">
           {{ t('filters.sections.search') }}
         </h3>
-        <button type="button" appRedFocus (click)="updateFilter('search', '')"
-                class="text-[10px] uppercase font-bold tracking-tight link link-hover opacity-50 hover:opacity-100 px-1 transition-all">
+        <button
+          type="button"
+          appRedFocus
+          (click)="updateFilter('search', '')"
+          class="text-[10px] uppercase font-bold tracking-tight link link-hover opacity-50 hover:opacity-100 px-1 transition-all"
+        >
           {{ t('filters.actions.clear') }}
         </button>
       </div>
@@ -78,8 +88,10 @@
         </label>
 
         @if (showHistory() && store.searchHistory().length > 0) {
-          <ul role="listbox"
-              class="absolute z-50 w-full mt-1 bg-base-100 border border-base-300 rounded-lg shadow-xl overflow-hidden">
+          <ul
+            role="listbox"
+            class="absolute z-50 w-full mt-1 bg-base-100 border border-base-300 rounded-lg shadow-xl overflow-hidden"
+          >
             @for (item of store.searchHistory(); track item; let i = $index) {
               <li
                 role="option"
@@ -104,7 +116,8 @@
           {{ t('filters.sections.sort') }}
         </h3>
         <button
-          type="button" (click)="store.toggleSort(null)"
+          type="button"
+          (click)="store.toggleSort(null)"
           appRedFocus
           class="text-[10px] uppercase font-bold tracking-tight link link-hover opacity-50 hover:opacity-100 px-1 transition-all"
         >
@@ -144,7 +157,8 @@
           appRedFocus
           aria-label="Filter discounted items"
           (click)="updateFilter('isDiscounted', !filters().isDiscounted)"
-          class="btn btn-circle btn-ghost swap swap-rotate" [class.btn-active]="filters().isDiscounted"
+          class="btn btn-circle btn-ghost swap swap-rotate"
+          [class.btn-active]="filters().isDiscounted"
           [class.swap-active]="filters().isDiscounted"
         >
           <svg lucidePercent class="swap-on text-success" size="20"></svg>
@@ -174,14 +188,13 @@
           </div>
 
           <!-- Screen reader announcement for product count -->
-          <span class="sr-only">
-            Showing {{ store.products().length }} of {{ store.totalProducts() }} products
-          </span>
+          <span class="sr-only"> Showing {{ store.products().length }} of {{ store.totalProducts() }} products </span>
 
           <div class="flex flex-col">
             @for (cat of bookCategories; track cat) {
               <label
-                class="flex items-center gap-3 px-4 py-2 rounded-xl over:border-base-300 hover:bg-base-200 cursor-pointer group transition-colors">
+                class="flex items-center gap-3 px-4 py-2 rounded-xl over:border-base-300 hover:bg-base-200 cursor-pointer group transition-colors"
+              >
                 <input
                   appRedFocus
                   type="radio"
@@ -191,10 +204,11 @@
                   (change)="updateFilter('category', cat)"
                 />
                 <div class="flex items-center gap-2">
-                <span
-                  class="category text-md font-medium text-base-content/70 group-hover:text-[#85c0ee] transition-colors">
-                  {{ cat }}
-                </span>
+                  <span
+                    class="category text-md font-medium text-base-content/70 group-hover:text-[#85c0ee] transition-colors"
+                  >
+                    {{ cat }}
+                  </span>
                 </div>
               </label>
             }

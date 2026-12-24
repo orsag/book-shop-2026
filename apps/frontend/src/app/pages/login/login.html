@@ -10,9 +10,9 @@
       role="dialog"
       aria-modal="true"
       aria-labelledby="form-title"
-      class="card w-full rounded-[40px] max-w-sm bg-base-100/80 shadow-2xl backdrop-blur-md border border-white/20">
+      class="card w-full rounded-[40px] max-w-sm bg-base-100/80 shadow-2xl backdrop-blur-md border border-white/20"
+    >
       <div class="card-body">
-
         <div class="flex justify-center mb-4">
           <div class="bg-primary/20 p-4 rounded-full">
             <img src="/images/stack-of-books.png" width="80" height="80" alt="Stack of books" aria-hidden="true" />
@@ -25,10 +25,7 @@
         </h3>
 
         <!-- 2. Dynamically bind Submit handler -->
-        <form (submit)="registerMode() ? onRegister() : onLogin(); $event.preventDefault()"
-              class="flex flex-col gap-5"
-        >
-
+        <form (submit)="registerMode() ? onRegister() : onLogin(); $event.preventDefault()" class="flex flex-col gap-5">
           <!-- 3. Conditionally display Email field when registerMode is active -->
           @if (registerMode()) {
             <div class="form-control w-full animate-fade-in">
@@ -147,10 +144,11 @@
         </div>
 
         <div class="mt-6 text-center text-xs text-base-content/50 uppercase tracking-widest font-medium">
-          <a appRedFocus routerLink="/" class="transition-colors hover:text-base-content hover:underline">Continue without login</a>
+          <a appRedFocus routerLink="/" class="transition-colors hover:text-base-content hover:underline"
+            >Continue without login</a
+          >
         </div>
       </div>
     </div>
   }
-
 </div>

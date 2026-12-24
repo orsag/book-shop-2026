@@ -24,7 +24,9 @@
       {{ t('filters.sections.categories') }}: {{ t('filters.bar.all') }}
     </option>
     @for (cat of categories(); track cat) {
-      <option [value]="cat" [selected]="filters().category === cat">{{ cat }}</option>
+      <option [value]="cat" [selected]="filters().category === cat">
+        {{ cat }}
+      </option>
     }
   </select>
 </div>

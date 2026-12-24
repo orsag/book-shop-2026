@@ -1,11 +1,11 @@
 @let logo = '/images/logo.svg';
 
 <div class="navbar shadow-2xl h-25 relative bg-neutral text-white max-w-full" aria-label="Main Navigation">
-
-  <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden"
-       [style.background-image]="`url(${currentNavbarBackground()})`"
-       style="background-position: bottom; background-repeat: no-repeat; background-size: cover;">
-  </div>
+  <div
+    class="absolute inset-0 z-0 pointer-events-none overflow-hidden"
+    [style.background-image]="`url(${currentNavbarBackground()})`"
+    style="background-position: bottom; background-repeat: no-repeat; background-size: cover"
+  ></div>
 
   @if (isDarkTheme()) {
     <div class="absolute inset-0 z-10 pointer-events-none overflow-hidden">
@@ -26,12 +26,13 @@
       >
         <img
           [ngSrc]="logo"
-          width="40" height="40"
+          width="40"
+          height="40"
           class="object-cover logo-base"
           [class.logo-spin]="isRotating()"
           alt="Bookshop logo"
           aria-hidden="true"
-        >
+        />
       </button>
 
       <a
@@ -47,7 +48,6 @@
   </div>
 
   <div class="flex items-center mb-10 gap-4 z-10 pr-4">
-
     @if (showSearchbar()) {
       <div class="hidden md:block relative group" *transloco="let t">
         <input
@@ -56,9 +56,11 @@
           class="input input-sm w-34 md:w-auto transition-all focus:outline-none"
           [formControl]="searchControl"
           [placeholder]="t('filters.placeholders.search')"
-          [ngClass]="isDarkTheme()
-            ? 'bg-white/10 border-white/20 text-white placeholder:text-white/60 focus:bg-white/20 focus:border-white/40'
-            : 'bg-black/5 border-black/10 text-neutral-800 placeholder:text-neutral-500/70 focus:bg-black/10 focus:border-black/20'"
+          [ngClass]="
+            isDarkTheme()
+              ? 'bg-white/10 border-white/20 text-white placeholder:text-white/60 focus:bg-white/20 focus:border-white/40'
+              : 'bg-black/5 border-black/10 text-neutral-800 placeholder:text-neutral-500/70 focus:bg-black/10 focus:border-black/20'
+          "
         />
 
         @if (searchControl.value) {
@@ -89,7 +91,8 @@
       [title]="activeLang() === 'en' ? 'Prepnúť do slovenčiny' : 'Switch to English'"
     >
       <div
-        class="flex items-center gap-2 transition-transform duration-300 ease-out group-hover:scale-110 group-active:scale-95 will-change-transform">
+        class="flex items-center gap-2 transition-transform duration-300 ease-out group-hover:scale-110 group-active:scale-95 will-change-transform"
+      >
         <svg lucideLanguages></svg>
         <span title="language" class="uppercase text-xs">{{ activeLang() === 'en' ? 'SK' : 'EN' }}</span>
       </div>
@@ -135,12 +138,15 @@
       [class.text-neutral-800]="!isDarkTheme()"
       appTooltip="Shopping cart"
       class="btn btn-ghost btn-sm btn-square relative group text-neutral-800"
-      aria-label="View Shopping Cart">
+      aria-label="View Shopping Cart"
+    >
       <div
-        class="indicator transition-transform duration-300 group-hover:scale-110 group-active:scale-95 group-hover:-rotate-12">
+        class="indicator transition-transform duration-300 group-hover:scale-110 group-active:scale-95 group-hover:-rotate-12"
+      >
         @if (cartStore.itemCount() > 0) {
           <span
-            class="indicator-item badge badge-primary badge-xs font-bold border-none shadow-sm scale-90 mt-1 text-white">
+            class="indicator-item badge badge-primary badge-xs font-bold border-none shadow-sm scale-90 mt-1 text-white"
+          >
             {{ cartStore.itemCount() }}
           </span>
         }
@@ -163,9 +169,13 @@
           aria-haspopup="dialog"
           [attr.aria-expanded]="showProfileModal()"
           (click)="showProfileModal.set(!showProfileModal())"
-          [ngClass]="showProfileModal()
+          [ngClass]="
+            showProfileModal()
               ? 'bg-error text-white'
-              : (isDarkTheme() ? 'bg-white/10 text-white border-white/10' : 'bg-black/5 text-neutral-800 border-black/10')"
+              : isDarkTheme()
+                ? 'bg-white/10 text-white border-white/10'
+                : 'bg-black/5 text-neutral-800 border-black/10'
+          "
           class="relative flex items-center justify-center w-10 h-10 rounded-full cursor-pointer transition-all duration-300 hover:scale-110 focus:outline-none border shadow-md group"
           [aria-label]="showProfileModal() ? 'Close profile menu' : 'Open profile menu'"
         >
@@ -181,14 +191,17 @@
             data-testid="profile-modal"
             role="dialog"
             aria-label="User Profile"
-            class="absolute right-0 mt-3 w-72 bg-base-100 rounded-2xl shadow-2xl border border-base-200 text-base-content p-4 animate-in fade-in slide-in-from-top-2 duration-200">
-
+            class="absolute right-0 mt-3 w-72 bg-base-100 rounded-2xl shadow-2xl border border-base-200 text-base-content p-4 animate-in fade-in slide-in-from-top-2 duration-200"
+          >
             <div class="flex flex-col items-center text-center pb-3 border-b border-base-200">
               <span class="font-bold text-lg text-base-content">{{ userName()?.username }}</span>
               <span class="text-xs opacity-60 mt-0.5">{{ userStore.user()?.email }}</span>
 
               @if (isAdmin()) {
-                <span title="admin" class="badge badge-error badge-sm font-bold uppercase tracking-wider text-[10px] text-white mt-2">
+                <span
+                  title="admin"
+                  class="badge badge-error badge-sm font-bold uppercase tracking-wider text-[10px] text-white mt-2"
+                >
                   Administrator
                 </span>
               }
@@ -201,14 +214,16 @@
               </div>
               <div class="flex justify-between items-center">
                 <span class="opacity-50 font-medium">Theme Style:</span>
-                <span title="theme" class="font-semibold capitalize badge badge-ghost badge-sm">{{ userStore.user()?.theme }}</span>
+                <span title="theme" class="font-semibold capitalize badge badge-ghost badge-sm">{{
+                  userStore.user()?.theme
+                }}</span>
               </div>
               @if (userStore.user()?.lastLogin) {
                 <div class="flex flex-col gap-1 pt-1">
                   <span class="opacity-50 font-medium">Last Login:</span>
                   <span class="font-mono text-[11px] bg-base-200/50 rounded p-1 text-center">
-                {{ userStore.user()?.lastLogin | date:'medium' }}
-              </span>
+                    {{ userStore.user()?.lastLogin | date: 'medium' }}
+                  </span>
                 </div>
               }
             </div>
@@ -256,8 +271,8 @@
                 <a
                   appRedFocus
                   role="menuitem"
-                  (click)="logoutMenuItem($event);showProfileModal.set(false)"
-                  (keydown.enter)="logoutMenuItem($event);showProfileModal.set(false)"
+                  (click)="logoutMenuItem($event); showProfileModal.set(false)"
+                  (keydown.enter)="logoutMenuItem($event); showProfileModal.set(false)"
                   tabindex="0"
                   class="rounded-lg text-error hover:bg-error/10 font-semibold"
                 >

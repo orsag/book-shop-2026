@@ -9,7 +9,6 @@
     }
   } @else if (isProductsEmpty()) {
     <div class="flex flex-col items-center justify-center p-8 text-center min-h-[400px]">
-
       <div class="text-error mb-4 bg-error/10 p-4 rounded-full">
         <svg lucideSearchX size="48" strokeWidth="1.5"></svg>
       </div>
@@ -25,23 +24,26 @@
     <!-- Render Grid or List -->
     @switch (store.viewLayout()) {
       @case (VIEW_LAYOUTS[0]) {
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 lg:gap-1 sm:gap-1 transition-all duration-300 ease-in-out"
-             data-testid="main-layout-grid">
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 lg:gap-1 sm:gap-1 transition-all duration-300 ease-in-out"
+          data-testid="main-layout-grid"
+        >
           @for (book of accumulatedProducts$ | async; track book.id) {
             <app-product-item [product]="book"></app-product-item>
           }
         </div>
       }
       @case (VIEW_LAYOUTS[1]) {
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-x-8 gap-y-2 lg:gap-y-4"
-             data-testid="main-layout-list"
-             [class.md:grid-cols-1]="isOpenedFilter()"
-             [class.md:grid-cols-2]="!isOpenedFilter()"
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-x-8 gap-y-2 lg:gap-y-4"
+          data-testid="main-layout-list"
+          [class.md:grid-cols-1]="isOpenedFilter()"
+          [class.md:grid-cols-2]="!isOpenedFilter()"
         >
           @for (book of accumulatedProducts$ | async; track book.id; let i = $index) {
             <app-product-item [product]="book"></app-product-item>
 
-            @if (i !== (productsCount()) - 1) {
+            @if (i !== productsCount() - 1) {
               <div class="divider col-span-1 my-0 md:hidden"></div>
             }
             @if (i % 2 === 1 && i !== productsCount() - 1) {
@@ -51,7 +53,6 @@
         </div>
       }
     }
-
 
     @if (loading.isLoading('products')) {
       <div class="flex flex-col items-center justify-center p-12 text-center">
@@ -67,10 +68,11 @@
           class="group btn btn-primary rounded-full shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
         >
           <div class="flex items-center justify-center gap-2">
-            <svg lucideChevronDown
-                 size="18"
-                 class="group-hover:translate-y-0.5 transition-transform duration-300">
-            </svg>
+            <svg
+              lucideChevronDown
+              size="18"
+              class="group-hover:translate-y-0.5 transition-transform duration-300"
+            ></svg>
             <span class="uppercase tracking-wider text-xs font-black">Load More</span>
           </div>
         </button>
@@ -91,9 +93,11 @@
 </ng-template>
 
 <ng-template #listSkeleton>
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-x-8 gap-y-4"
-       [class.md:grid-cols-1]="isOpenedFilter()"
-       [class.md:grid-cols-2]="!isOpenedFilter()">
+  <div
+    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-x-8 gap-y-4"
+    [class.md:grid-cols-1]="isOpenedFilter()"
+    [class.md:grid-cols-2]="!isOpenedFilter()"
+  >
     @for (item of [1, 2, 3, 4, 5, 6]; track $index) {
       <ng-container *ngTemplateOutlet="listItemSkeleton"></ng-container>
     }

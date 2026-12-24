@@ -8,9 +8,8 @@
       (loadedmetadata)="onLoadedMetadata()"
       (seeking)="onSeeking()"
       (error)="onError($event)"
-      class="w-full h-full object-contain">
-    </video>
-
+      class="w-full h-full object-contain"
+    ></video>
 
     <!-- Signal-driven DaisyUI Badges Overlay -->
     <div class="absolute top-4 left-4 flex gap-2">
@@ -23,7 +22,12 @@
 
       @if (videoResource.error()) {
         <div class="badge badge-error gap-2 p-3 shadow-lg">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-4 h-4 stroke-current">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            class="inline-block w-4 h-4 stroke-current"
+          >
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
           </svg>
           Stream Failed

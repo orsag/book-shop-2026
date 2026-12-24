@@ -1,15 +1,15 @@
 <div class="flex flex-col h-full w-full" *transloco="let t">
   <table class="table table-sm table-zebra w-full table-pin-rows table-pin-cols">
     <thead class="h-12 sticky top-0 z-10 bg-base-100">
-    <tr class="text-primary font-bold border-b-2 border-primary/20 backdrop-blur-sm">
-      <th></th>
-      <th>{{ t('book_table.title') }}</th>
-      <th>{{ t(`${dynamicColumns().columnOne}`) }}</th>
-      <th>{{ t(`${dynamicColumns().columnTwo}`) }}</th>
-      <th>{{ t('book_table.price') }}</th>
-      <th>{{ t('book_table.status') }}</th>
-      <th class="text-center">{{ t('book_table.actions') }}</th>
-    </tr>
+      <tr class="text-primary font-bold border-b-2 border-primary/20 backdrop-blur-sm">
+        <th></th>
+        <th>{{ t('book_table.title') }}</th>
+        <th>{{ t(`${dynamicColumns().columnOne}`) }}</th>
+        <th>{{ t(`${dynamicColumns().columnTwo}`) }}</th>
+        <th>{{ t('book_table.price') }}</th>
+        <th>{{ t('book_table.status') }}</th>
+        <th class="text-center">{{ t('book_table.actions') }}</th>
+      </tr>
     </thead>
   </table>
 
@@ -17,128 +17,148 @@
   <cdk-virtual-scroll-viewport itemSize="54" class="viewport flex-1 w-full overflow-y-auto">
     <table class="table table-sm table-zebra w-full">
       <tbody>
-      <tr *cdkVirtualFor="let product of accumulatedProducts$ | async; trackBy: trackByProductId; let i = index"
-          class="item hover:bg-base-200/30 transition-colors group h-[54px]">
-        <td><span class="font-bold">{{ i }}</span></td>
+        <tr
+          *cdkVirtualFor="let product of accumulatedProducts$ | async; trackBy: trackByProductId; let i = index"
+          class="item hover:bg-base-200/30 transition-colors group h-[54px]"
+        >
+          <td>
+            <span class="font-bold">{{ i }}</span>
+          </td>
 
-        @if (appStore.isBook()) {
-          @let bookDetails = product.bookDetails;
-          <td>
-            <div class="font-bold text-sm truncate w-[200px] max-w-[200px]"><a [routerLink]="['/product', product.id]">{{ product.name }}</a></div>
-            <div class="text-[10px] opacity-50 italic truncate w-[200px] max-w-[200px]">
-              {{ bookDetails?.author }}
-            </div>
-          </td>
-          <td>
-            <div class="font-bold text-sm truncate w-[200px] max-w-[200px]">{{ bookDetails?.publisher }}</div>
-            <div class="text-[10px] opacity-50 italic truncate w-[200px] max-w-[200px]">{{ bookDetails?.publishedDate | date:'mediumDate' }}</div>
-          </td>
-          <td>
-            <div class="font-normal truncate w-[126px] max-w-[126px]">{{ bookDetails?.isbn }}</div>
-          </td>
-        }
+          @if (appStore.isBook()) {
+            @let bookDetails = product.bookDetails;
+            <td>
+              <div class="font-bold text-sm truncate w-[200px] max-w-[200px]">
+                <a [routerLink]="['/product', product.id]">{{ product.name }}</a>
+              </div>
+              <div class="text-[10px] opacity-50 italic truncate w-[200px] max-w-[200px]">
+                {{ bookDetails?.author }}
+              </div>
+            </td>
+            <td>
+              <div class="font-bold text-sm truncate w-[200px] max-w-[200px]">
+                {{ bookDetails?.publisher }}
+              </div>
+              <div class="text-[10px] opacity-50 italic truncate w-[200px] max-w-[200px]">
+                {{ bookDetails?.publishedDate | date: 'mediumDate' }}
+              </div>
+            </td>
+            <td>
+              <div class="font-normal truncate w-[126px] max-w-[126px]">
+                {{ bookDetails?.isbn }}
+              </div>
+            </td>
+          }
 
-        @if (appStore.isGame()) {
-          @let gameDetails = product.gameDetails;
-          <td>
-            <div class="font-bold text-sm"><a [routerLink]="['/product', product.id]">{{ product.name }}</a></div>
-            <div class="text-[10px] opacity-50 italic">
-              {{ gameDetails?.brand }}
-            </div>
-          </td>
-          <td>
-            <div class="font-bold text-sm">{{ gameDetails?.producer }}</div>
-          </td>
-          <td>
-            <div class="font-normal">{{ gameDetails?.category }}</div>
-          </td>
-        }
+          @if (appStore.isGame()) {
+            @let gameDetails = product.gameDetails;
+            <td>
+              <div class="font-bold text-sm">
+                <a [routerLink]="['/product', product.id]">{{ product.name }}</a>
+              </div>
+              <div class="text-[10px] opacity-50 italic">
+                {{ gameDetails?.brand }}
+              </div>
+            </td>
+            <td>
+              <div class="font-bold text-sm">{{ gameDetails?.producer }}</div>
+            </td>
+            <td>
+              <div class="font-normal">{{ gameDetails?.category }}</div>
+            </td>
+          }
 
-        @if (appStore.isGastro()) {
-          @let gastroDetails = product.gastroDetails;
-          <td>
-            <div class="font-bold text-sm"><a [routerLink]="['/product', product.id]">{{ product.name }}</a></div>
-            <div class="text-[10px] opacity-50 italic">
-              {{ gastroDetails?.brand }}
-            </div>
-          </td>
-          <td>
-            <div class="font-bold text-sm">{{ gastroDetails?.producer }}</div>
-          </td>
-          <td>
-            <div class="font-normal">{{ gastroDetails?.category }}</div>
-          </td>
-        }
+          @if (appStore.isGastro()) {
+            @let gastroDetails = product.gastroDetails;
+            <td>
+              <div class="font-bold text-sm">
+                <a [routerLink]="['/product', product.id]">{{ product.name }}</a>
+              </div>
+              <div class="text-[10px] opacity-50 italic">
+                {{ gastroDetails?.brand }}
+              </div>
+            </td>
+            <td>
+              <div class="font-bold text-sm">{{ gastroDetails?.producer }}</div>
+            </td>
+            <td>
+              <div class="font-normal">{{ gastroDetails?.category }}</div>
+            </td>
+          }
 
-        <td>
-          <div class="font-normal">{{ product.availableCount }}</div>
-        </td>
-        <td>
-          <div class="flex flex-col items-start gap-0.5">
-            <span class="font-bold text-sm text-success">
-              {{ product | singlePrice | currency:'EUR':'symbol':'1.2-2':'sk-SK' }}
-            </span>
-
-            @if (product.discount > 0) {
-              <span class="text-[10px] line-through opacity-40">
-                {{ product.price | currency:'EUR':'symbol':'1.2-2':'sk-SK' }}
+          <td>
+            <div class="font-normal">{{ product.availableCount }}</div>
+          </td>
+          <td>
+            <div class="flex flex-col items-start gap-0.5">
+              <span class="font-bold text-sm text-success">
+                {{ product | singlePrice | currency: 'EUR' : 'symbol' : '1.2-2' : 'sk-SK' }}
               </span>
-            }
-          </div>
-        </td>
-        <td style="min-width: 100px;">
-          <div class="flex items-center justify-start">
-            @if (product.availableCount <= 0) {
-              <span class="badge badge-error badge-xs font-bold uppercase py-2 px-2 text-[9px] text-white">
+
+              @if (product.discount > 0) {
+                <span class="text-[10px] line-through opacity-40">
+                  {{ product.price | currency: 'EUR' : 'symbol' : '1.2-2' : 'sk-SK' }}
+                </span>
+              }
+            </div>
+          </td>
+          <td style="min-width: 100px">
+            <div class="flex items-center justify-start">
+              @if (product.availableCount <= 0) {
+                <span class="badge badge-error badge-xs font-bold uppercase py-2 px-2 text-[9px] text-white">
                   {{ t('book_table.soldOut') }}
                 </span>
-            } @else {
-              <span class="badge badge-neutral badge-xs font-bold uppercase py-2 px-2 text-[9px] text-white">
-                   {{ t('book_table.available') }}
+              } @else {
+                <span class="badge badge-neutral badge-xs font-bold uppercase py-2 px-2 text-[9px] text-white">
+                  {{ t('book_table.available') }}
                 </span>
-            }
-          </div>
-        </td>
-        <td class="text-right whitespace-nowrap">
-          <div class="flex justify-end gap-1">
-            <button
-              (click)="handleDelete(product)"
-              [attr.data-tip]="t('book_table.delete')"
-              type="button"
-              class="btn btn-ghost tooltip btn-xs btn-circle text-primary hover:bg-primary/10 transition-colors"
-              title="Vymazať">
-              <svg lucideTrash size="20"></svg>
-            </button>
+              }
+            </div>
+          </td>
+          <td class="text-right whitespace-nowrap">
+            <div class="flex justify-end gap-1">
+              <button
+                (click)="handleDelete(product)"
+                [attr.data-tip]="t('book_table.delete')"
+                type="button"
+                class="btn btn-ghost tooltip btn-xs btn-circle text-primary hover:bg-primary/10 transition-colors"
+                title="Vymazať"
+              >
+                <svg lucideTrash size="20"></svg>
+              </button>
 
-            <button
-              (click)="handleEdit(product)"
-              [attr.data-tip]="t('book_table.edit')"
-              type="button"
-              class="btn btn-ghost tooltip btn-xs btn-circle text-primary hover:bg-primary/10 transition-colors"
-              title="Upraviť">
-              <svg lucidePencil size="20"></svg>
-            </button>
+              <button
+                (click)="handleEdit(product)"
+                [attr.data-tip]="t('book_table.edit')"
+                type="button"
+                class="btn btn-ghost tooltip btn-xs btn-circle text-primary hover:bg-primary/10 transition-colors"
+                title="Upraviť"
+              >
+                <svg lucidePencil size="20"></svg>
+              </button>
 
-            <button
-              (click)="handleEditCover(product)"
-              [attr.data-tip]="t('book_table.edit_cover')"
-              type="button"
-              class="btn btn-ghost tooltip btn-xs btn-circle text-primary hover:bg-primary/10 transition-colors"
-              title="Upraviť Obal">
-              <svg lucideImagePlus size="20"></svg>
-            </button>
+              <button
+                (click)="handleEditCover(product)"
+                [attr.data-tip]="t('book_table.edit_cover')"
+                type="button"
+                class="btn btn-ghost tooltip btn-xs btn-circle text-primary hover:bg-primary/10 transition-colors"
+                title="Upraviť Obal"
+              >
+                <svg lucideImagePlus size="20"></svg>
+              </button>
 
-            <button
-              [attr.data-tip]="t('book_table.detail')"
-              type="button"
-              class="btn btn-ghost tooltip btn-xs btn-circle text-primary hover:bg-primary/10 transition-colors"
-              [routerLink]="['/product', product.id]"
-              title="Detail">
-              <svg lucideChevronsRight size="20"></svg>
-            </button>
-          </div>
-        </td>
-      </tr>
+              <button
+                [attr.data-tip]="t('book_table.detail')"
+                type="button"
+                class="btn btn-ghost tooltip btn-xs btn-circle text-primary hover:bg-primary/10 transition-colors"
+                [routerLink]="['/product', product.id]"
+                title="Detail"
+              >
+                <svg lucideChevronsRight size="20"></svg>
+              </button>
+            </div>
+          </td>
+        </tr>
       </tbody>
     </table>
   </cdk-virtual-scroll-viewport>
