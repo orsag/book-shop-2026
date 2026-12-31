@@ -205,12 +205,8 @@ export const UserStore = signalStore(
 
       refreshUser: rxMethod<void>(
         pipe(
-          // Map to the current username from the store
-          map(() => store.user()?.username),
-          // Only proceed if we actually have a logged-in user
-          filter((username): username is string => !!username),
-          switchMap((username) =>
-            authService.getUser(username).pipe(
+          switchMap(() =>
+            authService.getUser().pipe(
               tap((updatedUser) => {
                 patchState(store, { user: updatedUser });
                 // Persistence sync

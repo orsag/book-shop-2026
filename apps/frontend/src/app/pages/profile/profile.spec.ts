@@ -5,7 +5,7 @@ import { vi, describe, beforeEach, it, expect } from 'vitest';
 import { AppStore, UserStore, CartStore } from '@store';
 import { OrderService, ToastService } from '@service';
 import { OrderStatus } from '@store/shared-models';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { getTranslocoModule } from '@core';
 import { provideRouter } from '@angular/router';
 
@@ -157,6 +157,19 @@ describe('Profile Component (Vitest)', () => {
           'CANCELLED',
         );
       }
+    });
+
+    it('should show an alert and reload orders when cancelling fails', () => {
+      mockOrderService.cancelOrder.mockReturnValue(
+        throwError(() => new Error('409')),
+      );
+      mockCartStore.reloadOrders.mockClear();
+      component.handleCancelOrder('ord-001');
+
+      expect(mockToastService.alert).toHaveBeenCalled();
+      expect(mockCartStore.reloadOrders).toHaveBeenCalledWith({
+        userId: 'user-123',
+      });
     });
   });
 

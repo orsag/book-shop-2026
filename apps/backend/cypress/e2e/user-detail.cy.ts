@@ -87,7 +87,9 @@ describe('User Detail CRUD', () => {
         method: 'POST',
         url: '/api/user-detail',
         body: {
-          userId,
+          // Attack attempt: the backend must ignore both fields
+          userId: 'someone-else',
+          isPremium: true,
           displayName: 'Recreated Test User',
           addressLine1: '456 Recreated Street',
           city: 'Bratislava',
@@ -96,6 +98,7 @@ describe('User Detail CRUD', () => {
       }).then((res) => {
         expect(res.status).to.eq(201);
         expect(res.body).to.have.property('userId', userId);
+        expect(res.body).to.have.property('isPremium', false);
         expect(res.body.displayName).to.eq('Recreated Test User');
         expect(res.body.addressLine1).to.eq('456 Recreated Street');
       });

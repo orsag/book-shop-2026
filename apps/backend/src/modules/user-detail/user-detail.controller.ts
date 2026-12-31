@@ -6,6 +6,7 @@ import {
   Patch,
   Param,
   Delete,
+  Request as Req,
   UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
@@ -15,6 +16,7 @@ import { UpdateUserDetailDto } from './dto/update-user-detail.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { UserOwnershipGuard } from '../../guards/user-ownership.guard';
 import { SanitizeInterceptor } from '../../interceptors/sanitize.interceptor';
+import type { RequestWithUser } from '@book-store-2026/libs';
 
 @Controller('user-detail')
 @UseGuards(JwtAuthGuard, UserOwnershipGuard)
@@ -42,8 +44,13 @@ export class UserDetailController {
 
   @Post()
   @UseInterceptors(SanitizeInterceptor)
-  create(@Body() createUserDetailDto: CreateUserDetailDto) {
-    return this.userDetailService.create(createUserDetailDto);
+  create(
+    @Req() req: RequestWithUser,
+    @Body() createUserDetailDto: CreateUserDetailDto,
+  ) {
+    // No :userId in this route, so UserOwnershipGuard can't check it.
+    // The owner always comes from the verified token, never from the body.
+    return this.userDetailService.create(req.user.userId, createUserDetailDto);
   }
 
   @Delete(':userId')

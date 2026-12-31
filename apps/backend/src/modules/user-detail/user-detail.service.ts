@@ -3,6 +3,7 @@ import { CreateUserDetailDto } from './dto/create-user-detail.dto';
 import { UpdateUserDetailDto } from './dto/update-user-detail.dto';
 import { PrismaService } from '../prisma/prisma.service';
 import { Prisma } from '@prismalib';
+import { omit } from 'es-toolkit';
 
 @Injectable()
 export class UserDetailService {
@@ -57,18 +58,19 @@ export class UserDetailService {
     });
   }
 
-  async create(createUserDetailDto: CreateUserDetailDto) {
+  async create(userId: string, createUserDetailDto: CreateUserDetailDto) {
     return this.prisma.userDetail.create({
       data: {
-        ...createUserDetailDto,
+        // Users must not choose the owner or grant themselves premium
+        ...omit(createUserDetailDto, [
+          'userId',
+          'isPremium',
+          'membershipStart',
+          'membershipEnd',
+        ]),
+        userId,
         dateOfBirth: createUserDetailDto.dateOfBirth
           ? new Date(createUserDetailDto.dateOfBirth)
-          : undefined,
-        membershipStart: createUserDetailDto.membershipStart
-          ? new Date(createUserDetailDto.membershipStart)
-          : undefined,
-        membershipEnd: createUserDetailDto.membershipEnd
-          ? new Date(createUserDetailDto.membershipEnd)
           : undefined,
       },
     });

@@ -55,7 +55,7 @@
                       >{{ order.status }}</span>
                     </td>
                     <td class="text-right">
-                      @if (order.status !== OrderStatus.CANCELLED && canCancel(order.createdAt)) {
+                      @if ((order.status === OrderStatus.PENDING || order.status === OrderStatus.PAID) && canCancel(order.createdAt)) {
                         <button
                           mat-button
                           color="warn"

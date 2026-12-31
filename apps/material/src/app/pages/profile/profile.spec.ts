@@ -8,7 +8,7 @@ import {
   ToastService,
 } from '@service';
 import { OrderStatus, User, UserDetailSmall } from '@store/shared-models';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { provideRouter } from '@angular/router';
 import {
   CartActions,
@@ -186,6 +186,19 @@ describe('Profile Component (Material + NgRx)', () => {
         }),
       );
       expect(mockOrderService.cancelOrder).toHaveBeenCalledWith('ord-001');
+    });
+
+    it('should show an alert and reload orders when cancelling fails', () => {
+      mockOrderService.cancelOrder.mockReturnValue(
+        throwError(() => new Error('409')),
+      );
+      dispatchSpy.mockClear();
+      component.handleCancelOrder('ord-001');
+
+      expect(mockToastService.alert).toHaveBeenCalled();
+      expect(dispatchSpy).toHaveBeenCalledWith(
+        CartActions.reloadOrders({ userId: 'user-123' }),
+      );
     });
   });
 

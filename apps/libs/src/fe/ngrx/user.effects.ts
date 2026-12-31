@@ -71,7 +71,9 @@ export class UserEffects {
               }),
               catchError(() => {
                 this.errorService.handleError(ErrorCodes.PREMIUM);
-                return of(UserActions.loginSuccess({ user, premiumStatus: null }));
+                return of(
+                  UserActions.loginSuccess({ user, premiumStatus: null }),
+                );
               }),
             );
           }),
@@ -122,7 +124,9 @@ export class UserEffects {
         };
 
         return this.authService.updateProfile(safeUpdates).pipe(
-          tap(() => this.errorService.handleSuccess(SuccessCodes.UPDATE_PROFILE)),
+          tap(() =>
+            this.errorService.handleSuccess(SuccessCodes.UPDATE_PROFILE),
+          ),
           map((updatedUser) =>
             UserActions.userProfileUpdated({ user: updatedUser }),
           ),
@@ -141,7 +145,9 @@ export class UserEffects {
       ofType(UserActions.updateUserDetail),
       switchMap(({ userId, updates }) =>
         this.detailService.updateUserDetail(userId, updates).pipe(
-          tap(() => this.errorService.handleSuccess(SuccessCodes.UPDATE_PROFILE)),
+          tap(() =>
+            this.errorService.handleSuccess(SuccessCodes.UPDATE_PROFILE),
+          ),
           map((updatedDetail: CreateUserDetailDto) =>
             UserActions.userDetailUpdated({ userDetail: updatedDetail }),
           ),
@@ -185,12 +191,9 @@ export class UserEffects {
         const username = currentUser?.username;
         if (!username) return EMPTY;
 
-        return this.authService.getUser(username).pipe(
+        return this.authService.getUser().pipe(
           map((updatedUser) => {
-            localStorage.setItem(
-              USER_STORAGE_KEY,
-              JSON.stringify(updatedUser),
-            );
+            localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(updatedUser));
             return UserActions.userRefreshed({ user: updatedUser });
           }),
           catchError((err) => {

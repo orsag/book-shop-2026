@@ -19,8 +19,6 @@ export class PrismaService
     if (this.connected) {
       return;
     }
-
-    console.log('Connecting to DB:', process.env['DATABASE_URL']);
     try {
       await this.$connect();
       this.connected = true;

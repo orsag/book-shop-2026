@@ -233,6 +233,14 @@ export class Profile {
           this.toast.success('Status updated');
           this.store.dispatch(UserActions.refreshUser());
         },
+        error: () => {
+          this.toast.alert('Objednávku sa nepodarilo zrušiť');
+          // Undo the optimistic update by loading the real status
+          const userId = this.user()?.id;
+          if (userId) {
+            this.store.dispatch(CartActions.reloadOrders({ userId }));
+          }
+        },
       });
   }
 
