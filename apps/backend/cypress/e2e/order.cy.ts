@@ -93,6 +93,30 @@ describe('Order CRUD', () => {
     });
   });
 
+  describe('PATCH /order/:id/status', () => {
+    it('updates order status to PAID', () => {
+      cy.api({
+        method: 'PATCH',
+        url: `/api/order/${orderId}/status`,
+        body: { status: 'PAID' },
+      }).then((res) => {
+        expect(res.status).to.eq(200);
+        expect(res.body).to.have.property('status', 'PAID');
+      });
+    });
+
+    it('returns 400 for an unknown status', () => {
+      cy.api({
+        method: 'PATCH',
+        url: `/api/order/${orderId}/status`,
+        body: { status: 'NONSENSE' },
+        failOnStatusCode: false,
+      }).then((res) => {
+        expect(res.status).to.eq(400);
+      });
+    });
+  });
+
   describe('PATCH /order/:id/cancel', () => {
     it('cancels the order within 14-day window', () => {
       cy.api({
@@ -103,17 +127,25 @@ describe('Order CRUD', () => {
         expect(res.body).to.have.property('status', 'CANCELLED');
       });
     });
-  });
 
-  describe('PATCH /order/:id/status', () => {
-    it('updates order status to PAID', () => {
+    it('returns 409 when the order is already cancelled', () => {
+      cy.api({
+        method: 'PATCH',
+        url: `/api/order/${orderId}/cancel`,
+        failOnStatusCode: false,
+      }).then((res) => {
+        expect(res.status).to.eq(409);
+      });
+    });
+
+    it('returns 409 when an admin tries to reopen a cancelled order', () => {
       cy.api({
         method: 'PATCH',
         url: `/api/order/${orderId}/status`,
         body: { status: 'PAID' },
+        failOnStatusCode: false,
       }).then((res) => {
-        expect(res.status).to.eq(200);
-        expect(res.body).to.have.property('status', 'PAID');
+        expect(res.status).to.eq(409);
       });
     });
   });

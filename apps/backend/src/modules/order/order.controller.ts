@@ -7,14 +7,16 @@ import {
   Param,
   Delete,
   UseGuards,
+  ParseEnumPipe,
   Request as Req,
 } from '@nestjs/common';
 import { OrderService } from './order.service';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-import type { RequestWithUser } from '@book-store-2026/libs';
+import { OrderStatus, type RequestWithUser } from '@book-store-2026/libs';
 import { AdminGuard } from '../../guards/admin.guard';
+import { UserOwnershipGuard } from '../../guards/user-ownership.guard';
 
 @Controller('order')
 @UseGuards(JwtAuthGuard)
@@ -34,8 +36,8 @@ export class OrderController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.orderService.findOne(id);
+  findOne(@Req() req: RequestWithUser, @Param('id') id: string) {
+    return this.orderService.findOne(req.user.userId, id);
   }
 
   @Patch(':id')
@@ -49,17 +51,23 @@ export class OrderController {
 
   // 2. Administration: Generic status update
   @Patch(':id/status')
-  updateStatus(@Param('id') id: string, @Body('status') status: string) {
+  @UseGuards(AdminGuard)
+  updateStatus(
+    @Param('id') id: string,
+    @Body('status', new ParseEnumPipe(OrderStatus)) status: OrderStatus,
+  ) {
     return this.orderService.updateStatus(id, status);
   }
 
   @Delete(':id')
-  remove(@Req() req: RequestWithUser, @Param('id') id: string) {
-    return this.orderService.remove(req.user.userId, id, req.user.isAdmin);
+  @UseGuards(AdminGuard)
+  remove(@Param('id') id: string) {
+    return this.orderService.remove(id);
   }
 
   @Get('user/:userId')
-  findAllByUser(@Req() req: RequestWithUser, @Param('userId') userId: string) {
+  @UseGuards(UserOwnershipGuard)
+  findAllByUser(@Param('userId') userId: string) {
     return this.orderService.findAllByUser(userId);
   }
 

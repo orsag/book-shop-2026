@@ -22,7 +22,7 @@ export class NotFoundExceptionFilter implements ExceptionFilter {
       statusCode: HttpStatus.NOT_FOUND,
       timestamp: new Date().toISOString(),
       path: httpAdapter.getRequestUrl(request),
-      message: `Oops! The route does not exist.`,
+      message: exception.message ?? `Oops! The route does not exist.`,
     };
 
     httpAdapter.reply(response, responseBody, HttpStatus.NOT_FOUND);

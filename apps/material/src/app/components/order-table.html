@@ -43,7 +43,7 @@
           </button>
         }
 
-        @if (order.status !== 'PENDING') {
+        @if (order.status === 'PAID') {
           <button mat-button (click)="updateStatus(order.id, 'PENDING')">
             {{ t('order_table.pending') }}
           </button>
