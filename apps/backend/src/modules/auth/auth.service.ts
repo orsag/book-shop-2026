@@ -9,6 +9,7 @@ import { LoginDto } from './dto/login.dto';
 import * as bcrypt from 'bcryptjs';
 import { JwtService } from '@nestjs/jwt';
 import { RegisterDto } from './dto/register.dto';
+import { ProfileUpdatesDto } from './dto/update-profile.dto';
 import { omit } from 'es-toolkit';
 
 @Injectable()
@@ -31,9 +32,8 @@ export class AuthService {
   }
 
   async login(dto: LoginDto) {
-    const username = dto.username.toLowerCase();
     const user = await this.prisma.user.findUnique({
-      where: { username },
+      where: { username: dto.username },
       omit: { password: false },
     });
     if (!user) throw new UnauthorizedException('Invalid credentials');
@@ -54,44 +54,33 @@ export class AuthService {
     };
   }
 
-  async findByUsername(username: string) {
-    const user = await this.prisma.user.findUnique({
-      where: { username: username.toLowerCase() },
-    });
-
-    if (!user) {
-      throw new NotFoundException(`User ${username} not found`);
-    }
-    return omit(user, ['password']);
-  }
-
-  async logout(username: string) {
-    // Logic: Ensure the user actually exists before "logging out"
-    const user = await this.prisma.user.findUnique({
-      where: { username: username.toLowerCase() },
-    });
+  // Look users up by ID: unlike the username in the token, it never changes
+  async findById(id: string) {
+    const user = await this.prisma.user.findUnique({ where: { id } });
 
     if (!user) {
       throw new NotFoundException('User not found');
     }
+    return omit(user, ['password']);
+  }
 
-    // Prisma queries are lazy - without await this update never runs
-    await this.prisma.user.update({
-      where: { username: username.toLowerCase() },
-      data: {
-        lastLogin: new Date(),
-      },
+  async logout(id: string) {
+    // Prisma queries are lazy - without await this update never runs.
+    // If the user no longer exists, PrismaExceptionFilter returns 404 (P2025).
+    const user = await this.prisma.user.update({
+      where: { id },
+      data: { lastLogin: new Date() },
     });
 
     return {
-      message: `User ${username} logged out successfully`,
+      message: `User ${user.username} logged out successfully`,
       timestamp: new Date(),
     };
   }
 
-  async updateFavorites(username: string, favorites: string[]) {
+  async updateFavorites(id: string, favorites: string[]) {
     const updatedUser = await this.prisma.user.update({
-      where: { username: username.toLowerCase() },
+      where: { id },
       data: { favorites },
     });
     return omit(updatedUser, ['password']);
@@ -112,12 +101,9 @@ export class AuthService {
     return this.jwtService.signAsync(payload);
   }
 
-  async updateProfile(
-    username: string,
-    updates: { email?: string; phoneNumber?: string; theme?: string },
-  ) {
+  async updateProfile(id: string, updates: ProfileUpdatesDto) {
     const updatedUser = await this.prisma.user.update({
-      where: { username: username.toLowerCase() },
+      where: { id },
       data: {
         email: updates.email,
         phoneNumber: updates.phoneNumber,

@@ -66,15 +66,15 @@ describe('AuthService', () => {
     });
   });
 
-  // --- Testing GET with Query Params ---
+  // --- Testing GET with no params ---
   describe('getUser', () => {
-    it('should send a GET request with query parameters to retrieve the user profile', () => {
-      service.getUser('testuser').subscribe((user) => {
+    it('should send a GET request to retrieve the user profile', () => {
+      service.getUser().subscribe((user) => {
         expect(user).toEqual(mockUser);
       });
 
       // Angular constructs query parameters by appending them to the path string
-      const req = httpMock.expectOne('/api/auth?username=testuser');
+      const req = httpMock.expectOne('/api/auth');
       expect(req.request.method).toBe('GET');
 
       req.flush(mockUser);

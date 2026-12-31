@@ -13,6 +13,9 @@ import {
 import { Response } from 'express';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
+import { RegisterDto } from './dto/register.dto';
+import { UpdateFavoritesDto } from './dto/update-favorites.dto';
+import { UpdateProfileDto } from './dto/update-profile.dto';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import type { RequestWithUser } from '@book-store-2026/libs';
 
@@ -47,10 +50,10 @@ export class AuthController {
   @Post('register')
   @HttpCode(HttpStatus.CREATED)
   async register(
-    @Body() body: { email: string; username: string; password: string },
+    @Body() registerDto: RegisterDto,
     @Res({ passthrough: true }) res: Response,
   ) {
-    const user = await this.authService.register(body);
+    const user = await this.authService.register(registerDto);
     // Auto-login: sign a token and set cookie so user is immediately authenticated
     const access_token = await this.authService.signToken(user);
     res.cookie(COOKIE_NAME, access_token, authCookieOptions());
@@ -65,37 +68,30 @@ export class AuthController {
     @Res({ passthrough: true }) res: Response,
   ) {
     res.clearCookie(COOKIE_NAME, { path: '/' });
-    return this.authService.logout(req.user.username);
+    return this.authService.logout(req.user.userId);
   }
 
   @UseGuards(JwtAuthGuard)
   @Get()
   async getUser(@Request() req: RequestWithUser) {
-    return this.authService.findByUsername(req.user.username);
+    return this.authService.findById(req.user.userId);
   }
 
   @UseGuards(JwtAuthGuard)
   @Patch('favorites')
   async updateFavorites(
     @Request() req: RequestWithUser,
-    @Body() body: { favorites: string[] },
+    @Body() body: UpdateFavoritesDto,
   ) {
-    return this.authService.updateFavorites(req.user.username, body.favorites);
+    return this.authService.updateFavorites(req.user.userId, body.favorites);
   }
 
   @UseGuards(JwtAuthGuard)
   @Patch('update')
   async updateProfile(
     @Request() req: RequestWithUser,
-    @Body()
-    body: {
-      updates: {
-        email?: string;
-        phoneNumber?: string;
-        theme?: string;
-      };
-    },
+    @Body() body: UpdateProfileDto,
   ) {
-    return this.authService.updateProfile(req.user.username, body.updates);
+    return this.authService.updateProfile(req.user.userId, body.updates);
   }
 }

@@ -3,6 +3,7 @@ import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { PrismaModule } from '../prisma/prisma.module';
 import { JwtStrategy } from './jwt.strategy';
+import { getJwtSecret } from './jwt-secret';
 import { PassportModule } from '@nestjs/passport';
 import { JwtModule } from '@nestjs/jwt';
 import * as dotenv from 'dotenv';
@@ -15,7 +16,7 @@ dotenv.config();
     PrismaModule,
     PassportModule,
     JwtModule.register({
-      secret: process.env['JWT_SECRET'],
+      secret: getJwtSecret(),
       signOptions: {
         expiresIn: (process.env['JWT_EXPIRES_IN'] as StringValue) || '3600s',
       },

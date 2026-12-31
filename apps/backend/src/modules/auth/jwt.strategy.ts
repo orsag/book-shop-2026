@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { Strategy, ExtractJwt } from 'passport-jwt';
+import { getJwtSecret } from './jwt-secret';
 import { JwtPayload, AuthenticatedUser } from './types';
 import type { Request } from 'express';
 
@@ -12,7 +13,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
         (req: Request) => req?.cookies?.['access_token'],
       ]),
       ignoreExpiration: false,
-      secretOrKey: process.env['JWT_SECRET'] || 'fallback-secret-key',
+      secretOrKey: getJwtSecret(),
     });
   }
 
