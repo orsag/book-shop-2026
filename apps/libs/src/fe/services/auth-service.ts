@@ -47,11 +47,8 @@ export class AuthService {
     );
   }
 
-  // NOTE: intentionally untagged - silent background refresh
-  getUser(username: string): Observable<User> {
-    return this.http.get<User>(`${this.apiUrl}`, {
-      params: { username },
-    });
+  getUser(): Observable<User> {
+    return this.http.get<User>(`${this.apiUrl}`);
   }
 
   logout(): Observable<object> {

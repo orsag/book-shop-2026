@@ -41,12 +41,10 @@ export class InitializationService {
       return false;
     }
 
-    const parsed = JSON.parse(this.savedUser);
+    // const parsed = JSON.parse(this.savedUser);
 
     try {
-      const validUser = await firstValueFrom(
-        this.authService.getUser(parsed.username),
-      );
+      const validUser = await firstValueFrom(this.authService.getUser());
       if (validUser) {
         this.store.dispatch(UserActions.userRefreshed({ user: validUser }));
         this.restoreFromStorage();
@@ -65,7 +63,9 @@ export class InitializationService {
   private restoreFromStorage() {
     if (this.searchHistory) {
       this.store.dispatch(
-        AppActions.setHistory({ searchHistory: JSON.parse(this.searchHistory) }),
+        AppActions.setHistory({
+          searchHistory: JSON.parse(this.searchHistory),
+        }),
       );
     }
 

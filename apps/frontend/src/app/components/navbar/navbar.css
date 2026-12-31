@@ -33,34 +33,3 @@
     transform: scale(1.05) translate(-1px, -2px) rotate(1deg);
   }
 }
-
-.shooting-star-html {
-  /* Vytvorenie chvosta hviezdy pomocou gradientu pozadia */
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 1) 100%
-  );
-  will-change: transform, opacity;
-  animation: fly-star-html 6s linear infinite;
-}
-
-@keyframes fly-star-html {
-  0% {
-    transform: translate(0, 0) rotate(4deg);
-    opacity: 0;
-  }
-  2% {
-    opacity: 1;
-  }
-  20% {
-    /* Preletí 2200px doprava a klesne o 15px */
-    transform: translate(2200px, 15px) rotate(4deg);
-    opacity: 0;
-  }
-  100% {
-    /* Zvyšok 10s intervalu čaká */
-    transform: translate(2200px, 15px) rotate(4deg);
-    opacity: 0;
-  }
-}

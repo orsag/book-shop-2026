@@ -32,12 +32,8 @@ export class InitializationService {
       return false;
     }
 
-    const parsed = JSON.parse(this.savedUser);
-
     try {
-      const validUser = await firstValueFrom(
-        this.authService.getUser(parsed.username),
-      );
+      const validUser = await firstValueFrom(this.authService.getUser());
       if (validUser) {
         this.userStore.updateStore('user', validUser);
         this.restoreFromStorage();

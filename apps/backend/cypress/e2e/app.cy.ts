@@ -13,12 +13,11 @@ describe('Auth controller tests', () => {
     expect(userId).to.be.a('string');
   });
 
-  it('should get user data (GET /api/auth?username=<TEST_NAME>)', () => {
+  it('should get user data (GET /api/auth)', () => {
     cy.env(['TEST_NAME']).then(({ TEST_NAME }) => {
       cy.api({
         method: 'GET',
         url: '/api/auth', // Maps to AuthController @Get()
-        qs: { username: TEST_NAME },
       }).then((response) => {
         expect(response.status).to.eq(200);
         expect(response.body).to.have.property('email', DEFAULT_TEST_EMAIL);

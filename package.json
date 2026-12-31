@@ -1,6 +1,6 @@
 {
   "name": "book-store-2026",
-  "version": "3.67",
+  "version": "3.68",
   "license": "MIT",
   "scripts": {
     "reset": "npx nx reset",
@@ -44,7 +44,7 @@
     "@hono/node-server": "2.1.11",
     "@hono/zod-validator": "^0.9.1",
     "@jsverse/transloco": "^8.4.0",
-    "@lucide/angular": "^1.94.0",
+    "@lucide/angular": "^1.98.0",
     "@nestjs/common": "^12.6.3",
     "@nestjs/core": "^12.6.3",
     "@nestjs/jwt": "^12.0.5",
@@ -78,7 +78,7 @@
     "jsonwebtoken": "^9.0.3",
     "lodash-es": "^4.18.1",
     "lorem-ipsum": "^3.0.0",
-    "lucide": "^1.94.0",
+    "lucide": "^1.98.0",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "pino": "^10.4.0",

@@ -11,4 +11,4 @@ RUN npx nx build backend --configuration=production
 EXPOSE 3000
 
 # Start command: Migrate, Seed, then Run
-CMD npx prisma migrate deploy && npx tsx prisma/seed.ts && node dist/backend/main.js
+CMD node dist/apps/backend/src/main.js

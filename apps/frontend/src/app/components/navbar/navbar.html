@@ -7,12 +7,6 @@
     style="background-position: bottom; background-repeat: no-repeat; background-size: cover"
   ></div>
 
-  @if (isDarkTheme()) {
-    <div class="absolute inset-0 z-10 pointer-events-none overflow-hidden">
-      <div class="shooting-star-html absolute left-[-150px] top-[15px] w-[120px] h-[2px] rounded-full"></div>
-    </div>
-  }
-
   <div class="flex-1 gap-1 z-10">
     <div class="flex gap-2">
       <button
@@ -40,7 +34,7 @@
         routerLink="/"
         class="ribeye-regular text-md inline-block md:text-3xl font-bold transition-all duration-300 logo-buzz"
         [class.text-white]="isDarkTheme()"
-        [class.text-green-900]="!isDarkTheme()"
+        [class.text-orange-700]="!isDarkTheme()"
       >
         Golden Bee Bookshop
       </a>

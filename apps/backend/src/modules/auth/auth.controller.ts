@@ -5,7 +5,6 @@ import {
   Body,
   HttpCode,
   HttpStatus,
-  Query,
   Patch,
   Request,
   UseGuards,
@@ -71,8 +70,8 @@ export class AuthController {
 
   @UseGuards(JwtAuthGuard)
   @Get()
-  async getUser(@Query('username') username: string) {
-    return this.authService.findByUsername(username);
+  async getUser(@Request() req: RequestWithUser) {
+    return this.authService.findByUsername(req.user.username);
   }
 
   @UseGuards(JwtAuthGuard)
