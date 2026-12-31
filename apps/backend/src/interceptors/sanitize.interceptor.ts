@@ -12,6 +12,9 @@ import createDOMPurify from 'dompurify';
 const window = new JSDOM('').window;
 const DOMPurify = createDOMPurify(window);
 
+// Passwords are hashed, never displayed. Sanitizing would silently change them.
+const UNSANITIZED_FIELDS = new Set(['password']);
+
 @Injectable()
 export class SanitizeInterceptor implements NestInterceptor {
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
@@ -28,6 +31,8 @@ export class SanitizeInterceptor implements NestInterceptor {
     if (typeof obj !== 'object' || obj === null) return obj;
 
     for (const key in obj) {
+      if (UNSANITIZED_FIELDS.has(key)) continue;
+
       if (typeof obj[key] === 'string') {
         obj[key] = DOMPurify.sanitize(obj[key]);
       } else if (
