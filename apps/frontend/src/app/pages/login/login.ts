@@ -1,5 +1,6 @@
 import {
   Component,
+  computed,
   inject,
   signal,
   ViewChild,
@@ -19,6 +20,9 @@ import {
   BlueFocusDirective,
   NoFocusJumpDirective,
   RedFocusDirective,
+  checkRegisterForm,
+  PASSWORD_MIN_LENGTH,
+  USERNAME_MIN_LENGTH,
 } from '@core';
 import { Toast } from '@component';
 import { CartStore, UserStore } from '@store';
@@ -52,6 +56,18 @@ export class LoginPage implements OnInit, AfterViewInit {
   password = signal('');
   email = signal('');
 
+  readonly usernameMinLength = USERNAME_MIN_LENGTH;
+  readonly passwordMinLength = PASSWORD_MIN_LENGTH;
+  /** Which registration fields are valid; drives the hints and the button. */
+  valid = computed(() =>
+    checkRegisterForm({
+      email: this.email(),
+      username: this.username(),
+      password: this.password(),
+    }),
+  );
+  canRegister = computed(() => Object.values(this.valid()).every(Boolean));
+
   ngOnInit() {
     // Check if logged in on navigation here, and if true, logout
     if (this.userStore.isLoggedIn()) {
@@ -83,12 +99,7 @@ export class LoginPage implements OnInit, AfterViewInit {
   }
 
   async onRegister() {
-    if (
-      !this.username().trim() ||
-      !this.password().trim() ||
-      !this.email().trim()
-    )
-      return;
+    if (!this.canRegister()) return;
     this.userStore.register({
       email: this.email(),
       username: this.username(),

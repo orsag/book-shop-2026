@@ -3,6 +3,7 @@ import {
   Component,
   ElementRef,
   ViewChild,
+  computed,
   inject,
   signal,
 } from '@angular/core';
@@ -14,6 +15,7 @@ import { Store } from '@ngrx/store';
 import { MatCard, MatCardContent } from '@angular/material/card';
 import {
   MatFormField,
+  MatHint,
   MatLabel,
   MatPrefix,
 } from '@angular/material/form-field';
@@ -25,6 +27,11 @@ import {
   LucideMail,
   LucidePenTool,
 } from '@lucide/angular';
+import {
+  checkRegisterForm,
+  PASSWORD_MIN_LENGTH,
+  USERNAME_MIN_LENGTH,
+} from '@core';
 import { ConfigurationService, LoadingService } from '@service';
 import {
   CartActions,
@@ -42,6 +49,7 @@ import {
     MatCard,
     MatCardContent,
     MatFormField,
+    MatHint,
     MatLabel,
     MatPrefix,
     MatInput,
@@ -67,6 +75,18 @@ export class Login implements AfterViewInit {
   username = signal('');
   password = signal('');
   email = signal('');
+
+  readonly usernameMinLength = USERNAME_MIN_LENGTH;
+  readonly passwordMinLength = PASSWORD_MIN_LENGTH;
+  /** Which registration fields are valid; drives the hints and the button. */
+  valid = computed(() =>
+    checkRegisterForm({
+      email: this.email(),
+      username: this.username(),
+      password: this.password(),
+    }),
+  );
+  canRegister = computed(() => Object.values(this.valid()).every(Boolean));
 
   isLoggedIn = this.store.selectSignal(selectIsLoggedIn);
 
@@ -111,12 +131,7 @@ export class Login implements AfterViewInit {
   }
 
   onRegister() {
-    if (
-      !this.username().trim() ||
-      !this.password().trim() ||
-      !this.email().trim()
-    )
-      return;
+    if (!this.canRegister()) return;
 
     this.store.dispatch(
       UserActions.register({

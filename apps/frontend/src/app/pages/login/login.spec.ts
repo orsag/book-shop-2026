@@ -17,6 +17,7 @@ describe('Login', () => {
     mockUserStore = {
       isLoggedIn: signal(false),
       login: vi.fn().mockReturnValue(of({ success: true })),
+      register: vi.fn(),
     };
 
     await TestBed.configureTestingModule({
@@ -120,5 +121,46 @@ describe('Login', () => {
         password: 'password',
       });
     }
+  });
+
+  it.each([
+    ['invalid email', 'nope', 'martin', 'secret1'],
+    ['short username', 'm@example.com', 'ab', 'secret1'],
+    ['short password', 'm@example.com', 'martin', '12345'],
+  ])('should block registration: %s', (_name, email, username, password) => {
+    component.registerMode.set(true);
+    component.email.set(email);
+    component.username.set(username);
+    component.password.set(password);
+    fixture.detectChanges();
+
+    const button = fixture.nativeElement.querySelector(
+      'button[title="submit-register-btn"]',
+    ) as HTMLButtonElement;
+    expect(button.disabled).toBe(true);
+    expect(fixture.nativeElement.querySelectorAll('p.text-error').length).toBe(
+      1,
+    );
+
+    component.onRegister();
+    expect(mockUserStore.register).not.toHaveBeenCalled();
+  });
+
+  it('should register when all fields are valid', () => {
+    component.registerMode.set(true);
+    component.email.set('m@example.com');
+    component.username.set('martin');
+    component.password.set('secret1');
+    fixture.detectChanges();
+
+    fixture.nativeElement
+      .querySelector('button[title="submit-register-btn"]')
+      .click();
+
+    expect(mockUserStore.register).toHaveBeenCalledWith({
+      email: 'm@example.com',
+      username: 'martin',
+      password: 'secret1',
+    });
   });
 });

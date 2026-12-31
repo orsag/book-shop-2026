@@ -45,8 +45,16 @@
                   name="email"
                   required
                   aria-required="true"
+                  aria-describedby="email-hint"
                 />
               </label>
+              <p
+                id="email-hint"
+                class="mt-1 text-xs text-base-content/60"
+                [class.text-error]="email() && !valid().email"
+              >
+                For example name@example.com
+              </p>
             </div>
           }
 
@@ -69,8 +77,18 @@
                 aria-required="true"
                 minLength="3"
                 maxLength="50"
+                [attr.aria-describedby]="registerMode() ? 'username-hint' : null"
               />
             </label>
+            @if (registerMode()) {
+              <p
+                id="username-hint"
+                class="mt-1 text-xs text-base-content/60"
+                [class.text-error]="username() && !valid().username"
+              >
+                At least {{ usernameMinLength }} characters
+              </p>
+            }
           </div>
 
           <div class="form-control w-full">
@@ -91,8 +109,18 @@
                 aria-required="true"
                 minLength="1"
                 maxLength="20"
+                [attr.aria-describedby]="registerMode() ? 'password-hint' : null"
               />
             </label>
+            @if (registerMode()) {
+              <p
+                id="password-hint"
+                class="mt-1 text-xs text-base-content/60"
+                [class.text-error]="password() && !valid().password"
+              >
+                At least {{ passwordMinLength }} characters
+              </p>
+            }
           </div>
 
           <!-- 4. Form Action Toggles Between Register or Login Button -->
@@ -105,7 +133,7 @@
                 title="submit-register-btn"
                 class="btn btn-primary btn-block text-white"
                 [attr.aria-busy]="loading.isLoading('register')"
-                [disabled]="!username() || !password() || !email() || loading.isLoading('register')"
+                [disabled]="!canRegister() || loading.isLoading('register')"
               >
                 @if (loading.isLoading('register')) {
                   <span class="loading loading-spinner" aria-hidden="true"></span>

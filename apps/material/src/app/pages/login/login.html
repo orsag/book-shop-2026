@@ -42,6 +42,7 @@
                 aria-required="true"
               />
               <svg lucideMail matPrefix size="20" aria-hidden="true" class="prefix-icon"></svg>
+              <mat-hint [class.hint-invalid]="email() && !valid().email">For example name@example.com</mat-hint>
             </mat-form-field>
           }
 
@@ -60,6 +61,9 @@
               maxlength="50"
             />
             <svg lucideCircleUserRound matPrefix size="20" aria-hidden="true" class="prefix-icon"></svg>
+            @if (registerMode()) {
+              <mat-hint [class.hint-invalid]="username() && !valid().username">At least {{ usernameMinLength }} characters</mat-hint>
+            }
           </mat-form-field>
 
           <mat-form-field appearance="outline" class="login-field">
@@ -76,6 +80,9 @@
               maxlength="20"
             />
             <svg lucidePenTool matPrefix size="20" aria-hidden="true" class="prefix-icon"></svg>
+            @if (registerMode()) {
+              <mat-hint [class.hint-invalid]="password() && !valid().password">At least {{ passwordMinLength }} characters</mat-hint>
+            }
           </mat-form-field>
 
           <div class="login-actions" aria-live="polite">
@@ -88,7 +95,7 @@
                 color="primary"
                 class="login-submit"
                 [attr.aria-busy]="loading.isLoading('register')"
-                [disabled]="!username() || !password() || !email() || loading.isLoading('register')"
+                [disabled]="!canRegister() || loading.isLoading('register')"
               >
                 @if (loading.isLoading('register')) {
                   <mat-spinner diameter="18" aria-hidden="true"></mat-spinner>

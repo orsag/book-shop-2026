@@ -116,3 +116,11 @@
   margin-right: 8px;
   margin-left: 12px;
 }
+
+.hint-invalid {
+  color: var(--mat-sys-error, #b3261e);
+}
+
+.login-dark .hint-invalid {
+  color: #f2b8b5;
+}

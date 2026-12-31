@@ -17,3 +17,4 @@ export * from './transloco-testing.module';
 export * from './red-focus.directive';
 export * from './blue-focus.directive';
 export * from './route-error.handler';
+export * from './register-rules';

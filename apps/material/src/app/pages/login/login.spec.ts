@@ -155,4 +155,26 @@ describe('Login', () => {
     expect(dispatchSpy).not.toHaveBeenCalledWith(UserActions.logout());
     expect(dispatchSpy).not.toHaveBeenCalledWith(CartActions.clearCart());
   });
+
+  it.each([
+    ['invalid email', 'nope', 'martin', 'secret1'],
+    ['short username', 'm@example.com', 'ab', 'secret1'],
+    ['short password', 'm@example.com', 'martin', '12345'],
+  ])('should block registration: %s', (_name, email, username, password) => {
+    const dispatchSpy = vi.spyOn(mockStore, 'dispatch');
+    component.registerMode.set(true);
+    component.email.set(email);
+    component.username.set(username);
+    component.password.set(password);
+    fixture.detectChanges();
+
+    const button = fixture.nativeElement.querySelector(
+      'button[title="submit-register-btn"]',
+    ) as HTMLButtonElement;
+    expect(button.disabled).toBe(true);
+    expect(fixture.nativeElement.querySelectorAll('.hint-invalid').length).toBe(1);
+
+    component.onRegister();
+    expect(dispatchSpy).not.toHaveBeenCalled();
+  });
 });
