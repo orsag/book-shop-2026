@@ -7,7 +7,7 @@ import {
   DEFAULT_TYPE,
   DEFAULT_PAGE,
   DEFAULT_MAX_LIMIT,
-} from '@book-store-2026/libs';
+} from '@book-store-2027/libs';
 import { CreateProductDtoProductType } from '@api';
 
 const router = Router();

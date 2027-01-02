@@ -1,4 +1,4 @@
-# BookStore2026
+# BookStore2027
 
 ✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.<br>
 ✨ Frontend - Angular ✨.<br>

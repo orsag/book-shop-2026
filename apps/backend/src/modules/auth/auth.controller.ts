@@ -17,7 +17,7 @@ import { RegisterDto } from './dto/register.dto';
 import { UpdateFavoritesDto } from './dto/update-favorites.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { JwtAuthGuard } from './jwt-auth.guard';
-import type { RequestWithUser } from '@book-store-2026/libs';
+import type { RequestWithUser } from '@book-store-2027/libs';
 
 const COOKIE_NAME = 'access_token';
 const COOKIE_MAX_AGE = 60 * 60 * 1000; // 1 hour

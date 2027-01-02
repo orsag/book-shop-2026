@@ -2,7 +2,7 @@ import { prisma, Prisma, ProductWhereInput } from '@prismalib';
 import { CreateProductDto } from '../dto/create-product.dto';
 import { UpdateProductDto } from '../dto/update-product.dto';
 import { FindAllParams } from '../types/express';
-import { DEFAULT_MAX_LIMIT, DEFAULT_PAGE, DEFAULT_TYPE } from '@book-store-2026/libs';
+import { DEFAULT_MAX_LIMIT, DEFAULT_PAGE, DEFAULT_TYPE } from '@book-store-2027/libs';
 import { omit } from 'es-toolkit';
 
 /** Nested relation update; id/productId are never written from the client. */

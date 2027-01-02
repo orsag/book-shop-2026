@@ -16,7 +16,7 @@ import { UpdateUserDetailDto } from './dto/update-user-detail.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { UserOwnershipGuard } from '../../guards/user-ownership.guard';
 import { SanitizeInterceptor } from '../../interceptors/sanitize.interceptor';
-import type { RequestWithUser } from '@book-store-2026/libs';
+import type { RequestWithUser } from '@book-store-2027/libs';
 
 @Controller('user-detail')
 @UseGuards(JwtAuthGuard, UserOwnershipGuard)

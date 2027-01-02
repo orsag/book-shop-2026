@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { OrderService } from './order.service';
 import { PrismaService } from '../prisma/prisma.service';
-import { OrderStatus } from '@book-store-2026/libs';
+import { OrderStatus } from '@book-store-2027/libs';
 
 describe('OrderService', () => {
   let service: OrderService;

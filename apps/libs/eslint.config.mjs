@@ -17,7 +17,7 @@ export default [
             '@ngrx',
             '@store/libs',
             '@store/shared-models',
-            '@book-store-2026/libs',
+            '@book-store-2027/libs',
             '@jsverse/transloco',
             '../eslint.base.config.mjs',
             '../../eslint.base.config.mjs',

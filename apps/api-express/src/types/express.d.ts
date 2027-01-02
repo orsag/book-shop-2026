@@ -1,5 +1,5 @@
 import { JwtPayload } from 'jsonwebtoken';
-import { ProductType } from '@book-store-2026/libs';
+import { ProductType } from '@book-store-2027/libs';
 
 export interface UserPayload extends JwtPayload {
   userId: string;

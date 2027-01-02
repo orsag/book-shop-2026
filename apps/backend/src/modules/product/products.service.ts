@@ -5,14 +5,14 @@ import { UpdateProductDto } from './dto/update-product.dto';
 import {
   ProductsControllerFindAllParams,
   CreateProductDtoProductType,
-} from '@book-store-2026/libs';
+} from '@book-store-2027/libs';
 import { Prisma } from '@prismalib';
 import { ProductWhereInput } from '@prismalib';
 import {
   DEFAULT_MAX_LIMIT,
   DEFAULT_PAGE,
   DEFAULT_TYPE,
-} from '@book-store-2026/libs';
+} from '@book-store-2027/libs';
 import { omit } from 'es-toolkit';
 
 /** Which nested relation holds the type-specific details for each product type. */

@@ -19,7 +19,7 @@
     "noFallthroughCasesInSwitch": true,
     "isolatedModules": true,
     "paths": {
-      "@book-store-2026/libs": ["./apps/libs/src/index.ts"],
+      "@book-store-2027/libs": ["./apps/libs/src/index.ts"],
       "@store/shared-models": ["./apps/libs/src/index.ts"],
       "@store/libs": ["./apps/libs/src/index.ts"],
       "@prisma-client": ["./prisma/generated/prisma/client"],

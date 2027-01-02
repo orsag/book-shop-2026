@@ -7,7 +7,7 @@ import {
 import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
 import { PrismaService } from '../prisma/prisma.service';
-import { OrderStatus } from '@book-store-2026/libs';
+import { OrderStatus } from '@book-store-2027/libs';
 import { Prisma } from '@prismalib';
 
 type OrderItemDto = {

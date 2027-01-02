@@ -1,4 +1,4 @@
-import type { CreateProductDtoProductType } from '@book-store-2026/libs';
+import type { CreateProductDtoProductType } from '@book-store-2027/libs';
 import {
   IsString,
   IsNumber,

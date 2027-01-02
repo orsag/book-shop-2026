@@ -14,7 +14,7 @@ import { OrderService } from './order.service';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-import { OrderStatus, type RequestWithUser } from '@book-store-2026/libs';
+import { OrderStatus, type RequestWithUser } from '@book-store-2027/libs';
 import { AdminGuard } from '../../guards/admin.guard';
 import { UserOwnershipGuard } from '../../guards/user-ownership.guard';
 

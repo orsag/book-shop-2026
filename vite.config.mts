@@ -6,7 +6,7 @@ import * as http from 'node:http';
 
 export default defineConfig(() => ({
   root: __dirname,
-  cacheDir: './node_modules/.vite/book-store-2026',
+  cacheDir: './node_modules/.vite/book-store-2027',
   server: {
     proxy: {
       '/api': {
@@ -52,7 +52,7 @@ export default defineConfig(() => ({
   //   plugins: () => [ nxViteTsPaths() ],
   // },
   test: {
-    name: 'book-store-2026',
+    name: 'book-store-2027',
     watch: false,
     globals: true,
     environment: 'jsdom',
@@ -64,7 +64,7 @@ export default defineConfig(() => ({
     ],
     reporters: ['default'],
     coverage: {
-      reportsDirectory: './coverage/book-store-2026',
+      reportsDirectory: './coverage/book-store-2027',
       provider: 'v8' as const,
     },
   },
